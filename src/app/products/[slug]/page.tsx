@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
 import { getSubdomainHost, getSubdomainUrl } from "@/lib/domain";
+import { buildProductJsonLd } from "@/lib/seo";
 import {
   ExternalLink,
   ArrowLeft,
@@ -74,12 +75,20 @@ export default async function ProductDetailPage({
   }
 
   const latest = product.deployments[0];
+  const productJsonLd = buildProductJsonLd(product);
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
       <Navbar />
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        {/* Auto-Generated Product JSON-LD Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Breadcrumb Navigation */}
         <Link
           href="/products"

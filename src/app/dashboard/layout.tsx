@@ -20,15 +20,15 @@ export default async function DashboardLayout({
   const userIsAdmin = isAdmin(user.role);
 
   return (
-    <div className="flex h-screen bg-[#FCF0DA] dark:bg-[#171513] text-[#4C4541] dark:text-[#FBF3E6] overflow-hidden font-sans transition-colors duration-200">
+    <div className="flex h-screen bg-[#F9FAFB] dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] overflow-hidden font-sans transition-colors duration-200">
       <DashboardSidebar userRole={user.role} />
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         {/* Top bar */}
-        <header className="h-16 border-b border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED]/80 dark:bg-[#1E1A17]/80 px-6 flex items-center justify-between shrink-0">
+        <header className="h-16 border-b border-[#E5E7EB] dark:border-[#27272A] bg-white/95 dark:bg-[#121214]/95 backdrop-blur-sm px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-[#7A6F68] dark:text-[#B5AAA0]">Welcome back,</span>
-            <span className="text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">{user.name}</span>
-            <span className="text-[11px] font-mono uppercase bg-[#F2C46A]/20 text-[#2D2305] dark:text-[#F2C46A] border border-[#F2C46A]/40 px-2 py-0.5 rounded-full font-semibold">
+            <span className="text-sm text-[#6B7280] dark:text-[#A1A1AA]">Signed in as</span>
+            <span className="text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">{user.name}</span>
+            <span className="text-[11px] font-mono bg-[#F3F4F6] dark:bg-[#18181B] text-[#4B5563] dark:text-[#D4D4D8] border border-[#E5E7EB] dark:border-[#27272A] px-2.5 py-0.5 rounded-full font-medium">
               {user.role}
             </span>
           </div>
@@ -38,10 +38,10 @@ export default async function DashboardLayout({
             {userIsAdmin && (
               <Link
                 href="/dashboard/sites/new"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-3.5 py-1.5 text-xs font-semibold text-[#2D2305] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-4 py-2 text-xs font-semibold text-white dark:text-[#111827] transition-colors shadow-xs"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
-                Upload Product ZIP
+                Upload product ZIP
               </Link>
             )}
           </div>

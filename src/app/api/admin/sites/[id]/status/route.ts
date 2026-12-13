@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/permissions";
 import { WebsiteStatus } from "@prisma/client";
 import { logActivity } from "@/lib/activity";
+import { revalidateSeoPaths } from "@/lib/seo";
 import { z } from "zod";
 
 const statusSchema = z.object({
@@ -34,6 +35,8 @@ export async function PATCH(
     action: `WEBSITE_${result.data.status}`,
     metadata: { websiteId: id, newStatus: result.data.status },
   });
+
+  revalidateSeoPaths(["/products", `/products/${site.slug}`]);
 
   return NextResponse.json({ website: site });
 }

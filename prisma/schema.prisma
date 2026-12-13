@@ -39,6 +39,7 @@ model User {
   passwordHash String?
   role         UserRole      @default(USER)
   websites     Website[]
+  articles     Article[]
   activityLogs ActivityLog[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
@@ -126,6 +127,48 @@ model Page {
   updatedAt DateTime @updatedAt
 
   @@index([slug])
+}
+
+model Author {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  email       String    @unique
+  bio         String?   @db.Text
+  expertise   String?
+  avatarUrl   String?
+  socialLinks Json      @default("{}")
+  articles    Article[] @relation("ArticleCmsAuthor")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([email])
+}
+
+model Article {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String?
+  content         String   @db.Text
+  heroStyle       String   @default("editorial-split")
+  heroImage       String?
+  coverImage      String?
+  keyPoints       Json     @default("[]")
+  category        String?
+  readTime        String?
+  published       Boolean  @default(false)
+  authorId        String?
+  author          User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorProfileId String?
+  authorProfile   Author?  @relation("ArticleCmsAuthor", fields: [authorProfileId], references: [id], onDelete: SetNull)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+  @@index([authorProfileId])
 }
 
 model HomepageSection {

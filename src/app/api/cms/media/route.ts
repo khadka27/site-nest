@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/permissions";
 import path from "path";
 import fs from "fs/promises";
 import fsSync from "fs";
-
+import sharp from "sharp";
 
 export async function GET() {
   const media = await prisma.media.findMany({
@@ -26,23 +26,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
     }
 
-    const publicMediaDir = path.join(process.cwd(), "public", "uploads");
-    if (!fsSync.existsSync(publicMediaDir)) {
-      await fs.mkdir(publicMediaDir, { recursive: true });
+    const publicMediaDir = path.join(process.cwd(), "public", "uploads", "media");
+    if (!fsSync.existsSync(/*turbopackIgnore: true*/ publicMediaDir)) {
+      await fs.mkdir(/*turbopackIgnore: true*/ publicMediaDir, { recursive: true });
     }
 
-    const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
-    const filePath = path.join(publicMediaDir, safeName);
-
     const bytes = await file.arrayBuffer();
-    await fs.writeFile(filePath, Buffer.from(bytes));
+    const rawBuffer = Buffer.from(bytes);
+
+    let finalBuffer: Buffer = rawBuffer;
+    let safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+    let mimeType = file.type || "application/octet-stream";
+
+    // Auto-compress raster images and convert to .webp
+    if (file.type.startsWith("image/") && file.type !== "image/svg+xml") {
+      try {
+        finalBuffer = await sharp(rawBuffer)
+          .resize({ width: 1920, height: 1920, fit: "inside", withoutEnlargement: true })
+          .webp({ quality: 82, effort: 5 })
+          .toBuffer();
+        const baseName = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9.-]/g, "_");
+        safeName = `${Date.now()}-${baseName}.webp`;
+        mimeType = "image/webp";
+      } catch (err) {
+        console.warn("Media WebP conversion fallback:", err);
+      }
+    }
+
+    const filePath = path.join(publicMediaDir, safeName);
+    await fs.writeFile(/*turbopackIgnore: true*/ filePath, finalBuffer);
 
     const media = await prisma.media.create({
       data: {
-        filename: file.name,
-        url: `/uploads/${safeName}`,
-        mimeType: file.type || "application/octet-stream",
-        size: file.size,
+        filename: safeName,
+        url: `/uploads/media/${safeName}`,
+        mimeType,
+        size: finalBuffer.byteLength,
       },
     });
 

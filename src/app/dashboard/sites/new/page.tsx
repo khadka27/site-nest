@@ -230,28 +230,28 @@ export default function NewProductMicrositePage() {
   if (isAdminUser === false) {
     return (
       <div className="max-w-2xl mx-auto py-16 text-center space-y-6">
-        <div className="rounded-2xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] p-8 space-y-4 shadow-sm">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#AEAC78]/20 text-[#5A5B35] dark:text-[#AEAC78]">
+        <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-8 space-y-4 shadow-xs">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3F4F6] dark:bg-[#18181B] text-[#111827] dark:text-white">
             <ShieldAlert className="h-7 w-7" />
           </div>
-          <h2 className="text-2xl font-bold text-[#4C4541] dark:text-[#FBF3E6]">
+          <h2 className="text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
             Administrator Privileges Required
           </h2>
-          <p className="text-sm text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed max-w-lg mx-auto">
-            Public viewers and registered customers cannot upload static site packages. Only verified administrators have permission to register botanical products and deploy custom subdomains.
+          <p className="text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-lg mx-auto">
+            Public visitors and standard users cannot upload static packages. Only verified administrators can register botanical products and deploy subdomains.
           </p>
-          <div className="pt-4 flex items-center justify-center gap-4">
+          <div className="pt-4 flex items-center justify-center gap-3">
             <button
               onClick={() => router.push("/products")}
-              className="rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-5 py-2.5 text-xs font-semibold text-[#2D2305] transition-colors shadow-sm cursor-pointer"
+              className="rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#111827] transition-colors shadow-xs cursor-pointer"
             >
-              Browse Botanical Products
+              Browse catalog
             </button>
             <button
               onClick={() => router.push("/login")}
-              className="rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/60 dark:bg-[#1E1A17] px-5 py-2.5 text-xs font-semibold text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#F5E5C9] transition-colors cursor-pointer"
+              className="rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-5 py-2.5 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] transition-colors cursor-pointer"
             >
-              Sign In as Admin
+              Sign in as admin
             </button>
           </div>
         </div>
@@ -263,59 +263,59 @@ export default function NewProductMicrositePage() {
     <div className="max-w-3xl mx-auto space-y-8">
       {/* Title */}
       <div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#AEAC78]/50 bg-[#FFF8ED] dark:bg-[#24201C] px-3.5 py-1 text-xs font-semibold text-[#5A5B35] dark:text-[#AEAC78] shadow-sm mb-3">
-          <Leaf className="h-3.5 w-3.5 text-[#AEAC78]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] px-3.5 py-1 text-xs font-semibold text-[#4B5563] dark:text-[#D4D4D8] shadow-xs mb-3">
+          <Leaf className="h-3.5 w-3.5 text-[#10B981]" />
           <span>Admin Subdomain Deployment</span>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#4C4541] dark:text-[#FBF3E6]">
-          Register Botanical Product & Deploy Subdomain
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
+          Register Product & Deploy Subdomain
         </h1>
-        <p className="mt-1 text-sm text-[#7A6F68] dark:text-[#B5AAA0]">
-          Upload the product&apos;s static microsite ZIP and product imagery. All images are automatically compressed and converted to WebP format for optimal performance.
+        <p className="mt-1.5 text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-2xl">
+          Upload the product&apos;s static microsite ZIP and packaging imagery. All images are compressed and converted to WebP automatically.
         </p>
       </div>
 
       {/* ZIP Structure Guide */}
-      <div className="rounded-2xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] p-5 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">
-          <FolderTree className="h-4 w-4 text-[#AEAC78]" />
-          <span>Recommended Product ZIP Structure</span>
+      <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 shadow-xs space-y-4">
+        <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
+          <FolderTree className="h-4 w-4 text-[#6B7280] dark:text-[#A1A1AA]" />
+          <span>Recommended ZIP Archive Structure</span>
         </div>
 
-        <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-          Your ZIP archive can contain your <code className="font-mono text-[#AEAC78] font-bold">index.html</code> directly at the root, along with <code className="font-mono text-[#AEAC78]">images/</code>, <code className="font-mono text-[#AEAC78]">css/</code>, and <code className="font-mono text-[#AEAC78]">js/</code> folders:
+        <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+          Place <code className="font-mono text-[#111827] dark:text-[#F9FAFB] font-semibold">index.html</code> at the root alongside <code className="font-mono text-[#111827] dark:text-[#F9FAFB]">images/</code>, <code className="font-mono text-[#111827] dark:text-[#F9FAFB]">css/</code>, and <code className="font-mono text-[#111827] dark:text-[#F9FAFB]">js/</code>:
         </p>
 
-        <div className="rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/60 dark:bg-[#1E1A17] p-4 font-mono text-xs text-[#4C4541] dark:text-[#FBF3E6] overflow-x-auto">
+        <div className="rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#09090B] p-4 font-mono text-xs text-[#111827] dark:text-[#D4D4D8] overflow-x-auto">
           <pre>{`supplement-package.zip
 ├── index.html           <- Primary product landing page
 ├── styles.css           <- Custom styling (or inside css/)
 ├── app.js               <- Client scripts (or inside js/)
-└── images/              <- PNG/JPG files are auto-converted to .webp!
-    ├── bottle-render.png -> auto-converted to bottle-render.webp
-    ├── purity-seal.jpg   -> auto-converted to purity-seal.webp
-    └── herbal-source.jpg -> auto-converted to herbal-source.webp`}</pre>
+└── images/              <- PNG/JPG files auto-convert to .webp
+    ├── bottle-render.png -> bottle-render.webp
+    ├── purity-seal.jpg   -> purity-seal.webp
+    └── herbal-source.jpg -> herbal-source.webp`}</pre>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-[#5A5B35] dark:text-[#AEAC78] bg-[#AEAC78]/15 px-3 py-2 rounded-xl border border-[#AEAC78]/30">
-          <Zap className="h-4 w-4 shrink-0 text-[#AEAC78]" />
-          <span><strong>Automatic WebP Pipeline:</strong> Any raster images in your ZIP are converted to compressed .webp during extraction, reducing page size by 70–85%!</span>
+        <div className="flex items-center gap-2.5 text-xs text-[#059669] dark:text-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/10 px-3.5 py-2.5 rounded-xl border border-[#10B981]/25">
+          <Zap className="h-4 w-4 shrink-0" />
+          <span><strong>Automatic WebP pipeline:</strong> Raster images inside your ZIP convert to compressed .webp during extraction.</span>
         </div>
       </div>
 
       {/* Success banner if deployed */}
       {deployedProduct && (
-        <div className="rounded-2xl border border-[#AEAC78]/40 bg-[#FFF8ED] dark:bg-[#24201C] p-6 space-y-4 shadow-sm">
-          <div className="flex items-center gap-3 text-[#5A5B35] dark:text-[#AEAC78]">
-            <CheckCircle2 className="h-6 w-6 text-[#AEAC78]" />
-            <h3 className="text-lg font-semibold text-[#4C4541] dark:text-[#FBF3E6]">Product Microsite Live!</h3>
+        <div className="rounded-2xl border border-[#10B981]/30 bg-white dark:bg-[#121214] p-6 space-y-4 shadow-xs">
+          <div className="flex items-center gap-3 text-[#059669] dark:text-[#10B981]">
+            <CheckCircle2 className="h-6 w-6" />
+            <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">Product Microsite Live</h3>
           </div>
-          <p className="text-sm text-[#7A6F68] dark:text-[#B5AAA0]">
-            The product is now provisioned, images converted to WebP, and publicly accessible:
+          <p className="text-sm text-[#6B7280] dark:text-[#A1A1AA]">
+            The product is provisioned, images are converted to WebP, and the subdomain is live:
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FCF0DA]/60 dark:bg-[#1E1A17] border border-[#DECBB0] dark:border-[#3D352F] rounded-xl p-4">
-            <div className="font-mono text-sm text-[#5A5B35] dark:text-[#AEAC78] flex items-center gap-2">
-              <Globe className="h-4 w-4" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F9FAFB] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-xl p-4">
+            <div className="font-mono text-sm text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
+              <Globe className="h-4 w-4 text-[#10B981]" />
               <span>{getSubdomainHost(deployedProduct.subdomain)}</span>
             </div>
             <div className="flex items-center gap-3">
@@ -323,17 +323,17 @@ export default function NewProductMicrositePage() {
                 href={`/s/${deployedProduct.subdomain}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-4 py-2 text-xs font-semibold text-[#2D2305] transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-4 py-2 text-xs font-semibold text-white dark:text-[#111827] transition-colors shadow-xs"
               >
-                Open Subdomain Site
+                Open subdomain
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <button
                 type="button"
                 onClick={() => router.push(`/products/${deployedProduct.slug || deployedProduct.subdomain}`)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] px-4 py-2 text-xs font-medium text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#F5E5C9] dark:hover:bg-[#2D2823] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] px-4 py-2 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#18181B] transition-colors cursor-pointer"
               >
-                View Product Details
+                View lab specs
               </button>
             </div>
           </div>
@@ -344,21 +344,21 @@ export default function NewProductMicrositePage() {
       {!deployedProduct && (
         <form onSubmit={handleDeploy} className="space-y-6">
           {error && (
-            <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-4 flex items-start gap-3 text-red-500 dark:text-red-300 text-sm shadow-sm">
-              <AlertCircle className="h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
+            <div className="rounded-xl border border-[#EF4444]/30 bg-[#FEF2F2] dark:bg-[#EF4444]/10 p-4 flex items-start gap-3 text-[#DC2626] dark:text-[#F87171] text-sm shadow-xs">
+              <AlertCircle className="h-5 w-5 shrink-0" />
               <div>
-                <p className="font-medium text-[#4C4541] dark:text-[#FBF3E6]">Deployment Error</p>
+                <p className="font-semibold">Deployment error</p>
                 <p className="mt-0.5 text-xs">{error}</p>
               </div>
             </div>
           )}
 
-          <div className="rounded-2xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 sm:p-8 space-y-6 shadow-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Product Name */}
-              <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                  Product Name *
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                  Product name *
                 </label>
                 <input
                   type="text"
@@ -366,14 +366,14 @@ export default function NewProductMicrositePage() {
                   placeholder="e.g. Pure Marine Collagen Peptides"
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/50 dark:bg-[#1E1A17] px-3.5 py-2.5 text-sm text-[#4C4541] dark:text-[#FBF3E6] placeholder-[#7A6F68]/60 focus:border-[#AEAC78] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] focus:border-[#111827] dark:focus:border-white focus:outline-none"
                 />
               </div>
 
               {/* Category */}
-              <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                  Health Goal Category
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                  Health goal category
                 </label>
                 <CustomSelect
                   value={categoryId}
@@ -388,50 +388,50 @@ export default function NewProductMicrositePage() {
             </div>
 
             {/* Subdomain Input */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                Product Subdomain *
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                Product subdomain *
               </label>
-              <div className="flex rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/50 dark:bg-[#1E1A17] overflow-hidden focus-within:border-[#AEAC78]">
+              <div className="flex rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] overflow-hidden focus-within:border-[#111827] dark:focus-within:border-white">
                 <input
                   type="text"
                   required
                   placeholder="collagen"
                   value={subdomain}
                   onChange={(e) => setSubdomain(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
-                  className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#4C4541] dark:text-[#FBF3E6] placeholder-[#7A6F68]/60 focus:outline-none font-mono"
+                  className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] focus:outline-none font-mono"
                 />
-                <span className="flex items-center px-4 bg-[#F5E5C9]/80 dark:bg-[#2D2823] text-xs font-mono text-[#7A6F68] dark:text-[#B5AAA0] border-l border-[#DECBB0] dark:border-[#3D352F]">
+                <span className="flex items-center px-4 bg-[#F3F4F6] dark:bg-[#27272A] text-xs font-mono text-[#6B7280] dark:text-[#D4D4D8] border-l border-[#E5E7EB] dark:border-[#27272A]">
                   .{SITE_DOMAIN}
                 </span>
               </div>
-              <p className="text-[11px] text-[#7A6F68] dark:text-[#B5AAA0]">
-                Dedicated address: <span className="font-mono text-[#5A5B35] dark:text-[#AEAC78]">{getSubdomainUrl(subdomain || "your-product")}</span>
+              <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                Dedicated address: <span className="font-mono text-[#111827] dark:text-[#F9FAFB]">{getSubdomainUrl(subdomain || "your-product")}</span>
               </p>
             </div>
 
             {/* Description */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                Formulation & Active Bioactives Description
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                Formulation & active bioactives description
               </label>
               <textarea
                 rows={2}
-                placeholder="e.g. Wild-caught hydrolysed marine collagen types I & III with natural hyaluronic acid and vitamin C..."
+                placeholder="e.g. Wild-caught hydrolyzed marine collagen types I & III with natural hyaluronic acid and vitamin C..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/50 dark:bg-[#1E1A17] px-3.5 py-2.5 text-sm text-[#4C4541] dark:text-[#FBF3E6] placeholder-[#7A6F68]/60 focus:border-[#AEAC78] focus:outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] focus:border-[#111827] dark:focus:border-white focus:outline-none"
               />
             </div>
 
-            {/* PRODUCT IMAGE UPLOAD (AUTO COMPRESS & WEBP CONVERSION) */}
-            <div className="space-y-2">
+            {/* PRODUCT IMAGE UPLOAD */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                  Product Image (Auto-Compress to WebP)
+                <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                  Product image (auto-compress to WebP)
                 </label>
-                <span className="text-[10px] font-mono text-[#5A5B35] dark:text-[#AEAC78] bg-[#AEAC78]/15 px-2 py-0.5 rounded border border-[#AEAC78]/30">
-                  Auto WebP Conversion
+                <span className="text-[11px] font-mono text-[#059669] dark:text-[#10B981] bg-[#ECFDF5] dark:bg-[#10B981]/10 px-2.5 py-0.5 rounded-full border border-[#10B981]/25">
+                  Auto WebP
                 </span>
               </div>
 
@@ -441,8 +441,8 @@ export default function NewProductMicrositePage() {
                 onClick={() => imageInputRef.current?.click()}
                 className={`relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 cursor-pointer transition-all ${
                   productImage
-                    ? "border-[#AEAC78] bg-[#F5E5C9]/40 dark:bg-[#2D2823]/60"
-                    : "border-[#DECBB0] dark:border-[#3D352F] hover:border-[#AEAC78] dark:hover:border-[#AEAC78] bg-[#FCF0DA]/30 dark:bg-[#1E1A17]"
+                    ? "border-[#111827] dark:border-white bg-[#F9FAFB] dark:bg-[#18181B]"
+                    : "border-[#E5E7EB] dark:border-[#27272A] hover:border-[#9CA3AF] dark:hover:border-[#52525B] bg-[#F9FAFB]/60 dark:bg-[#18181B]/60"
                 }`}
               >
                 <input
@@ -455,29 +455,29 @@ export default function NewProductMicrositePage() {
 
                 {imagePreview ? (
                   <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
-                    <div className="h-24 w-24 rounded-xl overflow-hidden border border-[#DECBB0] dark:border-[#3D352F] bg-white shrink-0 shadow-sm">
+                    <div className="h-24 w-24 rounded-xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] bg-white shrink-0 shadow-xs">
                       <img src={imagePreview} alt="Product Preview" className="h-full w-full object-cover" />
                     </div>
                     <div className="space-y-1 text-center sm:text-left flex-1">
-                      <p className="text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">{productImage?.name}</p>
-                      <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-                        {productImage ? (productImage.size / 1024).toFixed(1) : 0} KB • Will be converted to WebP with 80% lossy compression
+                      <p className="text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">{productImage?.name}</p>
+                      <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                        {productImage ? (productImage.size / 1024).toFixed(1) : 0} KB • Converts to optimized WebP
                       </p>
-                      <span className="inline-block text-[11px] text-[#5A5B35] dark:text-[#AEAC78] underline">
-                        Click or drag to choose another photo
+                      <span className="inline-block text-xs font-medium text-[#111827] dark:text-white underline">
+                        Choose another image
                       </span>
                     </div>
                   </div>
                 ) : (
                   <div className="text-center space-y-2">
-                    <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5E5C9] dark:bg-[#2D2823] text-[#7A6F68] dark:text-[#B5AAA0]">
-                      <ImageIcon className="h-5 w-5 text-[#AEAC78]" />
+                    <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3F4F6] dark:bg-[#27272A] text-[#6B7280] dark:text-[#A1A1AA]">
+                      <ImageIcon className="h-5 w-5" />
                     </div>
-                    <p className="text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">
-                      Upload product packaging or bottle image, or <span className="text-[#AEAC78] underline">browse</span>
+                    <p className="text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                      Upload product packaging image, or <span className="underline">browse</span>
                     </p>
-                    <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-                      PNG, JPG, JPEG, AVIF • Auto-converted to optimized WebP
+                    <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                      PNG, JPG, JPEG, AVIF • Auto-converted to WebP
                     </p>
                   </div>
                 )}
@@ -485,9 +485,9 @@ export default function NewProductMicrositePage() {
             </div>
 
             {/* Drag & Drop ZIP Dropzone */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#4C4541] dark:text-[#FBF3E6]">
-                Product Static Website ZIP Archive *
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                Product static website ZIP archive *
               </label>
               <div
                 onDragOver={(e) => e.preventDefault()}
@@ -495,8 +495,8 @@ export default function NewProductMicrositePage() {
                 onClick={() => fileInputRef.current?.click()}
                 className={`relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 cursor-pointer transition-all ${
                   file
-                    ? "border-[#AEAC78] bg-[#F5E5C9]/40 dark:bg-[#2D2823]/60"
-                    : "border-[#DECBB0] dark:border-[#3D352F] hover:border-[#AEAC78] dark:hover:border-[#AEAC78] bg-[#FCF0DA]/30 dark:bg-[#1E1A17]"
+                    ? "border-[#111827] dark:border-white bg-[#F9FAFB] dark:bg-[#18181B]"
+                    : "border-[#E5E7EB] dark:border-[#27272A] hover:border-[#9CA3AF] dark:hover:border-[#52525B] bg-[#F9FAFB]/60 dark:bg-[#18181B]/60"
                 }`}
               >
                 <input
@@ -509,27 +509,27 @@ export default function NewProductMicrositePage() {
 
                 {file ? (
                   <div className="text-center space-y-2">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#AEAC78]/20 text-[#5A5B35] dark:text-[#AEAC78]">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-white dark:text-[#111827]">
                       <FileArchive className="h-6 w-6" />
                     </div>
-                    <p className="text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">{file.name}</p>
-                    <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
+                    <p className="text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">{file.name}</p>
+                    <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
                       {(file.size / (1024 * 1024)).toFixed(2)} MB • Ready to deploy
                     </p>
-                    <span className="inline-block text-[11px] text-[#5A5B35] dark:text-[#AEAC78] underline">
-                      Click to choose a different archive
+                    <span className="inline-block text-xs font-medium text-[#111827] dark:text-white underline">
+                      Choose a different archive
                     </span>
                   </div>
                 ) : (
                   <div className="text-center space-y-2">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5E5C9] dark:bg-[#2D2823] text-[#7A6F68] dark:text-[#B5AAA0]">
-                      <UploadCloud className="h-6 w-6 text-[#AEAC78]" />
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F3F4F6] dark:bg-[#27272A] text-[#6B7280] dark:text-[#A1A1AA]">
+                      <UploadCloud className="h-6 w-6" />
                     </div>
-                    <p className="text-sm font-semibold text-[#4C4541] dark:text-[#FBF3E6]">
-                      Drag & drop your product ZIP here, or <span className="text-[#AEAC78] underline">browse</span>
+                    <p className="text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                      Drag & drop your product ZIP here, or <span className="underline">browse</span>
                     </p>
-                    <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-                      Supports HTML, CSS, JS, images (PNG, JPG, SVG, WebP), fonts (max 50MB)
+                    <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                      HTML, CSS, JS, images, fonts (max 50MB)
                     </p>
                   </div>
                 )}
@@ -537,40 +537,40 @@ export default function NewProductMicrositePage() {
             </div>
 
             {/* Security checklist note */}
-            <div className="rounded-xl bg-[#FCF0DA]/60 dark:bg-[#1E1A17] border border-[#DECBB0] dark:border-[#3D352F] p-4 flex items-start gap-3 text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#AEAC78] mt-0.5" />
+            <div className="rounded-xl bg-[#F9FAFB] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] p-4 flex items-start gap-3 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#10B981] mt-0.5" />
               <div>
-                <p className="font-medium text-[#4C4541] dark:text-[#FBF3E6]">Automatic Extraction & WebP Image Optimization</p>
+                <p className="font-semibold text-[#111827] dark:text-[#F9FAFB]">Automatic extraction & WebP optimization</p>
                 <p className="mt-0.5 leading-relaxed">
-                  The archive must contain an <code className="text-[#4C4541] dark:text-[#FBF3E6] font-mono">index.html</code> entry point. All images found inside the archive are converted to compressed <code className="text-[#4C4541] dark:text-[#FBF3E6] font-mono">.webp</code> with relative paths updated in your markup.
+                  Archives must contain <code className="text-[#111827] dark:text-[#F9FAFB] font-mono">index.html</code>. Raster images inside the archive convert automatically to compressed <code className="text-[#111827] dark:text-[#F9FAFB] font-mono">.webp</code>.
                 </p>
               </div>
             </div>
           </div>
 
           {/* Submit Button */}
-          <div className="flex items-center justify-end gap-4">
+          <div className="flex items-center justify-end gap-3">
             <button
               type="button"
-              onClick={() => router.push("/products")}
-              className="rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] px-5 py-2.5 text-sm font-medium text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#F5E5C9] dark:hover:bg-[#2D2823] transition-colors cursor-pointer"
+              onClick={() => router.push("/admin")}
+              className="rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-5 py-2.5 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isDeploying || !file || !name}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-6 py-2.5 text-sm font-semibold text-[#2D2305] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-6 py-2.5 text-xs font-semibold text-white dark:text-[#111827] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs transition-all cursor-pointer"
             >
               {isDeploying ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>{deployStep || "Deploying Subdomain..."}</span>
+                  <span>{deployStep || "Deploying..."}</span>
                 </>
               ) : (
                 <>
                   <UploadCloud className="h-4 w-4" />
-                  Deploy Product Microsite
+                  Deploy product microsite
                 </>
               )}
             </button>

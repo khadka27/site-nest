@@ -100,22 +100,22 @@ export default function CustomSelect({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         className={cn(
-          "w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-all duration-150 cursor-pointer text-left shadow-sm",
-          "border-[#DECBB0] dark:border-[#3D352F] bg-[#FCF0DA]/50 dark:bg-[#1E1A17]",
-          "text-[#4C4541] dark:text-[#FBF3E6]",
+          "w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-all duration-150 cursor-pointer text-left shadow-xs",
+          "border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B]",
+          "text-[#111827] dark:text-[#F9FAFB]",
           isOpen
-            ? "border-[#AEAC78] ring-2 ring-[#AEAC78]/20"
-            : "hover:border-[#AEAC78]",
+            ? "border-[#111827] dark:border-white ring-2 ring-[#111827]/10 dark:ring-white/10"
+            : "hover:border-[#D1D5DB] dark:hover:border-[#3F3F46]",
           disabled && "opacity-50 cursor-not-allowed"
         )}
       >
-        <span className={cn("truncate block", !selectedOption && "text-[#7A6F68]/70 dark:text-[#B5AAA0]/70")}>
+        <span className={cn("truncate block", !selectedOption && "text-[#9CA3AF]")}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
           className={cn(
             "h-4 w-4 ml-2 shrink-0 transition-transform duration-200",
-            isOpen ? "rotate-180 text-[#AEAC78]" : "text-[#7A6F68] dark:text-[#B5AAA0]"
+            isOpen ? "rotate-180 text-[#111827] dark:text-white" : "text-[#6B7280] dark:text-[#9CA3AF]"
           )}
         />
       </button>
@@ -125,7 +125,7 @@ export default function CustomSelect({
         <div
           role="listbox"
           tabIndex={-1}
-          className="absolute z-50 mt-1.5 w-full rounded-xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] p-1.5 shadow-xl max-h-60 overflow-y-auto"
+          className="absolute z-50 mt-1.5 w-full rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] p-1.5 shadow-xl max-h-60 overflow-y-auto"
         >
           {placeholder && (
             <div
@@ -135,12 +135,12 @@ export default function CustomSelect({
               className={cn(
                 "flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors",
                 !value
-                  ? "bg-[#F2C46A]/25 dark:bg-[#F2C46A]/15 text-[#2D2305] dark:text-[#F2C46A] font-semibold"
-                  : "text-[#7A6F68] dark:text-[#B5AAA0] hover:bg-[#F5E5C9] dark:hover:bg-[#2D2823]"
+                  ? "bg-[#F3F4F6] dark:bg-[#27272A] text-[#111827] dark:text-white font-semibold"
+                  : "text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#27272A]/60"
               )}
             >
               <span>{placeholder}</span>
-              {!value && <Check className="h-3.5 w-3.5 text-[#AEAC78]" />}
+              {!value && <Check className="h-3.5 w-3.5 text-[#111827] dark:text-white" />}
             </div>
           )}
 
@@ -158,14 +158,14 @@ export default function CustomSelect({
                 className={cn(
                   "flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors",
                   isSelected
-                    ? "bg-[#F2C46A]/25 dark:bg-[#F2C46A]/15 text-[#2D2305] dark:text-[#F2C46A] font-semibold"
+                    ? "bg-[#F3F4F6] dark:bg-[#27272A] text-[#111827] dark:text-white font-semibold"
                     : isHighlighted
-                    ? "bg-[#F5E5C9] dark:bg-[#2D2823] text-[#4C4541] dark:text-[#FBF3E6]"
-                    : "text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#F5E5C9] dark:hover:bg-[#2D2823]"
+                    ? "bg-[#F9FAFB] dark:bg-[#27272A]/60 text-[#111827] dark:text-[#F9FAFB]"
+                    : "text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F9FAFB] dark:hover:bg-[#27272A]/60"
                 )}
               >
                 <span>{option.label}</span>
-                {isSelected && <Check className="h-3.5 w-3.5 text-[#AEAC78]" />}
+                {isSelected && <Check className="h-3.5 w-3.5 text-[#111827] dark:text-white" />}
               </div>
             );
           })}

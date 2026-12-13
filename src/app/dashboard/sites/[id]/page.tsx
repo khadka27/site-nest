@@ -137,17 +137,17 @@ export default function SiteDetailPage({
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#111827] dark:text-white" />
       </div>
     );
   }
 
   if (!site) {
     return (
-      <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-6 text-center text-red-300">
-        <p>{error || "Website not found"}</p>
-        <Link href="/dashboard/sites" className="mt-4 inline-block text-xs text-indigo-400 underline">
-          Back to My Websites
+      <div className="rounded-2xl border border-[#EF4444]/30 bg-[#FEF2F2] dark:bg-[#EF4444]/10 p-6 text-center text-[#DC2626] dark:text-[#F87171]">
+        <p className="text-sm font-medium">{error || "Website not found"}</p>
+        <Link href="/dashboard/sites" className="mt-4 inline-block text-xs font-semibold text-[#111827] dark:text-white underline">
+          Back to websites
         </Link>
       </div>
     );
@@ -163,95 +163,95 @@ export default function SiteDetailPage({
         <div>
           <Link
             href="/dashboard/sites"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Websites
+            Back to websites
           </Link>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-white">{site.name}</h1>
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">{site.name}</h1>
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                 isLive
-                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                  ? "bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#059669] dark:text-[#10B981] border border-[#10B981]/30"
                   : site.status === "DEPLOYING"
-                  ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                  : "bg-zinc-800 text-zinc-400"
+                  ? "bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B] border border-[#F59E0B]/30"
+                  : "bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA]"
               }`}
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-emerald-400" : "bg-amber-400"}`} />
+              <span className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-[#10B981]" : "bg-[#F59E0B]"}`} />
               {site.status}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             href={`/s/${site.subdomain}`}
             target="_blank"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-4 py-2 text-xs font-semibold text-white dark:text-[#111827] transition-colors shadow-xs"
           >
             <Globe className="h-3.5 w-3.5" />
-            Visit Live Site
+            Visit live site
             <ExternalLink className="h-3.5 w-3.5" />
           </Link>
           <Link
             href={`/dashboard/sites/${site.id}/deployments`}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] px-4 py-2 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#18181B] transition-colors"
           >
-            <Layers className="h-3.5 w-3.5 text-indigo-400" />
-            Deployment History
+            <Layers className="h-3.5 w-3.5" />
+            Deployment history
           </Link>
         </div>
       </div>
 
       {/* Info Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-          <span className="text-xs font-medium text-zinc-400">Subdomain</span>
-          <div className="mt-2 font-mono text-sm font-semibold text-indigo-400 truncate">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 shadow-xs">
+          <span className="text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Subdomain</span>
+          <div className="mt-2 font-mono text-sm font-semibold text-[#111827] dark:text-[#F9FAFB] truncate">
             {getSubdomainHost(site.subdomain)}
           </div>
-          <p className="mt-1 text-[11px] text-zinc-500">Served via Nginx Edge</p>
+          <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A1A1AA]">Served via edge static route</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-          <span className="text-xs font-medium text-zinc-400">Active Version</span>
-          <div className="mt-2 text-lg font-bold text-white">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 shadow-xs">
+          <span className="text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Active Version</span>
+          <div className="mt-2 text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">
             Version {latest?.version || 1}
           </div>
-          <p className="mt-1 text-[11px] text-zinc-500">
+          <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
             {latest?.filesCount ? `${latest.filesCount} static files` : "Immutable release"}
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-          <span className="text-xs font-medium text-zinc-400">Category</span>
-          <div className="mt-2 text-base font-semibold text-white">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 shadow-xs">
+          <span className="text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Category</span>
+          <div className="mt-2 text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
             {site.category?.name || "Uncategorized"}
           </div>
-          <p className="mt-1 text-[11px] text-zinc-500">Showcase classification</p>
+          <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A1A1AA]">Storefront classification</p>
         </div>
       </div>
 
       {/* Re-deploy / Upload New Version */}
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 space-y-6">
+      <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 sm:p-8 space-y-6 shadow-xs">
         <div>
-          <h2 className="text-lg font-semibold text-white">Deploy a New Version</h2>
-          <p className="mt-1 text-xs text-zinc-400">
-            Upload an updated ZIP archive to trigger an instant build. Previous versions remain available for 1-click rollback.
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">Deploy a New Version</h2>
+          <p className="mt-1 text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-2xl">
+            Upload an updated ZIP archive to publish a new release. Previous versions remain available for 1-click rollback.
           </p>
         </div>
 
         {uploadSuccess && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 flex items-center gap-2">
+          <div className="rounded-xl border border-[#10B981]/30 bg-[#ECFDF5] dark:bg-[#10B981]/10 p-4 text-xs font-medium text-[#059669] dark:text-[#10B981] flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" />
             <span>{uploadSuccess}</span>
           </div>
         )}
 
         {error && (
-          <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-4 text-xs text-red-300 flex items-center gap-2">
+          <div className="rounded-xl border border-[#EF4444]/30 bg-[#FEF2F2] dark:bg-[#EF4444]/10 p-4 text-xs font-medium text-[#DC2626] dark:text-[#F87171] flex items-center gap-2">
             <AlertCircle className="h-4 w-4" />
             <span>{error}</span>
           </div>
@@ -261,7 +261,7 @@ export default function SiteDetailPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-3 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/60 p-4 cursor-pointer hover:border-zinc-500 transition-colors"
+              className="flex items-center gap-3 rounded-xl border border-dashed border-[#D1D5DB] dark:border-[#3F3F46] bg-[#F9FAFB] dark:bg-[#18181B] p-4 cursor-pointer hover:border-[#111827] dark:hover:border-white transition-colors"
             >
               <input
                 ref={fileInputRef}
@@ -274,12 +274,12 @@ export default function SiteDetailPage({
                   }
                 }}
               />
-              <FileArchive className="h-6 w-6 text-indigo-400 shrink-0" />
+              <FileArchive className="h-6 w-6 text-[#111827] dark:text-white shrink-0" />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-white truncate">
+                <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] truncate">
                   {newFile ? newFile.name : "Select new ZIP archive..."}
                 </p>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
                   {newFile ? `${(newFile.size / (1024 * 1024)).toFixed(2)} MB` : "Click to browse"}
                 </p>
               </div>
@@ -288,10 +288,10 @@ export default function SiteDetailPage({
             <div>
               <input
                 type="text"
-                placeholder="Release notes / change log (optional)"
+                placeholder="Release notes (optional)"
                 value={changeLog}
                 onChange={(e) => setChangeLog(e.target.value)}
-                className="w-full h-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full h-full rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] focus:border-[#111827] dark:focus:border-white focus:outline-none"
               />
             </div>
           </div>
@@ -300,17 +300,17 @@ export default function SiteDetailPage({
             <button
               type="submit"
               disabled={!newFile || isUploading}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#111827] disabled:opacity-50 transition-colors shadow-xs cursor-pointer"
             >
               {isUploading ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Processing Release...</span>
+                  <span>Publishing release...</span>
                 </>
               ) : (
                 <>
                   <UploadCloud className="h-3.5 w-3.5" />
-                  Publish Version v{(latest?.version || 0) + 1}
+                  Publish version v{(latest?.version || 0) + 1}
                 </>
               )}
             </button>
@@ -319,19 +319,19 @@ export default function SiteDetailPage({
       </div>
 
       {/* Danger Zone */}
-      <div className="rounded-2xl border border-red-500/20 bg-red-950/10 p-6 flex items-center justify-between">
+      <div className="rounded-2xl border border-[#EF4444]/25 bg-[#FEF2F2]/60 dark:bg-[#EF4444]/5 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-sm font-semibold text-red-400">Delete Website</h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <h3 className="text-sm font-bold text-[#DC2626] dark:text-[#F87171]">Delete Website</h3>
+          <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-0.5 leading-relaxed">
             Permanently delete this website, all release assets, and release the subdomain.
           </p>
         </div>
         <button
           onClick={handleDeleteSite}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/20 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#EF4444]/40 bg-white dark:bg-[#18181B] px-4 py-2 text-xs font-semibold text-[#DC2626] dark:text-[#F87171] hover:bg-[#EF4444] hover:text-white transition-colors cursor-pointer shrink-0"
         >
           <Trash2 className="h-3.5 w-3.5" />
-          Delete Website
+          Delete website
         </button>
       </div>
     </div>

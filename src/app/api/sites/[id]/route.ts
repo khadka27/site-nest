@@ -7,6 +7,7 @@ import { getWebsiteDir } from "@/lib/storage";
 import fs from "fs/promises";
 import fsSync from "fs";
 import { logActivity } from "@/lib/activity";
+import { revalidateSeoPaths } from "@/lib/seo";
 import { z } from "zod";
 
 const updateSiteSchema = z.object({
@@ -105,6 +106,8 @@ export async function PATCH(
       metadata: { websiteId: id, changes: body },
     });
 
+    revalidateSeoPaths(["/products", `/products/${website.slug}`, `/products/${updated.slug}`]);
+
     return NextResponse.json({ website: updated });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Internal error";
@@ -149,6 +152,8 @@ export async function DELETE(
     action: "WEBSITE_DELETE",
     metadata: { websiteId: id, subdomain: website.subdomain },
   });
+
+  revalidateSeoPaths(["/products", `/products/${website.slug}`]);
 
   return NextResponse.json({ success: true });
 }

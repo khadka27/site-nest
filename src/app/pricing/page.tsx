@@ -10,102 +10,99 @@ export default function PricingPage() {
       name: "Free Starter",
       price: "$0",
       period: "forever",
-      description: "For students, personal portfolios, and hobby experiments.",
+      description: "For personal portfolios and lightweight product previews.",
       features: [
-        "Up to 3 Active Websites",
-        `Dedicated *.${SITE_DOMAIN} Subdomains`,
-        "100MB Total Storage",
-        "1-Click Version Rollbacks",
-        "Community Support",
+        "Up to 3 active websites",
+        `Dedicated *.${SITE_DOMAIN} subdomains`,
+        "100MB total storage",
+        "1-click version rollbacks",
+        "Community support",
       ],
       popular: false,
-      cta: "Explore Showcase",
-      ctaHref: "/sites",
+      cta: "Explore catalog",
+      ctaHref: "/products",
     },
     {
       name: "Pro Creator",
       price: "$12",
       period: "per month",
-      description: "Ideal for freelancers, developers, and agency showcases.",
+      description: "Ideal for brands, formulators, and product microsites.",
       features: [
-        "Unlimited Hosted Websites",
-        "Custom Domain Mapping",
-        "10GB High-Speed Storage",
-        "Priority Background Worker",
-        "Full Release History & Rollback",
-        "Visitor Analytics",
+        "Unlimited hosted microsites",
+        "Custom domain mapping",
+        "10GB high-speed storage",
+        "Automatic WebP image optimization",
+        "Full release history & rollback",
+        "Priority build queue",
       ],
       popular: true,
-      cta: "Explore Showcase",
-      ctaHref: "/sites",
+      cta: "Explore catalog",
+      ctaHref: "/products",
     },
     {
       name: "Business Fleet",
       price: "$49",
       period: "per month",
-      description: "For agencies and teams managing large client fleets.",
+      description: "For larger teams managing high-volume product catalogs.",
       features: [
         "Everything in Pro",
-        "Unlimited Team Members",
-        "100GB Dedicated Storage",
-        "Custom SSL Certificates",
-        "Audit Activity Logs & SSO",
-        "24/7 Priority Support",
+        "Unlimited team members",
+        "100GB dedicated storage",
+        "Wildcard SSL certificates",
+        "Audit activity logs",
+        "Priority support",
       ],
       popular: false,
-      cta: "Contact Team",
+      cta: "Contact team",
       ctaHref: "/contact",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FCF0DA] dark:bg-[#171513] text-[#4C4541] dark:text-[#FBF3E6] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#5A5B35] dark:text-[#AEAC78]">
-            TRANSPARENT HOSTING TIERS
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#4C4541] dark:text-[#FBF3E6]">
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-14 w-full">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
             Simple, predictable pricing
           </h1>
-          <p className="text-base text-[#7A6F68] dark:text-[#B5AAA0]">
-            Deploy your static websites instantly. Scale as your portfolio and visitor traffic grows.
+          <p className="text-base text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            Publish static microsites cleanly and scale storage as your catalog grows.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {plans.map((p, idx) => (
             <div
               key={idx}
-              className={`rounded-2xl border p-8 flex flex-col justify-between relative shadow-sm ${
+              className={`rounded-3xl border p-8 flex flex-col justify-between relative ${
                 p.popular
-                  ? "border-[#AEAC78] bg-[#FFF8ED] dark:bg-[#24201C] ring-2 ring-[#AEAC78]/30"
-                  : "border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C]"
+                  ? "border-[#111827] dark:border-white bg-white dark:bg-[#121214] shadow-md"
+                  : "border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214]"
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#AEAC78] text-[#171513] text-[10px] uppercase font-bold tracking-wider px-3 py-0.5 rounded-full shadow-sm">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#111827] text-white dark:bg-white dark:text-[#111827] text-xs font-semibold px-3.5 py-0.5 rounded-full">
                   Recommended
                 </span>
               )}
 
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-[#4C4541] dark:text-[#FBF3E6]">{p.name}</h3>
-                  <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0] mt-1">{p.description}</p>
+                  <h2 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">{p.name}</h2>
+                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1 leading-relaxed">{p.description}</p>
                 </div>
 
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-[#4C4541] dark:text-[#FBF3E6]">{p.price}</span>
-                  <span className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">/{p.period}</span>
+                  <span className="text-4xl font-extrabold text-[#111827] dark:text-[#F9FAFB]">{p.price}</span>
+                  <span className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">/{p.period}</span>
                 </div>
 
-                <ul className="space-y-2.5 pt-4 border-t border-[#DECBB0] dark:border-[#3D352F] text-xs text-[#4C4541] dark:text-[#FBF3E6]">
+                <ul className="space-y-2.5 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] text-sm text-[#4B5563] dark:text-[#D4D4D8]">
                   {p.features.map((f, fIdx) => (
-                    <li key={fIdx} className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-[#AEAC78] shrink-0" />
+                    <li key={fIdx} className="flex items-center gap-2.5 text-xs">
+                      <Check className="h-4 w-4 text-[#10B981] shrink-0" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -115,10 +112,10 @@ export default function PricingPage() {
               <div className="pt-8">
                 <Link
                   href={p.ctaHref}
-                  className={`w-full inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-semibold transition-all ${
+                  className={`w-full inline-flex items-center justify-center rounded-full py-2.5 text-xs font-semibold transition-all ${
                     p.popular
-                      ? "bg-[#F2C46A] hover:bg-[#E5B555] text-[#2D2305] shadow-sm"
-                      : "bg-[#F5E5C9] dark:bg-[#2D2823] text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#EAD6B5] dark:hover:bg-[#38312B] border border-[#DECBB0] dark:border-[#3D352F]"
+                      ? "bg-[#111827] hover:bg-[#1F2937] text-white dark:bg-white dark:text-[#111827] dark:hover:bg-[#E5E7EB]"
+                      : "bg-white dark:bg-[#18181B] text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] border border-[#E5E7EB] dark:border-[#27272A]"
                   }`}
                 >
                   {p.cta}

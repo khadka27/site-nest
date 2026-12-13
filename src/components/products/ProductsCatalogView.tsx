@@ -641,9 +641,6 @@ export default function ProductsCatalogView({
       <section className="pt-6 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#6B7280] dark:text-[#9CA3AF]">
-              CLINICAL SYNERGY
-            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
               Explore our recommendations
             </h2>

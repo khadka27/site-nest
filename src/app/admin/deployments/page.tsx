@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { UploadCloud, Layers } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
 import { getSubdomainHost } from "@/lib/domain";
 
@@ -19,25 +19,25 @@ export default async function AdminDeploymentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4C4541] dark:text-[#FBF3E6]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
             Platform Deployment Monitoring
           </h1>
-          <p className="text-sm text-[#7A6F68] dark:text-[#B5AAA0]">
-            Live stream of all background extraction pipelines, build durations, and error logs.
+          <p className="mt-1 text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            Stream of static extraction pipelines, package footprints, and build status records.
           </p>
         </div>
         <Link
           href="/dashboard/sites/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-4 py-2 text-xs font-semibold text-[#2D2305] shadow-sm transition-all shrink-0"
+          className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#111827] shadow-xs transition-all shrink-0"
         >
           <UploadCloud className="h-4 w-4" />
-          Upload & Deploy ZIP
+          Upload & deploy ZIP
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#24201C] overflow-hidden shadow-sm">
-        <table className="w-full text-left text-xs">
-          <thead className="bg-[#F5E5C9]/60 dark:bg-[#1E1A17] border-b border-[#DECBB0] dark:border-[#3D352F] text-[#7A6F68] dark:text-[#B5AAA0] uppercase text-[10px] tracking-wider font-semibold">
+      <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] overflow-x-auto shadow-xs">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-[#F9FAFB] dark:bg-[#18181B] border-b border-[#E5E7EB] dark:border-[#27272A] text-[#6B7280] dark:text-[#A1A1AA] text-xs font-semibold">
             <tr>
               <th className="px-5 py-3.5">Website</th>
               <th className="px-5 py-3.5">Version</th>
@@ -48,43 +48,43 @@ export default async function AdminDeploymentsPage() {
               <th className="px-5 py-3.5">Notes / Error</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DECBB0] dark:divide-[#3D352F]">
+          <tbody className="divide-y divide-[#E5E7EB] dark:divide-[#27272A] text-xs">
             {deployments.map((d) => (
-              <tr key={d.id} className="hover:bg-[#F5E5C9]/40 dark:hover:bg-[#2D2823] transition-colors">
+              <tr key={d.id} className="hover:bg-[#F9FAFB] dark:hover:bg-[#18181B]/60 transition-colors">
                 <td className="px-5 py-4">
-                  <p className="font-semibold text-[#4C4541] dark:text-[#FBF3E6]">{d.website.name}</p>
-                  <p className="font-mono text-[10px] text-[#7A6F68] dark:text-[#B5AAA0]">
+                  <p className="font-semibold text-[#111827] dark:text-[#F9FAFB] text-sm">{d.website.name}</p>
+                  <p className="font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA] mt-0.5">
                     {getSubdomainHost(d.website.subdomain)}
                   </p>
                 </td>
-                <td className="px-5 py-4 font-mono font-bold text-[#5A5B35] dark:text-[#AEAC78]">
+                <td className="px-5 py-4 font-mono font-bold text-[#111827] dark:text-[#F9FAFB]">
                   v{d.version}
                 </td>
                 <td className="px-5 py-4">
                   <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                       d.status === "LIVE"
-                        ? "bg-[#F2C46A]/25 text-[#2D2305] dark:text-[#F2C46A] border border-[#F2C46A]/40"
+                        ? "bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#059669] dark:text-[#10B981] border border-[#10B981]/30"
                         : d.status === "FAILED"
-                        ? "bg-red-500/10 text-red-500"
+                        ? "bg-[#FEF2F2] dark:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30"
                         : d.status === "ROLLED_BACK"
-                        ? "bg-amber-500/10 text-amber-500"
-                        : "bg-[#F5E5C9] text-[#7A6F68]"
+                        ? "bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B] border border-[#F59E0B]/30"
+                        : "bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA]"
                     }`}
                   >
                     {d.status}
                   </span>
                 </td>
-                <td className="px-5 py-4 font-mono text-[#7A6F68] dark:text-[#B5AAA0]">
+                <td className="px-5 py-4 font-mono text-[#6B7280] dark:text-[#A1A1AA]">
                   {d.fileSize ? formatBytes(d.fileSize) : "—"}
                 </td>
-                <td className="px-5 py-4 font-mono text-[#7A6F68] dark:text-[#B5AAA0]">
+                <td className="px-5 py-4 font-mono text-[#6B7280] dark:text-[#A1A1AA]">
                   {d.filesCount || "—"}
                 </td>
-                <td className="px-5 py-4 text-[#7A6F68] dark:text-[#B5AAA0]">
+                <td className="px-5 py-4 text-[#6B7280] dark:text-[#A1A1AA]">
                   {formatDate(d.createdAt)}
                 </td>
-                <td className="px-5 py-4 text-[#7A6F68] dark:text-[#B5AAA0] max-w-xs truncate">
+                <td className="px-5 py-4 text-[#6B7280] dark:text-[#A1A1AA] max-w-xs truncate">
                   {d.errorMessage || d.changeLog || "—"}
                 </td>
               </tr>

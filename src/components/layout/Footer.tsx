@@ -25,6 +25,8 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/" className="hover:text-[#111827] dark:hover:text-white transition-colors">Home</Link></li>
               <li><Link href="/products" className="hover:text-[#111827] dark:hover:text-white transition-colors">All Products</Link></li>
+              <li><Link href="/articles" className="hover:text-[#111827] dark:hover:text-white transition-colors">Research Articles</Link></li>
+              <li><Link href="/authors" className="hover:text-[#111827] dark:hover:text-white transition-colors">Authors & Experts</Link></li>
               <li><Link href="/about" className="hover:text-[#111827] dark:hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-[#111827] dark:hover:text-white transition-colors">Contact & Inquiries</Link></li>
             </ul>

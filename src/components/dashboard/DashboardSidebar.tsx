@@ -40,23 +40,25 @@ export default function DashboardSidebar({ userRole }: DashboardSidebarProps) {
   ];
 
   return (
-    <aside className="w-64 border-r border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#1E1A17] flex flex-col justify-between p-4 shrink-0 transition-colors duration-200">
+    <aside className="w-64 border-r border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] flex flex-col justify-between p-4 shrink-0 transition-colors duration-200">
       <div>
-        {/* Brand: Admin links to /admin; viewer links to /dashboard */}
+        {/* Brand */}
         <Link
           href={isAdminUser ? "/admin" : "/dashboard"}
-          className="flex items-center gap-2.5 px-3 py-3 font-bold text-lg text-[#4C4541] dark:text-[#FBF3E6] mb-6"
+          className="flex items-center gap-2.5 px-2.5 py-2 font-bold text-lg text-[#111827] dark:text-[#F9FAFB] mb-5"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2C46A] text-[#2D2305]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-white dark:text-[#111827]">
             <Layers className="h-4 w-4" />
           </div>
-          <span>Site<span className="text-[#AEAC78]">{isAdminUser ? "Admin" : "Nest"}</span></span>
+          <span className="font-extrabold tracking-tight">
+            {isAdminUser ? "SiteAdmin" : "SiteNest"}
+          </span>
         </Link>
 
         {/* Navigation list */}
         <div className="space-y-1">
-          <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#7A6F68] dark:text-[#B5AAA0]">
-            Control Panel
+          <div className="px-3 pb-1.5 text-[11px] font-semibold text-[#9CA3AF] dark:text-[#71717A]">
+            Workspace
           </div>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -66,15 +68,24 @@ export default function DashboardSidebar({ userRole }: DashboardSidebarProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors",
                   active
-                    ? "bg-[#F2C46A]/25 dark:bg-[#F2C46A]/15 text-[#2D2305] dark:text-[#F2C46A] border border-[#F2C46A]/40 font-semibold"
+                    ? "bg-[#F3F4F6] dark:bg-[#27272A] text-[#111827] dark:text-white font-semibold"
                     : item.highlight
-                    ? "text-[#4C4541] dark:text-[#FBF3E6] bg-[#F5E5C9]/80 dark:bg-[#24201C] border border-[#DECBB0] dark:border-[#3D352F] hover:bg-[#EAD6B5] dark:hover:bg-[#2D2823]"
-                    : "text-[#7A6F68] dark:text-[#B5AAA0] hover:text-[#4C4541] dark:hover:text-[#FBF3E6] hover:bg-[#F5E5C9]/50 dark:hover:bg-[#24201C]"
+                    ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] hover:bg-[#1F2937] dark:hover:bg-[#E5E7EB] my-1.5 font-semibold"
+                    : "text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white hover:bg-[#F9FAFB] dark:hover:bg-[#18181B]"
                 )}
               >
-                <Icon className={cn("h-4 w-4", active ? "text-[#5A5B35] dark:text-[#AEAC78]" : "text-[#7A6F68] dark:text-[#B5AAA0]")} />
+                <Icon
+                  className={cn(
+                    "h-4 w-4 shrink-0",
+                    active
+                      ? "text-[#111827] dark:text-white"
+                      : item.highlight
+                      ? "text-white dark:text-[#111827]"
+                      : "text-[#9CA3AF] dark:text-[#71717A]"
+                  )}
+                />
                 {item.label}
               </Link>
             );
@@ -83,15 +94,15 @@ export default function DashboardSidebar({ userRole }: DashboardSidebarProps) {
 
         {/* Admin Link if role permits */}
         {isAdminUser && (
-          <div className="mt-6 pt-6 border-t border-[#DECBB0] dark:border-[#3D352F]">
-            <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#5A5B35] dark:text-[#AEAC78]">
+          <div className="mt-6 pt-6 border-t border-[#E5E7EB] dark:border-[#27272A]">
+            <div className="px-3 pb-1.5 text-[11px] font-semibold text-[#9CA3AF] dark:text-[#71717A]">
               Administration
             </div>
             <Link
               href="/admin"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-[#4C4541] dark:text-[#FBF3E6] hover:bg-[#F5E5C9]/70 dark:hover:bg-[#24201C] border border-[#DECBB0] dark:border-[#3D352F] transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#111827] dark:text-[#F9FAFB] bg-[#F9FAFB] dark:bg-[#18181B] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] border border-[#E5E7EB] dark:border-[#27272A] transition-colors"
             >
-              <Shield className="h-4 w-4 text-[#AEAC78]" />
+              <Shield className="h-4 w-4 text-[#6B7280] dark:text-[#A1A1AA]" />
               Admin Portal
             </Link>
           </div>
@@ -99,30 +110,30 @@ export default function DashboardSidebar({ userRole }: DashboardSidebarProps) {
       </div>
 
       {/* Footer / Logout */}
-      <div className="pt-4 border-t border-[#DECBB0] dark:border-[#3D352F] space-y-1">
+      <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-1">
         {isAdminUser ? (
           <Link
             href="/admin"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#5A5B35] dark:text-[#AEAC78] font-semibold hover:bg-[#F5E5C9]/50 dark:hover:bg-[#24201C] transition-colors"
+            className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-[#111827] dark:text-white font-semibold hover:bg-[#F9FAFB] dark:hover:bg-[#18181B] transition-colors"
           >
             <span>Admin Center</span>
-            <span className="text-[10px] font-mono text-[#AEAC78]">Portal</span>
+            <span className="text-[10px] font-mono text-[#6B7280] dark:text-[#A1A1AA]">Portal</span>
           </Link>
         ) : (
           <Link
             href="/products"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#7A6F68] dark:text-[#B5AAA0] hover:text-[#4C4541] dark:hover:text-[#FBF3E6] hover:bg-[#F5E5C9]/50 dark:hover:bg-[#24201C] transition-colors"
+            className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white hover:bg-[#F9FAFB] dark:hover:bg-[#18181B] transition-colors"
           >
             <span>Product Catalog</span>
-            <span className="text-[10px] font-mono text-[#AEAC78]">Public</span>
+            <span className="text-[10px] font-mono text-[#6B7280] dark:text-[#A1A1AA]">Public</span>
           </Link>
         )}
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#EF4444] hover:bg-[#FEF2F2] dark:hover:bg-[#EF4444]/10 transition-colors cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
-          Sign Out
+          Sign out
         </button>
       </div>
     </aside>

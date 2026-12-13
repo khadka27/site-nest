@@ -22,32 +22,33 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="flex h-screen bg-[#FCF0DA] dark:bg-[#171513] text-[#4C4541] dark:text-[#FBF3E6] overflow-hidden font-sans transition-colors duration-200">
+    <div className="flex h-screen bg-[#F9FAFB] dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] overflow-hidden font-sans transition-colors duration-200">
       <AdminSidebar />
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         {/* Admin Top bar */}
-        <header className="h-16 border-b border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED]/80 dark:bg-[#1E1A17]/80 px-6 flex items-center justify-between shrink-0">
+        <header className="h-16 border-b border-[#E5E7EB] dark:border-[#27272A] bg-white/95 dark:bg-[#121214]/95 backdrop-blur-sm px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#5A5B35] dark:text-[#AEAC78] bg-[#AEAC78]/15 border border-[#AEAC78]/30 px-2.5 py-1 rounded-md">
-              SiteNest Control Center
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] px-3 py-1 rounded-full">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              Control Center
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-            <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#AEAC78]"></span>
-              PostgreSQL Connected
+          <div className="flex items-center gap-4 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+            <span className="hidden sm:flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]"></span>
+              Database ready
             </span>
-            <span className="border-l border-[#DECBB0] dark:border-[#3D352F] pl-4 text-[#4C4541] dark:text-[#FBF3E6] font-medium">
-              {user.name} ({user.role})
+            <span className="hidden md:inline border-l border-[#E5E7EB] dark:border-[#27272A] pl-4 text-[#111827] dark:text-[#F9FAFB] font-medium">
+              {user.name}
             </span>
-            
+
             <Link
               href="/dashboard/sites/new"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] px-3.5 py-1.5 text-xs font-semibold text-[#2D2305] shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-4 py-2 text-xs font-semibold text-white dark:text-[#111827] shadow-xs transition-all"
             >
               <UploadCloud className="h-3.5 w-3.5" />
-              Upload ZIP
+              Deploy site
             </Link>
 
             <ThemeToggle />

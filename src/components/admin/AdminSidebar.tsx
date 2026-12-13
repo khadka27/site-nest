@@ -19,6 +19,8 @@ import {
   Layers,
   ArrowLeft,
   UploadCloud,
+  BookOpen,
+  UserCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +47,8 @@ export default function AdminSidebar() {
     {
       title: "CMS & Content",
       items: [
+        { label: "Articles CMS", href: "/admin/articles", icon: BookOpen },
+        { label: "Authors CMS", href: "/admin/authors", icon: UserCheck },
         { label: "Homepage CMS", href: "/admin/homepage", icon: Sliders },
         { label: "Categories", href: "/admin/categories", icon: Tags },
         { label: "Static Pages", href: "/admin/pages", icon: FileText },
@@ -63,17 +67,17 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <aside className="w-64 border-r border-[#DECBB0] dark:border-[#3D352F] bg-[#FFF8ED] dark:bg-[#1E1A17] flex flex-col justify-between p-4 shrink-0 overflow-y-auto transition-colors duration-200">
+    <aside className="w-64 border-r border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] flex flex-col justify-between p-4 shrink-0 overflow-y-auto transition-colors duration-200">
       <div>
-        {/* Admin Header - Links to /admin, NOT public home */}
-        <div className="flex items-center justify-between px-3 py-2 mb-3">
-          <Link href="/admin" className="flex items-center gap-2 font-bold text-lg text-[#4C4541] dark:text-[#FBF3E6]">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2C46A] text-[#2D2305]">
+        {/* Admin Header */}
+        <div className="flex items-center justify-between px-2.5 py-2 mb-4">
+          <Link href="/admin" className="flex items-center gap-2.5 font-bold text-lg text-[#111827] dark:text-[#F9FAFB]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-white dark:text-[#111827] shadow-xs">
               <Layers className="h-4 w-4" />
             </div>
-            <span>Site<span className="text-[#AEAC78]">Admin</span></span>
+            <span className="font-extrabold tracking-tight">SiteAdmin</span>
           </Link>
-          <span className="text-[10px] font-mono uppercase bg-[#AEAC78]/20 text-[#5A5B35] dark:text-[#AEAC78] px-1.5 py-0.5 rounded font-semibold">
+          <span className="text-[11px] font-mono bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] px-2 py-0.5 rounded-full font-medium">
             v1.0
           </span>
         </div>
@@ -81,44 +85,51 @@ export default function AdminSidebar() {
         {/* Primary Action: Deploy New Site */}
         <Link
           href="/dashboard/sites/new"
-          className="flex items-center justify-center gap-2 w-full px-3 py-2.5 mb-3 rounded-xl bg-[#F2C46A] hover:bg-[#E5B555] text-[#2D2305] text-xs font-semibold shadow-sm transition-all"
+          className="flex items-center justify-center gap-2 w-full px-4 py-2.5 mb-3 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] text-white dark:text-[#111827] text-xs font-semibold shadow-xs transition-all"
         >
           <UploadCloud className="h-4 w-4" />
-          Deploy / Upload Site
+          Deploy new product
         </Link>
 
         {/* Back to User Dashboard */}
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 px-3 py-2 mb-4 rounded-lg text-xs font-medium text-[#7A6F68] dark:text-[#B5AAA0] hover:text-[#4C4541] dark:hover:text-[#FBF3E6] bg-[#F5E5C9]/60 dark:bg-[#24201C] border border-[#DECBB0] dark:border-[#3D352F] transition-colors"
+          className="flex items-center gap-2 px-3 py-2 mb-5 rounded-xl text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white bg-[#F9FAFB] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Dashboard
+          Workspace view
         </Link>
 
         {/* Navigation Sections */}
         <div className="space-y-5">
           {navSections.map((section) => (
             <div key={section.title}>
-              <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7A6F68] dark:text-[#B5AAA0]">
+              <div className="px-3 pb-1.5 text-[11px] font-semibold text-[#9CA3AF] dark:text-[#71717A]">
                 {section.title}
               </div>
               <div className="space-y-0.5">
                 {section.items.map((item) => {
                   const Icon = item.icon;
-                  const active = pathname === item.href;
+                  const active =
+                    pathname === item.href ||
+                    (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors",
+                        "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors",
                         active
-                          ? "bg-[#F2C46A]/25 dark:bg-[#F2C46A]/15 text-[#2D2305] dark:text-[#F2C46A] border border-[#F2C46A]/40 font-semibold"
-                          : "text-[#7A6F68] dark:text-[#B5AAA0] hover:text-[#4C4541] dark:hover:text-[#FBF3E6] hover:bg-[#F5E5C9]/70 dark:hover:bg-[#24201C]"
+                          ? "bg-[#F3F4F6] dark:bg-[#27272A] text-[#111827] dark:text-white font-semibold"
+                          : "text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white hover:bg-[#F9FAFB] dark:hover:bg-[#18181B]"
                       )}
                     >
-                      <Icon className={cn("h-4 w-4", active ? "text-[#5A5B35] dark:text-[#AEAC78]" : "text-[#7A6F68] dark:text-[#B5AAA0]")} />
+                      <Icon
+                        className={cn(
+                          "h-4 w-4 shrink-0",
+                          active ? "text-[#111827] dark:text-white" : "text-[#9CA3AF] dark:text-[#71717A]"
+                        )}
+                      />
                       {item.label}
                     </Link>
                   );
@@ -130,13 +141,13 @@ export default function AdminSidebar() {
       </div>
 
       {/* Logout button */}
-      <div className="pt-4 border-t border-[#DECBB0] dark:border-[#3D352F]">
+      <div className="pt-4 mt-4 border-t border-[#E5E7EB] dark:border-[#27272A]">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#EF4444] hover:bg-[#FEF2F2] dark:hover:bg-[#EF4444]/10 transition-colors cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
-          Sign Out
+          Sign out
         </button>
       </div>
     </aside>

@@ -93,7 +93,7 @@ export default function SiteDeploymentsPage({
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#111827] dark:text-white" />
       </div>
     );
   }
@@ -104,35 +104,37 @@ export default function SiteDeploymentsPage({
       <div>
         <Link
           href={`/dashboard/sites/${id}`}
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white mb-2"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Website Overview
+          Back to website overview
         </Link>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Deployment History & Rollback</h1>
-        <p className="text-sm text-zinc-400">
-          Review all version releases, inspect status and file metrics, or instantly roll back to any previous version.
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
+          Deployment History & Rollback
+        </h1>
+        <p className="mt-1 text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+          Review release versions, inspect file metrics, or restore a previous release with one click.
         </p>
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs text-emerald-300 flex items-center gap-2">
+        <div className="rounded-xl border border-[#10B981]/30 bg-[#ECFDF5] dark:bg-[#10B981]/10 p-4 text-xs font-medium text-[#059669] dark:text-[#10B981] flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4" />
           <span>{message}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-4 text-xs text-red-300 flex items-center gap-2">
+        <div className="rounded-xl border border-[#EF4444]/30 bg-[#FEF2F2] dark:bg-[#EF4444]/10 p-4 text-xs font-medium text-[#DC2626] dark:text-[#F87171] flex items-center gap-2">
           <AlertCircle className="h-4 w-4" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Deployments List */}
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 overflow-hidden divide-y divide-zinc-800">
+      <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] overflow-hidden divide-y divide-[#E5E7EB] dark:divide-[#27272A] shadow-xs">
         {deployments.length === 0 ? (
-          <div className="p-12 text-center text-xs text-zinc-500">
+          <div className="p-12 text-center text-sm text-[#6B7280] dark:text-[#A1A1AA]">
             No deployments recorded yet.
           </div>
         ) : (
@@ -144,54 +146,54 @@ export default function SiteDeploymentsPage({
             return (
               <div key={d.id} className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-sm font-bold text-white">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="font-mono text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
                       Version {d.version}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         isLive
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                          ? "bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#059669] dark:text-[#10B981] border border-[#10B981]/30"
                           : isFailed
-                          ? "bg-red-500/10 text-red-400 border border-red-500/20"
+                          ? "bg-[#FEF2F2] dark:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30"
                           : d.status === "ROLLED_BACK"
-                          ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                          : "bg-zinc-800 text-zinc-400"
+                          ? "bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B] border border-[#F59E0B]/30"
+                          : "bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA]"
                       }`}
                     >
                       {d.status}
                     </span>
                     {isLive && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-semibold bg-[#111827] text-white dark:bg-white dark:text-[#111827] px-2.5 py-0.5 rounded-full">
                         Active Release
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs text-zinc-300">
+                  <p className="text-xs text-[#4B5563] dark:text-[#D4D4D8]">
                     {d.changeLog || "Deployment"}
                   </p>
 
-                  <div className="flex items-center gap-4 text-[11px] text-zinc-500 font-mono">
+                  <div className="flex items-center gap-4 text-[11px] text-[#6B7280] dark:text-[#A1A1AA] font-mono">
                     <span>Deployed {formatDate(d.createdAt)}</span>
                     {d.fileSize ? <span>• {formatBytes(d.fileSize)}</span> : null}
                     {d.filesCount ? <span>• {d.filesCount} files</span> : null}
                   </div>
 
                   {d.errorMessage && (
-                    <p className="mt-2 text-xs text-red-400 font-mono bg-red-950/40 p-2 rounded border border-red-900/50">
+                    <p className="mt-2 text-xs text-[#DC2626] dark:text-[#F87171] font-mono bg-[#FEF2F2] dark:bg-[#EF4444]/10 p-2.5 rounded-lg border border-[#EF4444]/25">
                       Error: {d.errorMessage}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   {canRollback && (
                     <button
                       type="button"
                       onClick={() => handleRollback(d.version)}
                       disabled={rollingBackVersion === d.version}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-3.5 py-1.5 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] transition-colors cursor-pointer"
                     >
                       {rollingBackVersion === d.version ? (
                         <Loader2 className="h-3 w-3 animate-spin" />

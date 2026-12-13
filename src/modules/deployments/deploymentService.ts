@@ -13,6 +13,7 @@ import {
 } from "@/lib/storage";
 import { DeploymentStatus, WebsiteStatus } from "@prisma/client";
 import { logActivity } from "@/lib/activity";
+import { revalidateSeoPaths } from "@/lib/seo";
 
 export class DeploymentError extends Error {
   constructor(message: string) {
@@ -261,6 +262,8 @@ export async function executeDeployment(deploymentId: string): Promise<{ success
       },
     });
 
+    revalidateSeoPaths(["/products", `/products/${website.slug}`]);
+
     return { success: true };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
@@ -375,6 +378,8 @@ export async function rollbackDeployment(websiteId: string, targetVersion: numbe
       rolledBackToVersion: targetVersion,
     },
   });
+
+  revalidateSeoPaths(["/products", `/products/${target.website.slug}`]);
 
   return target;
 }

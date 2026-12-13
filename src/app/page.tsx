@@ -30,7 +30,7 @@ export default async function HomePage() {
     redirect("/admin");
   }
 
-  const [products, categories] = await Promise.all([
+  const [products, categories, articles] = await Promise.all([
     prisma.website.findMany({
       where: { status: "LIVE" },
       take: 6,
@@ -50,6 +50,11 @@ export default async function HomePage() {
       },
       orderBy: { name: "asc" },
     }),
+    prisma.article.findMany({
+      where: { published: true },
+      take: 3,
+      orderBy: { updatedAt: "desc" },
+    }),
   ]);
 
   return (
@@ -61,9 +66,9 @@ export default async function HomePage() {
         <section className="relative overflow-hidden py-20 sm:py-28 lg:py-32 border-b border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214]">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
             {/* Quality Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-4 py-1.5 text-xs font-semibold text-[#4B5563] dark:text-[#9CA3AF] shadow-sm mb-6">
-              <Leaf className="h-3.5 w-3.5 text-[#111827] dark:text-white" />
-              <span>Artisan Botanical Nutrition • Clinically Lab-Verified</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-4 py-1.5 text-xs font-semibold text-[#4B5563] dark:text-[#9CA3AF] shadow-xs mb-6">
+              <Leaf className="h-3.5 w-3.5 text-[#10B981]" />
+              <span>Lab-verified artisan botanical nutrition</span>
             </div>
 
             {/* Main Hero Headline */}
@@ -135,23 +140,19 @@ export default async function HomePage() {
         <section id="products" className="py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-              <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#6B7280] dark:text-[#9CA3AF]">
-                  TARGETED FORMULATIONS
-                </span>
+              <div className="space-y-2 max-w-xl">
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
                   Featured Botanical Products
                 </h2>
-                <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-                  Each supplement product is backed by full clinical transparency and its own dedicated live research microsite.
+                <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                  Each supplement formulation is backed by full clinical transparency and its own dedicated research microsite.
                 </p>
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:underline shrink-0"
               >
-                View Full Product Catalog
-                <ArrowRight className="h-4 w-4" />
+                View full catalog
               </Link>
             </div>
 
@@ -241,14 +242,11 @@ export default async function HomePage() {
         <section className="py-20 sm:py-28 border-t border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#6B7280] dark:text-[#9CA3AF]">
-                CLINICAL FOCUS
-              </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
                 Explore by Health Goal
               </h2>
-              <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-                Every formulation is categorized by its primary biological mechanism and clinical focus area.
+              <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                Every formulation is grouped by its primary biological mechanism and clinical focus area.
               </p>
             </div>
 
@@ -272,8 +270,8 @@ export default async function HomePage() {
                   </div>
                   <div className="mt-6 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                     <span>{cat._count.websites} Formulations</span>
-                    <span className="font-semibold text-[#111827] dark:text-white group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                      Shop Goal &rarr;
+                    <span className="font-semibold text-[#111827] dark:text-white inline-flex items-center gap-1">
+                      Browse category
                     </span>
                   </div>
                 </Link>
@@ -286,9 +284,6 @@ export default async function HomePage() {
         <section className="py-20 sm:py-28 border-t border-[#E5E7EB] dark:border-[#27272A]">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#6B7280] dark:text-[#9CA3AF]">
-                LAB TESTING & TRANSPARENCY
-              </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
                 The SiteNest Botanical Standard
               </h2>
@@ -330,6 +325,69 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* RESEARCH ARTICLES SECTION */}
+        {articles.length > 0 && (
+          <section className="py-20 sm:py-24 border-t border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214]">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div className="space-y-2 max-w-xl">
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
+                    Research Journal & Monographs
+                  </h2>
+                  <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                    Clinical dosing guides, bioactive extraction protocols, and formulation notes.
+                  </p>
+                </div>
+                <Link
+                  href="/articles"
+                  className="text-sm font-semibold text-[#111827] dark:text-white hover:underline shrink-0"
+                >
+                  Browse all articles
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {articles.map((article) => (
+                  <Link
+                    key={article.id}
+                    href={`/articles/${article.slug}`}
+                    className="group rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] p-5 flex flex-col justify-between hover:border-[#D1D5DB] dark:hover:border-[#3F3F46] transition-all shadow-xs"
+                  >
+                    <div className="space-y-4">
+                      {(article.coverImage || article.heroImage) && (
+                        <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3F4F6] dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A]">
+                          <img
+                            src={article.coverImage || article.heroImage || ""}
+                            alt={article.title}
+                            className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-300"
+                          />
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                        <span className="font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                          {article.category || "Research"}
+                        </span>
+                        <span>{article.readTime || "4 min read"}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB] leading-snug group-hover:underline underline-offset-4">
+                        {article.title}
+                      </h3>
+                      {article.description && (
+                        <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] line-clamp-2 leading-relaxed">
+                          {article.description}
+                        </p>
+                      )}
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] text-xs font-semibold text-[#111827] dark:text-white">
+                      Read article
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

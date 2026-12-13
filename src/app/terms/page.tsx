@@ -4,31 +4,33 @@ import { SITE_DOMAIN } from "@/lib/domain";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#FCF0DA] dark:bg-[#171513] text-[#4C4541] dark:text-[#FBF3E6] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
       <Navbar />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6 text-sm text-[#4C4541] dark:text-[#FBF3E6]">
-        <h1 className="text-3xl font-extrabold text-[#4C4541] dark:text-[#FBF3E6]">Terms of Service</h1>
-        <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">Last updated: November 2026</p>
+      <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8 w-full">
+        <div className="space-y-2 border-b border-[#E5E7EB] dark:border-[#27272A] pb-6">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] dark:text-[#F9FAFB]">Terms of Service</h1>
+          <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">Last updated: December 2026</p>
+        </div>
 
-        <section className="space-y-3 pt-4 border-t border-[#DECBB0] dark:border-[#3D352F]">
-          <h2 className="text-lg font-bold text-[#4C4541] dark:text-[#FBF3E6]">1. Permitted Content</h2>
-          <p className="text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-            SiteNest provides static website hosting. Users are solely responsible for all content, images, scripts, and media uploaded. Content must not violate intellectual property, distribute malware, engage in phishing, or contain harmful material.
+        <section className="space-y-2 max-w-prose">
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">1. Permitted Content</h2>
+          <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+            SiteNest provides static website hosting. Publishers are responsible for all content, images, scripts, and media uploaded, ensuring compliance with intellectual property and safety standards.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-[#4C4541] dark:text-[#FBF3E6]">2. Execution of Server-Side Code</h2>
-          <p className="text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-            SiteNest only hosts static client-side files (HTML, CSS, JS). Uploading server-side executables (.php, .sh, .exe, .py) is strictly prohibited and results in immediate automated rejection or account suspension.
+        <section className="space-y-2 max-w-prose">
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">2. Execution of Server-Side Code</h2>
+          <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+            SiteNest only serves static client-side files (HTML, CSS, JS, WebP, fonts). Server-side executables (.php, .sh, .exe, .py) are rejected automatically during validation.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-[#4C4541] dark:text-[#FBF3E6]">3. Subdomain Ownership</h2>
-          <p className="text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-            Subdomains (*.{SITE_DOMAIN}) remain the property of SiteNest and are allocated on a conditional basis. SiteNest reserves the right to reclaim reserved or abusive subdomains.
+        <section className="space-y-2 max-w-prose">
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">3. Subdomain Ownership</h2>
+          <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+            Subdomains (*.{SITE_DOMAIN}) remain managed by SiteNest and are allocated to approved product microsites on a conditional basis.
           </p>
         </section>
       </main>

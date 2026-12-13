@@ -81,6 +81,10 @@ export async function proxy(req: NextRequest) {
     url.pathname === "/" ||
     url.pathname === "/products" ||
     url.pathname.startsWith("/products/") ||
+    url.pathname === "/articles" ||
+    url.pathname.startsWith("/articles/") ||
+    url.pathname === "/authors" ||
+    url.pathname.startsWith("/authors/") ||
     url.pathname === "/about" ||
     url.pathname === "/contact" ||
     url.pathname === "/pricing" ||

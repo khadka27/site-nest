@@ -11,8 +11,11 @@ const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
 });
 
+const cached = globalThis.prismaGlobal;
+const hasLatestModels = Boolean(cached && "article" in cached && "author" in cached);
+
 export const prisma =
-  globalThis.prismaGlobal ??
+  (hasLatestModels ? cached : undefined) ??
   new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],

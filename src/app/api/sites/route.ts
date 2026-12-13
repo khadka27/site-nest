@@ -5,6 +5,7 @@ import { isAdmin } from "@/lib/permissions";
 import { slugify, isValidSubdomain } from "@/lib/utils";
 import { logActivity } from "@/lib/activity";
 import { WebsiteStatus } from "@prisma/client";
+import { revalidateSeoPaths } from "@/lib/seo";
 import { z } from "zod";
 
 const createSiteSchema = z.object({
@@ -142,6 +143,8 @@ export async function POST(req: NextRequest) {
       action: "WEBSITE_CREATE",
       metadata: { websiteId: website.id, subdomain: website.subdomain },
     });
+
+    revalidateSeoPaths(["/products", `/products/${website.slug}`]);
 
     return NextResponse.json({ website }, { status: 201 });
   } catch (err: unknown) {
