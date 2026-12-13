@@ -113,10 +113,10 @@ export async function GET(
 
   // 3. Resolve active release storage directory
   let targetDir = website.storagePath;
-  if (!targetDir || !fsSync.existsSync(targetDir)) {
+  if (!targetDir || !fsSync.existsSync(/*turbopackIgnore: true*/ targetDir)) {
     // Check release pointer symlink or latest live deployment
     const pointer = getReleasePointer(website.id);
-    if (fsSync.existsSync(pointer)) {
+    if (fsSync.existsSync(/*turbopackIgnore: true*/ pointer)) {
       targetDir = pointer;
     } else if (website.deployments.length > 0 && website.deployments[0].storagePath) {
       targetDir = website.deployments[0].storagePath;
@@ -125,30 +125,30 @@ export async function GET(
     }
   }
 
-  if (!fsSync.existsSync(targetDir)) {
+  if (!fsSync.existsSync(/*turbopackIgnore: true*/ targetDir)) {
     return new NextResponse("Static files directory not found on server", { status: 404 });
   }
 
   // 4. Resolve requested file path safely
   const relativeSubpath = pathSegments && pathSegments.length > 0 ? pathSegments.join("/") : "";
-  let requestedFile = path.resolve(targetDir, relativeSubpath);
+  let requestedFile = path.resolve(/*turbopackIgnore: true*/ targetDir, relativeSubpath);
 
   // Defense against path traversal outside the website directory
-  if (!requestedFile.startsWith(path.resolve(targetDir))) {
+  if (!requestedFile.startsWith(path.resolve(/*turbopackIgnore: true*/ targetDir))) {
     return new NextResponse("Forbidden", { status: 403 });
   }
 
   // If path is directory or empty, serve index.html
-  if (fsSync.existsSync(requestedFile) && fsSync.statSync(requestedFile).isDirectory()) {
+  if (fsSync.existsSync(/*turbopackIgnore: true*/ requestedFile) && fsSync.statSync(/*turbopackIgnore: true*/ requestedFile).isDirectory()) {
     requestedFile = path.join(requestedFile, "index.html");
-  } else if (!fsSync.existsSync(requestedFile)) {
+  } else if (!fsSync.existsSync(/*turbopackIgnore: true*/ requestedFile)) {
     // Check clean URLs (e.g. /about -> /about.html)
-    if (fsSync.existsSync(requestedFile + ".html")) {
+    if (fsSync.existsSync(/*turbopackIgnore: true*/ requestedFile + ".html")) {
       requestedFile = requestedFile + ".html";
     } else {
       // Fallback to 404.html if exists in site root
       const custom404 = path.join(targetDir, "404.html");
-      if (fsSync.existsSync(custom404)) {
+      if (fsSync.existsSync(/*turbopackIgnore: true*/ custom404)) {
         requestedFile = custom404;
       } else {
         return new NextResponse("File Not Found", { status: 404 });
@@ -157,7 +157,7 @@ export async function GET(
   }
 
   try {
-    const fileBuffer = await fs.readFile(requestedFile);
+    const fileBuffer = await fs.readFile(/*turbopackIgnore: true*/ requestedFile);
     const contentType = mime.lookup(requestedFile) || "application/octet-stream";
 
     // Set secure response headers

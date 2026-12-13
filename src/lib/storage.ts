@@ -4,11 +4,11 @@ import fsSync from "fs";
 import AdmZip from "adm-zip";
 
 // Storage root directory configuration
-export const STORAGE_ROOT = path.resolve(process.env.STORAGE_PATH || "./storage");
-export const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || path.join(STORAGE_ROOT, "uploads"));
+export const STORAGE_ROOT = path.resolve(/*turbopackIgnore: true*/ process.env.STORAGE_PATH || "./storage");
+export const UPLOAD_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR || path.join(STORAGE_ROOT, "uploads"));
 export const PENDING_DIR = path.join(UPLOAD_DIR, "pending");
-export const WEBSITE_DIR = path.resolve(process.env.WEBSITE_DIR || path.join(STORAGE_ROOT, "websites"));
-export const TEMP_DIR = path.resolve(process.env.TEMP_DIR || path.join(STORAGE_ROOT, "temporary"));
+export const WEBSITE_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.WEBSITE_DIR || path.join(STORAGE_ROOT, "websites"));
+export const TEMP_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.TEMP_DIR || path.join(STORAGE_ROOT, "temporary"));
 
 // Security restrictions
 export const MAX_ZIP_SIZE = 50 * 1024 * 1024; // 50MB
@@ -47,8 +47,8 @@ export const BLOCKED_EXTENSIONS = new Set([
 export async function ensureStorageDirectories(): Promise<void> {
   const dirs = [STORAGE_ROOT, UPLOAD_DIR, PENDING_DIR, WEBSITE_DIR, TEMP_DIR];
   for (const dir of dirs) {
-    if (!fsSync.existsSync(dir)) {
-      await fs.mkdir(dir, { recursive: true });
+    if (!fsSync.existsSync(/*turbopackIgnore: true*/ dir)) {
+      await fs.mkdir(/*turbopackIgnore: true*/ dir, { recursive: true });
     }
   }
 }

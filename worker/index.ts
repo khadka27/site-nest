@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { Worker } from "bullmq";
 import { DEPLOYMENT_QUEUE_NAME } from "@/modules/deployments/queue";
 import { processDeploymentJob, DeploymentJobData } from "./processors/deploymentProcessor";

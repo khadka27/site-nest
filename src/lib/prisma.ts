@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
@@ -7,7 +8,7 @@ declare global {
 }
 
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL || "postgresql://khadka27:ecom_pass@localhost:5432/sitenest",
+  connectionString: process.env.DATABASE_URL,
 });
 
 export const prisma =
