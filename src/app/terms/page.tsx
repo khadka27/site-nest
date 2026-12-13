@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { SITE_DOMAIN } from "@/lib/domain";
 
 export default function TermsPage() {
   return (
@@ -27,7 +28,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-[#4C4541] dark:text-[#FBF3E6]">3. Subdomain Ownership</h2>
           <p className="text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-            Subdomains (*.sitenest.com) remain the property of SiteNest and are allocated on a conditional basis. SiteNest reserves the right to reclaim reserved or abusive subdomains.
+            Subdomains (*.{SITE_DOMAIN}) remain the property of SiteNest and are allocated on a conditional basis. SiteNest reserves the right to reclaim reserved or abusive subdomains.
           </p>
         </section>
       </main>

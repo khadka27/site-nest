@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import CustomSelect from "@/components/ui/CustomSelect";
+import { SITE_DOMAIN, getSubdomainHost, getSubdomainUrl } from "@/lib/domain";
 import {
   UploadCloud,
   FileArchive,
@@ -315,7 +316,7 @@ export default function NewProductMicrositePage() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FCF0DA]/60 dark:bg-[#1E1A17] border border-[#DECBB0] dark:border-[#3D352F] rounded-xl p-4">
             <div className="font-mono text-sm text-[#5A5B35] dark:text-[#AEAC78] flex items-center gap-2">
               <Globe className="h-4 w-4" />
-              <span>{deployedProduct.subdomain}.sitenest.com</span>
+              <span>{getSubdomainHost(deployedProduct.subdomain)}</span>
             </div>
             <div className="flex items-center gap-3">
               <a
@@ -401,11 +402,11 @@ export default function NewProductMicrositePage() {
                   className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#4C4541] dark:text-[#FBF3E6] placeholder-[#7A6F68]/60 focus:outline-none font-mono"
                 />
                 <span className="flex items-center px-4 bg-[#F5E5C9]/80 dark:bg-[#2D2823] text-xs font-mono text-[#7A6F68] dark:text-[#B5AAA0] border-l border-[#DECBB0] dark:border-[#3D352F]">
-                  .sitenest.com
+                  .{SITE_DOMAIN}
                 </span>
               </div>
               <p className="text-[11px] text-[#7A6F68] dark:text-[#B5AAA0]">
-                Dedicated address: <span className="font-mono text-[#5A5B35] dark:text-[#AEAC78]">https://{subdomain || "your-product"}.sitenest.com</span>
+                Dedicated address: <span className="font-mono text-[#5A5B35] dark:text-[#AEAC78]">{getSubdomainUrl(subdomain || "your-product")}</span>
               </p>
             </div>
 

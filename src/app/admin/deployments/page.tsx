@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { UploadCloud, Layers } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 export default async function AdminDeploymentsPage() {
   const deployments = await prisma.deployment.findMany({
@@ -53,7 +54,7 @@ export default async function AdminDeploymentsPage() {
                 <td className="px-5 py-4">
                   <p className="font-semibold text-[#4C4541] dark:text-[#FBF3E6]">{d.website.name}</p>
                   <p className="font-mono text-[10px] text-[#7A6F68] dark:text-[#B5AAA0]">
-                    {d.website.subdomain}.sitenest.com
+                    {getSubdomainHost(d.website.subdomain)}
                   </p>
                 </td>
                 <td className="px-5 py-4 font-mono font-bold text-[#5A5B35] dark:text-[#AEAC78]">

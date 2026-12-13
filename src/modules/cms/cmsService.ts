@@ -83,7 +83,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: CMSSectionData[] = [
         {
           icon: "Zap",
           title: "Instant Subdomains",
-          description: "Every website gets its own dedicated subdomain (*.sitenest.com) automatically provisioned on upload.",
+          description: "Every website gets its own dedicated subdomain (*.topsupplementsonline.com) automatically provisioned on upload.",
         },
         {
           icon: "ShieldCheck",
@@ -130,7 +130,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: CMSSectionData[] = [
         {
           step: "02",
           title: "Drop & Select Subdomain",
-          description: "Choose your unique subdomain (e.g. portfolio.sitenest.com) and upload. Our engine validates structure instantly.",
+          description: "Choose your unique subdomain (e.g. portfolio.topsupplementsonline.com) and upload. Our engine validates structure instantly.",
         },
         {
           step: "03",
@@ -256,7 +256,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: CMSSectionData[] = [
         },
         {
           question: "How do subdomains work?",
-          answer: "When you upload your ZIP file, you choose a subdomain like 'myportfolio'. Once deployed, your site is instantly accessible at 'myportfolio.sitenest.com' (or through local preview).",
+          answer: "When you upload your ZIP file, you choose a subdomain like 'myportfolio'. Once deployed, your site is instantly accessible at 'myportfolio.topsupplementsonline.com' (or through local preview).",
         },
         {
           question: "How does the rollback system work?",

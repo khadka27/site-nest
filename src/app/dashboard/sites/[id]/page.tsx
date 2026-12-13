@@ -17,6 +17,7 @@ import {
   Settings,
 } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 interface WebsiteData {
   id: string;
@@ -209,7 +210,7 @@ export default function SiteDetailPage({
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
           <span className="text-xs font-medium text-zinc-400">Subdomain</span>
           <div className="mt-2 font-mono text-sm font-semibold text-indigo-400 truncate">
-            {site.subdomain}.sitenest.com
+            {getSubdomainHost(site.subdomain)}
           </div>
           <p className="mt-1 text-[11px] text-zinc-500">Served via Nginx Edge</p>
         </div>

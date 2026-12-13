@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
+import { getSubdomainHost } from "@/lib/domain";
 import { Leaf, ShieldCheck, Zap, Globe, Award } from "lucide-react";
 
 export const metadata = {
@@ -75,7 +76,7 @@ export default async function AboutPage() {
             </div>
             <h3 className="font-bold text-[#4C4541] dark:text-[#FBF3E6] text-base">Dedicated Product Subdomains</h3>
             <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0] leading-relaxed">
-              Each formulation (such as collagen.sitenest.com or magnesium.sitenest.com) is provisioned with an isolated static website detailing clinical trials, COA batch records, and exact dosing protocols.
+              Each formulation (such as {getSubdomainHost("collagen")} or {getSubdomainHost("magnesium")}) is provisioned with an isolated static website detailing clinical trials, COA batch records, and exact dosing protocols.
             </p>
           </div>
         </div>

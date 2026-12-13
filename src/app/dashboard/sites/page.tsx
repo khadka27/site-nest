@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { UploadCloud, Globe, ExternalLink, ArrowRight, Layers, Eye } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 export default async function MyWebsitesPage() {
   const user = await getCurrentUser();
@@ -90,7 +91,7 @@ export default async function MyWebsitesPage() {
 
                     <div className="flex items-center gap-4 mt-1 text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
                       <span className="font-mono text-[#5A5B35] dark:text-[#AEAC78]">
-                        {site.subdomain}.sitenest.com
+                        {getSubdomainHost(site.subdomain)}
                       </span>
                       {site.category && (
                         <span className="border-l border-[#DECBB0] dark:border-[#3D352F] pl-4">

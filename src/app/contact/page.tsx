@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CustomSelect from "@/components/ui/CustomSelect";
+import { SITE_DOMAIN } from "@/lib/domain";
 import { Mail, Send, CheckCircle2, Leaf, ShieldCheck, MapPin } from "lucide-react";
 
 export default function ContactPage() {
@@ -41,7 +42,7 @@ export default function ContactPage() {
             </div>
             <h3 className="font-bold text-sm text-[#4C4541] dark:text-[#FBF3E6]">Clinical Formulations</h3>
             <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-              formulations@sitenestbotanicals.com
+              formulations@{SITE_DOMAIN}
             </p>
           </div>
 
@@ -51,7 +52,7 @@ export default function ContactPage() {
             </div>
             <h3 className="font-bold text-sm text-[#4C4541] dark:text-[#FBF3E6]">COA & Lab Records</h3>
             <p className="text-xs text-[#7A6F68] dark:text-[#B5AAA0]">
-              quality@sitenestbotanicals.com
+              quality@{SITE_DOMAIN}
             </p>
           </div>
 

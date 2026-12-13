@@ -3,6 +3,7 @@
 import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { getSubdomainHost } from "@/lib/domain";
 import {
   Search,
   Star,
@@ -578,7 +579,7 @@ export default function ProductsCatalogView({
                       {/* Dedicated Subdomain Badge */}
                       <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] px-2.5 py-1 rounded-lg border border-[#E5E7EB] dark:border-[#27272A]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                        <span className="truncate">{product.subdomain}.sitenest.com</span>
+                        <span className="truncate">{getSubdomainHost(product.subdomain)}</span>
                       </div>
                     </div>
 

@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { getSubdomainHost } from "@/lib/domain";
 
 export const metadata = {
   title: "Frequently Asked Questions — SiteNest Showcase Directory",
@@ -23,7 +24,7 @@ export default function FAQPage() {
     },
     {
       q: "How are subdomains assigned and routed?",
-      a: "Each approved and deployed website receives an automatic wildcard subdomain (such as myproject.sitenest.com) served directly from high-speed storage without application runtime overhead.",
+      a: `Each approved and deployed website receives an automatic wildcard subdomain (such as ${getSubdomainHost("myproject")}) served directly from high-speed storage without application runtime overhead.`,
     },
     {
       q: "Who manages and publishes websites to SiteNest?",

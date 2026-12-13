@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { SITE_DOMAIN } from "@/lib/domain";
 
 export default function PricingPage() {
   const plans = [
@@ -12,7 +13,7 @@ export default function PricingPage() {
       description: "For students, personal portfolios, and hobby experiments.",
       features: [
         "Up to 3 Active Websites",
-        "Dedicated *.sitenest.com Subdomains",
+        `Dedicated *.${SITE_DOMAIN} Subdomains`,
         "100MB Total Storage",
         "1-Click Version Rollbacks",
         "Community Support",

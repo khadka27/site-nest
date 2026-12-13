@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
+import { getSubdomainHost } from "@/lib/domain";
 import {
   Globe,
   ArrowRight,
@@ -201,7 +202,7 @@ export default async function HomePage() {
 
                         <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] px-2.5 py-1 rounded-lg border border-[#E5E7EB] dark:border-[#27272A]">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                          <span className="truncate">{product.subdomain}.sitenest.com</span>
+                          <span className="truncate">{getSubdomainHost(product.subdomain)}</span>
                         </div>
 
                         {product.description && (
@@ -323,7 +324,7 @@ export default async function HomePage() {
                 </div>
                 <h4 className="font-bold text-[#111827] dark:text-[#F9FAFB] text-sm">Dedicated Subdomains</h4>
                 <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
-                  Every product is accompanied by its own independent static research site (e.g. collagen.sitenest.com) containing full clinical monographs and batch records.
+                  Every product is accompanied by its own independent static research site (e.g. {getSubdomainHost("collagen")}) containing full clinical monographs and batch records.
                 </p>
               </div>
             </div>

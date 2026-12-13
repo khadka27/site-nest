@@ -131,7 +131,7 @@ async function seed() {
       </div>
     </div>
     <a href="#" class="btn">View Certificate of Analysis</a>
-    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: collagen.sitenest.com</div>
+    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: collagen.topsupplementsonline.com</div>
   </div>
 </body>
 </html>`,
@@ -185,7 +185,7 @@ async function seed() {
       </div>
     </div>
     <a href="#" class="btn">Explore Clinical Monograph</a>
-    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: nootropics.sitenest.com</div>
+    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: nootropics.topsupplementsonline.com</div>
   </div>
 </body>
 </html>`,
@@ -239,7 +239,7 @@ async function seed() {
       </div>
     </div>
     <a href="#" class="btn">View Third-Party Lab Results</a>
-    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: magnesium.sitenest.com</div>
+    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: magnesium.topsupplementsonline.com</div>
   </div>
 </body>
 </html>`,
@@ -293,7 +293,7 @@ async function seed() {
       </div>
     </div>
     <a href="#" class="btn">View Extraction Process</a>
-    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: cordyceps.sitenest.com</div>
+    <div class="footer">SiteNest Botanical Nutrition • Dedicated Product Subdomain: cordyceps.topsupplementsonline.com</div>
   </div>
 </body>
 </html>`,
@@ -368,7 +368,7 @@ async function seed() {
       },
     });
 
-    console.log(`✓ Product seeded: ${item.name} (${item.subdomain}.sitenest.com)`);
+    console.log(`✓ Product seeded: ${item.name} (${item.subdomain}.topsupplementsonline.com)`);
   }
 
   console.log("=== Seeding Successfully Completed ===");

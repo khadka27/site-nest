@@ -12,6 +12,7 @@ import {
   Layers,
 } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 export default async function DashboardPage() {
   const user = await getCurrentUser();
@@ -168,7 +169,7 @@ export default async function DashboardPage() {
                         {site.name}
                       </h3>
                       <p className="mt-1 text-xs font-mono text-zinc-400 truncate">
-                        {site.subdomain}.sitenest.com
+                        {getSubdomainHost(site.subdomain)}
                       </p>
                     </div>
 

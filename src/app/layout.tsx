@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/domain";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SiteNest — Upload. Deploy. Go Live.",
-  description: "A platform to upload, manage, and host static websites through automatically generated subdomains.",
+  metadataBase: new URL(SITE_URL),
+  title: "SiteNest Botanicals — Targeted Botanical Nutrition & Bioactive Formulations",
+  description:
+    "Pure, lab-verified botanical supplements engineered for vitality, cognitive resilience, and cellular longevity. Each product features its own dedicated research microsite.",
 };
 
 export default function RootLayout({

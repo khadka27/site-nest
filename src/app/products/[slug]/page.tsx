@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
+import { getSubdomainHost, getSubdomainUrl } from "@/lib/domain";
 import {
   ExternalLink,
   ArrowLeft,
@@ -35,7 +36,7 @@ export async function generateMetadata({
 
   return {
     title: `${product.name} — SiteNest Botanicals`,
-    description: product.description || `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${product.subdomain}.sitenest.com.`,
+    description: product.description || `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${getSubdomainHost(product.subdomain)}.`,
   };
 }
 
@@ -121,7 +122,7 @@ export default async function ProductDetailPage({
               <div className="flex items-center gap-2 font-mono text-xs sm:text-sm text-[#6B7280] dark:text-[#9CA3AF]">
                 <span>Dedicated Product Subdomain:</span>
                 <span className="font-bold underline decoration-[#111827]/40 dark:decoration-white/40 text-[#111827] dark:text-white">
-                  {product.subdomain}.sitenest.com
+                  {getSubdomainHost(product.subdomain)}
                 </span>
               </div>
 
@@ -209,7 +210,7 @@ export default async function ProductDetailPage({
               Live Product Subdomain Sandboxed Preview
             </span>
             <span className="font-mono text-xs text-[#111827] dark:text-white font-semibold">
-              https://{product.subdomain}.sitenest.com
+              {getSubdomainUrl(product.subdomain)}
             </span>
           </div>
 
@@ -220,7 +221,7 @@ export default async function ProductDetailPage({
               <span className="h-2.5 w-2.5 rounded-full bg-[#D1D5DB] dark:bg-[#3F3F46]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#D1D5DB] dark:bg-[#3F3F46]" />
               <div className="ml-4 flex-1 max-w-md rounded-lg bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] px-3.5 py-1 text-xs font-mono text-[#6B7280] dark:text-[#9CA3AF] truncate flex items-center justify-between">
-                <span>https://{product.subdomain}.sitenest.com</span>
+                <span>{getSubdomainUrl(product.subdomain)}</span>
                 <span className="text-[10px] text-[#10B981] font-semibold">SSL SECURE</span>
               </div>
             </div>

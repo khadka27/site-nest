@@ -4,8 +4,8 @@ import { requireAdmin } from "@/lib/permissions";
 
 const DEFAULT_SETTINGS = [
   { key: "platform_name", value: "SiteNest" },
-  { key: "base_domain", value: "sitenest.com" },
-  { key: "website_base_domain", value: "sitenestusercontent.com" },
+  { key: "base_domain", value: "topsupplementsonline.com" },
+  { key: "website_base_domain", value: "topsupplementsonline.com" },
   { key: "max_upload_size_mb", value: 50 },
   { key: "max_uncompressed_mb", value: 250 },
   { key: "max_files_count", value: 3000 },

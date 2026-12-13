@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { UploadCloud, Globe, ExternalLink } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 export default async function AdminSitesPage() {
   const websites = await prisma.website.findMany({
@@ -58,7 +59,7 @@ export default async function AdminSitesPage() {
                     <p className="text-[11px] text-[#7A6F68] dark:text-[#B5AAA0]">{site.category?.name || "Uncategorized"}</p>
                   </td>
                   <td className="px-5 py-4 font-mono text-[#5A5B35] dark:text-[#AEAC78]">
-                    {site.subdomain}.sitenest.com
+                    {getSubdomainHost(site.subdomain)}
                   </td>
                   <td className="px-5 py-4">
                     <p className="text-[#4C4541] dark:text-[#FBF3E6]">{site.owner?.name || "Unknown"}</p>

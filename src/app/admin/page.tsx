@@ -12,6 +12,7 @@ import {
   Activity,
 } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { getSubdomainHost } from "@/lib/domain";
 
 export default async function AdminDashboardOverview() {
   const [
@@ -127,7 +128,7 @@ export default async function AdminDashboardOverview() {
                 <div>
                   <p className="font-semibold text-white">{d.website.name}</p>
                   <p className="font-mono text-zinc-400">
-                    {d.website.subdomain}.sitenest.com • v{d.version}
+                    {getSubdomainHost(d.website.subdomain)} • v{d.version}
                   </p>
                 </div>
                 <div className="text-right">

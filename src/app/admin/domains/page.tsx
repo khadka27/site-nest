@@ -1,4 +1,5 @@
 import { Globe, Network, ShieldCheck, CheckCircle2, Copy } from "lucide-react";
+import { SITE_DOMAIN } from "@/lib/domain";
 
 export default function AdminDomainsPage() {
   return (
@@ -9,7 +10,7 @@ export default function AdminDomainsPage() {
           Wildcard Subdomains & DNS Infrastructure
         </h1>
         <p className="text-sm text-zinc-400">
-          How automatic subdomains (*.sitenest.com) route traffic directly to your VPS.
+          How automatic subdomains (*.{SITE_DOMAIN}) route traffic directly to your VPS.
         </p>
       </div>
 
@@ -43,7 +44,7 @@ export default function AdminDomainsPage() {
             <div className="grid grid-cols-3 px-4 py-3 text-zinc-300">
               <span className="text-cyan-400 font-bold">CNAME</span>
               <span>www</span>
-              <span>sitenest.com</span>
+              <span>{SITE_DOMAIN}</span>
             </div>
           </div>
         </div>
@@ -53,10 +54,10 @@ export default function AdminDomainsPage() {
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-4 text-xs">
         <h3 className="text-sm font-semibold text-white">Wildcard SSL Certificate Integration</h3>
         <p className="text-zinc-400 leading-relaxed">
-          For production wildcard certificates (*.sitenest.com), use Let's Encrypt / Certbot with Cloudflare DNS challenge:
+          For production wildcard certificates (*.{SITE_DOMAIN}), use Let&apos;s Encrypt / Certbot with Cloudflare DNS challenge:
         </p>
         <pre className="rounded-xl bg-black/60 p-4 font-mono text-[11px] text-zinc-300 overflow-x-auto">
-          certbot certonly --dns-cloudflare --dns-cloudflare-credentials /root/.secrets/cloudflare.ini -d sitenest.com -d &apos;*.sitenest.com&apos;
+          certbot certonly --dns-cloudflare --dns-cloudflare-credentials /root/.secrets/cloudflare.ini -d {SITE_DOMAIN} -d &apos;*.{SITE_DOMAIN}&apos;
         </pre>
       </div>
     </div>

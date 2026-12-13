@@ -22,21 +22,31 @@ export async function proxy(req: NextRequest) {
   const url = req.nextUrl;
   const hostname = req.headers.get("host") || "";
 
-  // Extract base domain
-  const currentHost = hostname.replace(/:\d+$/, ""); // remove port
-  const baseDomain = (process.env.BASE_DOMAIN || "localhost").replace(/:\d+$/, "");
-  const websiteBaseDomain = (process.env.WEBSITE_BASE_DOMAIN || "").replace(/:\d+$/, "");
+  // Extract base domain (strip protocol, port, and leading www.)
+  const currentHost = hostname.replace(/:\d+$/, "").toLowerCase();
+  const baseDomain = (process.env.BASE_DOMAIN || "topsupplementsonline.com")
+    .replace(/^https?:\/\//, "")
+    .replace(/:\d+$/, "")
+    .replace(/^www\./, "")
+    .replace(/\/.*$/, "")
+    .toLowerCase();
+  const websiteBaseDomain = (process.env.WEBSITE_BASE_DOMAIN || "")
+    .replace(/^https?:\/\//, "")
+    .replace(/:\d+$/, "")
+    .replace(/^www\./, "")
+    .replace(/\/.*$/, "")
+    .toLowerCase();
 
   // Subdomain detection
   let subdomain: string | null = null;
 
-  if (currentHost.endsWith(baseDomain) && currentHost !== baseDomain) {
-    const candidate = currentHost.replace(`.${baseDomain}`, "");
+  if (currentHost.endsWith(`.${baseDomain}`)) {
+    const candidate = currentHost.slice(0, -(`.${baseDomain}`.length));
     if (candidate && !["www", "admin", "api", "app"].includes(candidate)) {
       subdomain = candidate;
     }
-  } else if (websiteBaseDomain && currentHost.endsWith(websiteBaseDomain) && currentHost !== websiteBaseDomain) {
-    const candidate = currentHost.replace(`.${websiteBaseDomain}`, "");
+  } else if (websiteBaseDomain && currentHost.endsWith(`.${websiteBaseDomain}`)) {
+    const candidate = currentHost.slice(0, -(`.${websiteBaseDomain}`.length));
     if (candidate) {
       subdomain = candidate;
     }
