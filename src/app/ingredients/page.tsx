@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { search, category } = await searchParams;
   const hasFilters = Boolean(search || category);
   return {
-    title: "Active Ingredients & Botanical Monographs — Top Supplements Online",
+    title: "Active Ingredients & Botanical Monographs - Top Supplements Online",
     description:
       "Explore bioactive compounds, standardized extracts, chelated minerals, and safety assays documented on Top Supplements Online.",
     alternates: {
@@ -206,11 +206,10 @@ export default async function IngredientsPage({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/ingredients"
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                !category
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${!category
                   ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
                   : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
-              }`}
+                }`}
             >
               All Ingredients
             </Link>
@@ -218,11 +217,10 @@ export default async function IngredientsPage({
               <Link
                 key={cat}
                 href={`/ingredients?category=${encodeURIComponent(cat)}`}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  category === cat
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${category === cat
                     ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
                     : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {cat}
               </Link>

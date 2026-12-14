@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import ContactPageView from "@/components/contact/ContactPageView";
 
 export const metadata = {
-  title: "Contact Us — Top Supplements Online",
+  title: "Contact Us - Top Supplements Online",
   description:
     "Get in touch with Top Supplements Online for formulation inquiries, batch COAs, technical microsite support, and clinical partnerships.",
   alternates: {

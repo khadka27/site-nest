@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Top Supplements Online — Targeted Botanical Nutrition & Bioactive Formulations",
+  title: "Top Supplements Online - Targeted Botanical Nutrition & Bioactive Formulations",
   description:
     "Pure, lab-verified botanical supplements engineered for vitality, cognitive resilience, and cellular longevity. Each product features its own dedicated research microsite.",
 };

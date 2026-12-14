@@ -35,11 +35,11 @@ export async function generateMetadata({
   });
 
   if (!article) {
-    return { title: "Article Not Found — Top Supplements Online" };
+    return { title: "Article Not Found - Top Supplements Online" };
   }
 
   return {
-    title: `${article.title} — Top Supplements Online`,
+    title: `${article.title} - Top Supplements Online`,
     description: article.description || article.title,
     alternates: {
       canonical: `/articles/${article.slug}`,

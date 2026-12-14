@@ -54,6 +54,10 @@ export default function CurvedArticleHero({
 
   const isDarkVariant = variant === "obsidian-split";
   const isReversed = variant === "reversed-split";
+  const displayAuthorName =
+    current.authorName && current.authorName.trim().toLowerCase() === "sitenest admin"
+      ? "Top Supplements Online"
+      : current.authorName;
 
   return (
     <div
@@ -70,7 +74,7 @@ export default function CurvedArticleHero({
         {/* ================================================================ */}
         <div
           className={cn(
-            "lg:col-span-6 relative z-10 p-5 sm:p-8 lg:p-12 flex flex-col justify-center space-y-4 sm:space-y-5 order-2",
+            "lg:col-span-6 relative z-10 p-5 sm:p-7 lg:p-9 flex flex-col justify-center space-y-3.5 sm:space-y-4 order-2",
             isReversed ? "lg:order-2" : "lg:order-1"
           )}
         >
@@ -107,7 +111,7 @@ export default function CurvedArticleHero({
           {mode === "detail" ? (
             <h1
               className={cn(
-                "text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-[1.16]",
+                "text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight leading-[1.22]",
                 isDarkVariant ? "text-white" : "text-[#111827] dark:text-[#F9FAFB]"
               )}
             >
@@ -116,7 +120,7 @@ export default function CurvedArticleHero({
           ) : (
             <h2
               className={cn(
-                "text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight leading-[1.16]",
+                "text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-[1.22]",
                 isDarkVariant ? "text-white" : "text-[#111827] dark:text-[#F9FAFB]"
               )}
             >
@@ -142,7 +146,7 @@ export default function CurvedArticleHero({
           )}
 
           {/* Author Attribution (if assigned) */}
-          {current.authorName && (
+          {displayAuthorName && (
             <p
               className={cn(
                 "text-xs font-medium",
@@ -158,7 +162,7 @@ export default function CurvedArticleHero({
                     isDarkVariant ? "text-white" : "text-[#111827] dark:text-[#F9FAFB]"
                   )}
                 >
-                  {current.authorName}
+                  {displayAuthorName}
                 </Link>
               ) : (
                 <span
@@ -167,7 +171,7 @@ export default function CurvedArticleHero({
                     isDarkVariant ? "text-white" : "text-[#111827] dark:text-[#F9FAFB]"
                   )}
                 >
-                  {current.authorName}
+                  {displayAuthorName}
                 </span>
               )}
             </p>
@@ -253,16 +257,16 @@ export default function CurvedArticleHero({
         {/* ================================================================ */}
         <div
           className={cn(
-            "lg:col-span-6 relative order-1 min-h-[220px] sm:min-h-[280px] lg:min-h-[380px] overflow-hidden",
-            isReversed ? "lg:order-1" : "lg:order-2",
-            isDarkVariant ? "bg-[#09090B]" : "bg-[#E5E7EB] dark:bg-[#18181B]"
+            "lg:col-span-6 relative order-1 min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] overflow-hidden flex items-center justify-center p-4 sm:p-6",
+            isReversed ? "lg:order-1 lg:pr-10" : "lg:order-2 lg:pl-12",
+            isDarkVariant ? "bg-[#09090B]" : "bg-[#141517] dark:bg-[#18181B]"
           )}
         >
           {current.imageUrl ? (
             <img
               src={current.imageUrl}
               alt={current.title}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="relative z-0 max-h-[280px] sm:max-h-[320px] lg:max-h-[340px] w-full object-contain rounded-xl"
             />
           ) : (
             <div
@@ -285,7 +289,7 @@ export default function CurvedArticleHero({
                 viewBox="0 0 100 400"
                 preserveAspectRatio="none"
                 className={cn(
-                  "hidden lg:block pointer-events-none absolute inset-y-0 -left-px h-full w-24",
+                  "hidden lg:block pointer-events-none absolute inset-y-0 -left-px h-full w-14",
                   isDarkVariant ? "text-[#111827]" : "text-[#F9FAFB] dark:text-[#121214]"
                 )}
               >
@@ -302,30 +306,30 @@ export default function CurvedArticleHero({
               {/* Editorial Bezier Control Accent (dot - line - square - dot) */}
               <div
                 aria-hidden="true"
-                className="hidden lg:flex pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 flex-col items-center z-10"
+                className="hidden lg:flex pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 flex-col items-center z-10"
               >
                 <span
                   className={cn(
-                    "h-2.5 w-2.5 rounded-full",
+                    "h-2 w-2 rounded-full",
                     isDarkVariant ? "bg-white" : "bg-[#111827] dark:bg-white"
                   )}
                 />
                 <div
                   className={cn(
-                    "relative w-px h-28 flex items-center justify-center",
+                    "relative w-px h-24 flex items-center justify-center",
                     isDarkVariant ? "bg-white/60" : "bg-[#111827]/70 dark:bg-white/60"
                   )}
                 >
                   <span
                     className={cn(
-                      "h-2.5 w-2.5 shrink-0",
+                      "h-2 w-2 shrink-0",
                       isDarkVariant ? "bg-white" : "bg-[#111827] dark:bg-white"
                     )}
                   />
                 </div>
                 <span
                   className={cn(
-                    "h-2.5 w-2.5 rounded-full",
+                    "h-2 w-2 rounded-full",
                     isDarkVariant ? "bg-white" : "bg-[#111827] dark:bg-white"
                   )}
                 />
@@ -336,7 +340,7 @@ export default function CurvedArticleHero({
               aria-hidden="true"
               viewBox="0 0 100 400"
               preserveAspectRatio="none"
-              className="hidden lg:block pointer-events-none absolute inset-y-0 -right-px h-full w-20 text-[#F9FAFB] dark:text-[#121214]"
+              className="hidden lg:block pointer-events-none absolute inset-y-0 -right-px h-full w-12 text-[#F9FAFB] dark:text-[#121214]"
             >
               <path d="M 100 0 L 22 0 Q 86 200 22 400 L 100 400 Z" fill="currentColor" />
             </svg>

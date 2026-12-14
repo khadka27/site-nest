@@ -37,7 +37,7 @@ export async function GET(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Microsite Not Found — Top Supplements Online</title>
+  <title>Microsite Not Found - Top Supplements Online</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #09090b; color: #f4f4f5; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
@@ -66,7 +66,7 @@ export async function GET(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Microsite Suspended — Top Supplements Online</title>
+  <title>Microsite Suspended - Top Supplements Online</title>
   <style>
     body { font-family: sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
     .card { background: #1e293b; border: 1px solid #ef4444; padding: 2.5rem; border-radius: 1rem; max-width: 480px; }

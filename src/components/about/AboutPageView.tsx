@@ -59,7 +59,7 @@ export interface AboutStatsProps {
   authorsCount: number;
 }
 
-/* Editable company milestones — customize years & copy as your timeline evolves */
+/* Editable company milestones - customize years & copy as your timeline evolves */
 const EDITABLE_TIMELINE = [
   {
     year: "2023",
@@ -211,7 +211,7 @@ const FALLBACK_TEAM: AboutAuthorCard[] = [
 const SAMPLE_TESTIMONIALS = [
   {
     quote:
-      "Having an isolated microsite for each supplement—complete with extraction notes and purity testing—makes clinical recommendations vastly easier for our patients.",
+      "Having an isolated microsite for each supplement-complete with extraction notes and purity testing-makes clinical recommendations vastly easier for our patients.",
     name: "Dr. Hannah Brooks",
     role: "Integrative Wellness Clinic (Sample Feedback)",
     initials: "HB",
@@ -315,7 +315,7 @@ export default function AboutPageView({
     <MotionConfig reducedMotion="user">
       <div className="w-full overflow-x-clip">
         {/* ============================================================ */}
-        {/* 1. HERO SECTION — WHO WE ARE                                 */}
+        {/* 1. HERO SECTION - WHO WE ARE                                 */}
         {/* ============================================================ */}
         <section className="relative overflow-hidden border-b border-[#E5E7EB] dark:border-[#27272A]">
           <div
@@ -348,7 +348,7 @@ export default function AboutPageView({
                 </h1>
 
                 <p className="text-base sm:text-lg text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-2xl">
-                  Top Supplements Online unites clinical botanical formulation with radical digital transparency—publishing verified lab assays, extraction specifications, and dedicated research microsites for every product we launch.
+                  Top Supplements Online unites clinical botanical formulation with radical digital transparency-publishing verified lab assays, extraction specifications, and dedicated research microsites for every product we launch.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3.5">
@@ -401,7 +401,7 @@ export default function AboutPageView({
         </section>
 
         {/* ============================================================ */}
-        {/* 2. COMPANY INTRODUCTION — EDITORIAL SPLIT                    */}
+        {/* 2. COMPANY INTRODUCTION - EDITORIAL SPLIT                    */}
         {/* ============================================================ */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -425,7 +425,7 @@ export default function AboutPageView({
                   Top Supplements Online started with a practical frustration: consumers and clinicians alike struggled to verify how raw botanical extracts were sourced, standardized, and purified behind glossy supplement labels.
                 </p>
                 <p>
-                  Instead of hiding behind proprietary blends, we engineered a platform where formulation science and web architecture meet. Each botanical release ships alongside its own isolated subdomain microsite—exposing chromatography summaries, chelation ratios, and real-world dosing protocols.
+                  Instead of hiding behind proprietary blends, we engineered a platform where formulation science and web architecture meet. Each botanical release ships alongside its own isolated subdomain microsite-exposing chromatography summaries, chelation ratios, and real-world dosing protocols.
                 </p>
                 <p>
                   From supercritical CO2 extraction to WebP-optimized digital product experiences, our multidisciplinary team ensures both physical potency and digital clarity live up to clinical scrutiny.
@@ -447,9 +447,8 @@ export default function AboutPageView({
                 <img
                   src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80"
                   alt="Botanical laboratory extraction and verification glassware"
-                  className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
-                    storyHovered ? "scale-[1.04]" : "scale-100"
-                  }`}
+                  className={`h-full w-full object-cover transition-transform duration-700 ease-out ${storyHovered ? "scale-[1.04]" : "scale-100"
+                    }`}
                 />
               </div>
 
@@ -503,7 +502,7 @@ export default function AboutPageView({
                   Clinical Potency Without Mystery
                 </h2>
                 <p className="text-sm sm:text-base opacity-80 leading-relaxed">
-                  To formulate bioavailable supplements free of synthetic fillers and deliver every product alongside clear, verifiable research monographs—empowering practitioners and everyday individuals to make informed nutritional decisions.
+                  To formulate bioavailable supplements free of synthetic fillers and deliver every product alongside clear, verifiable research monographs-empowering practitioners and everyday individuals to make informed nutritional decisions.
                 </p>
               </div>
             </motion.div>
@@ -526,7 +525,7 @@ export default function AboutPageView({
                   Open Scientific Proof for Every Formula
                 </h2>
                 <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
-                  We envision a botanical nutrition landscape where every supplement carries an accessible digital dossier—connecting soil provenance, extraction kinetics, and peer-reviewed trials directly to the people who rely on them.
+                  We envision a botanical nutrition landscape where every supplement carries an accessible digital dossier-connecting soil provenance, extraction kinetics, and peer-reviewed trials directly to the people who rely on them.
                 </p>
               </div>
             </motion.div>
@@ -629,9 +628,8 @@ export default function AboutPageView({
                   <div className="absolute left-2.5 top-2 md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2 h-4 w-4 rounded-full border-4 border-white dark:border-[#09090B] bg-[#111827] dark:bg-white shadow-xs z-10" />
 
                   <div
-                    className={`w-full md:w-[46%] ${
-                      isLeft ? "md:pr-4 md:text-left" : "md:order-2 md:pl-4"
-                    }`}
+                    className={`w-full md:w-[46%] ${isLeft ? "md:pr-4 md:text-left" : "md:order-2 md:pl-4"
+                      }`}
                   >
                     <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 space-y-3 shadow-xs">
                       <div className="flex items-center justify-between gap-2">
@@ -652,9 +650,8 @@ export default function AboutPageView({
                   </div>
 
                   <div
-                    className={`hidden md:block w-[46%] ${
-                      isLeft ? "md:order-2 md:pl-4" : "md:pr-4"
-                    }`}
+                    className={`hidden md:block w-[46%] ${isLeft ? "md:order-2 md:pl-4" : "md:pr-4"
+                      }`}
                   >
                     <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F3F4F6] dark:bg-[#18181B]">
                       <img
@@ -861,7 +858,7 @@ export default function AboutPageView({
                 Dedicated Microsite Architecture
               </h3>
               <p className="text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
-                Every product hosts its own fast static subdomain—packaging lab trials, stability notes, and WebP artwork independently without slow bloat.
+                Every product hosts its own fast static subdomain-packaging lab trials, stability notes, and WebP artwork independently without slow bloat.
               </p>
             </div>
 

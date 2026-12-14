@@ -44,11 +44,11 @@ export async function generateMetadata({
   });
 
   if (!ingredient) {
-    return { title: "Ingredient Not Found — Top Supplements Online" };
+    return { title: "Ingredient Not Found - Top Supplements Online" };
   }
 
   return {
-    title: `${ingredient.title} — Ingredient Monograph | Top Supplements Online`,
+    title: `${ingredient.title} - Ingredient Monograph | Top Supplements Online`,
     description: ingredient.description || ingredient.title,
     alternates: {
       canonical: `/ingredients/${ingredient.slug}`,
@@ -442,7 +442,7 @@ export default async function IngredientDetailPage({
             </div>
 
             <SeoFaqAccordion
-              heading={`${ingredient.title} — Frequently Asked Questions`}
+              heading={`${ingredient.title} - Frequently Asked Questions`}
               items={ingredientFaqs}
             />
 

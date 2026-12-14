@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { search, category } = await searchParams;
   const hasFilters = Boolean(search || category);
   return {
-    title: "Botanical Research Journal & Articles — Top Supplements Online",
+    title: "Botanical Research Journal & Articles - Top Supplements Online",
     description:
       "Clinical monographs, bioavailability guides, and formulation notes covering active botanicals and longevity nutrition.",
     alternates: {
@@ -207,8 +207,8 @@ export default async function ArticlesPage({
             <Link
               href="/articles"
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${!category
-                  ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
-                  : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
+                ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
+                : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
                 }`}
             >
               All Topics
@@ -218,8 +218,8 @@ export default async function ArticlesPage({
                 key={cat}
                 href={`/articles?category=${encodeURIComponent(cat)}`}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${category === cat
-                    ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
-                    : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
+                  ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
+                  : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
                   }`}
               >
                 {cat}

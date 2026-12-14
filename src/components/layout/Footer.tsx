@@ -36,7 +36,7 @@ export default function Footer() {
                 Ready to Elevate Your Daily Nutrition &amp; Cellular Longevity?
               </h2>
               <p className="text-sm sm:text-[15px] text-gray-300 leading-relaxed max-w-2xl">
-                Explore pure, third-party assayed botanical formulations engineered for cognitive clarity, mitochondrial vitality, and restorative sleep — each backed by transparent research monographs and dedicated microsites.
+                Explore pure, third-party assayed botanical formulations engineered for cognitive clarity, mitochondrial vitality, and restorative sleep - each backed by transparent research monographs and dedicated microsites.
               </p>
 
               {/* Newsletter Input + Primary Action Pill (Responsive Mobile Stack -> Row) */}

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { SITE_DOMAIN } from "@/lib/domain";
 
 export const metadata = {
-  title: "Privacy Policy — Top Supplements Online",
+  title: "Privacy Policy - Top Supplements Online",
   description:
     "How Top Supplements Online handles contact inquiries, research newsletter requests, essential preferences, and GDPR/CCPA data rights.",
   alternates: {

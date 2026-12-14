@@ -10,7 +10,7 @@ import { prisma } from "@/lib/prisma";
 import { normalizeSocialLinks } from "@/lib/seo";
 
 export const metadata = {
-  title: "About Us — Top Supplements Online",
+  title: "About Us - Top Supplements Online",
   description:
     "Discover the story, clinical nutrition mission, core values, timeline, and scientific research team behind Top Supplements Online.",
   alternates: {

@@ -22,7 +22,7 @@ export default function GlobalError({
   return (
     <html lang="en">
       <head>
-        <title>500 — Application Error | Top Supplements Online</title>
+        <title>500 - Application Error | Top Supplements Online</title>
       </head>
       <body className="m-0 p-0 bg-black">
         <StatusPage

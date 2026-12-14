@@ -21,7 +21,7 @@ import {
 import { Users } from "lucide-react";
 
 export const metadata = {
-  title: "Authors & Clinical Reviewers — Top Supplements Online",
+  title: "Authors & Clinical Reviewers - Top Supplements Online",
   description:
     "Meet our nutritional biochemists, formulation researchers, and editorial reviewers behind every monograph on Top Supplements Online.",
   alternates: {
@@ -142,13 +142,13 @@ export default async function AuthorsDirectoryPage() {
               const socialItems: SocialLink[] = [
                 ...(author.email
                   ? [
-                      {
-                        id: "mail",
-                        icon: "mail" as SocialIconName,
-                        label: author.email,
-                        href: `mailto:${author.email}`,
-                      },
-                    ]
+                    {
+                      id: "mail",
+                      icon: "mail" as SocialIconName,
+                      label: author.email,
+                      href: `mailto:${author.email}`,
+                    },
+                  ]
                   : []),
                 ...Object.entries(socials).map(([platform, url]) => ({
                   id: platform,
@@ -176,17 +176,14 @@ export default async function AuthorsDirectoryPage() {
                   metaText={
                     totalPublications === 0
                       ? "Editorial contributor"
-                      : `${author._count.articles} ${
-                          author._count.articles === 1 ? "article" : "articles"
-                        }${
-                          author._count.ingredients > 0
-                            ? ` · ${author._count.ingredients} ${
-                                author._count.ingredients === 1
-                                  ? "ingredient"
-                                  : "ingredients"
-                              }`
-                            : ""
+                      : `${author._count.articles} ${author._count.articles === 1 ? "article" : "articles"
+                      }${author._count.ingredients > 0
+                        ? ` · ${author._count.ingredients} ${author._count.ingredients === 1
+                          ? "ingredient"
+                          : "ingredients"
                         }`
+                        : ""
+                      }`
                   }
                   profileHref={`/authors/${author.slug}`}
                   actionButton={{
@@ -207,7 +204,7 @@ export default async function AuthorsDirectoryPage() {
                 Credential Verification
               </h2>
               <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
-                Every contributor lists transparent academic focus areas, direct editorial contact addresses, and attributed research guides—never anonymous AI copy.
+                Every contributor lists transparent academic focus areas, direct editorial contact addresses, and attributed research guides-never anonymous AI copy.
               </p>
             </div>
             <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-2.5">

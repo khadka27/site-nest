@@ -1,6 +1,6 @@
 "use client";
 /**
- * Corbel — Sales Analytics Dashboard, a free piece by Code and Chill.
+ * Corbel - Sales Analytics Dashboard, a free piece by Code and Chill.
  * Full Corbel app, every page: https://codeandchill.store/templates/corbel?utm_source=21st&utm_medium=code
  */
 
@@ -1041,7 +1041,7 @@ function RevenueChart({ scope }: { scope: Scope }) {
                   <div className="flex justify-between gap-[18px]"><dt className="opacity-70">Orders</dt><dd className="m-0 font-semibold"><Count value={(v * 1000) / AOV[scope]} format={num} duration={0.6} /></dd></div>
                   <div className="flex justify-between gap-[18px]">
                     <dt className="opacity-70">vs last year</dt>
-                    <dd className={`m-0 font-semibold ${yoy === null ? "" : yoy >= 0 ? "is-up" : "is-down"}`}>{yoy === null ? "—" : `${yoy >= 0 ? "+" : "−"}${Math.abs(yoy * 100).toFixed(1)}%`}</dd>
+                    <dd className={`m-0 font-semibold ${yoy === null ? "" : yoy >= 0 ? "is-up" : "is-down"}`}>{yoy === null ? "-" : `${yoy >= 0 ? "+" : "−"}${Math.abs(yoy * 100).toFixed(1)}%`}</dd>
                   </div>
                 </dl>
               </motion.div>
@@ -2918,13 +2918,13 @@ export default function CorbelDashboard({
     ...shownTabs.map((id) => ({ id, label: PAGES[id].label, locked: PAGES[id].full, count: id === "orders" ? openOrders : undefined })),
     ...(overTabs.length
       ? [{
-          id: "more" as const,
-          label: "More",
-          current: false,
-          trail: <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" className={`-ml-0.5 transition-transform ${moreMenu ? "rotate-180" : ""}`} />,
-          sr: curInMore && curTab ? `, showing ${PAGES[curTab].label}` : undefined,
-          attrs: { "aria-expanded": moreMenu, "aria-controls": moreMenu ? "cb-more-menu" : undefined },
-        }]
+        id: "more" as const,
+        label: "More",
+        current: false,
+        trail: <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" className={`-ml-0.5 transition-transform ${moreMenu ? "rotate-180" : ""}`} />,
+        sr: curInMore && curTab ? `, showing ${PAGES[curTab].label}` : undefined,
+        attrs: { "aria-expanded": moreMenu, "aria-controls": moreMenu ? "cb-more-menu" : undefined },
+      }]
       : []),
   ];
   const subs = curTab ? SUBS[curTab] : undefined;

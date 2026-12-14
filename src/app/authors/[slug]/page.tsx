@@ -30,14 +30,14 @@ export async function generateMetadata({
   const author = await prisma.author.findUnique({ where: { slug } });
 
   if (!author) {
-    return { title: "Author Not Found — Top Supplements Online" };
+    return { title: "Author Not Found - Top Supplements Online" };
   }
 
   return {
-    title: `${author.name} — Research Author | Top Supplements Online`,
+    title: `${author.name} - Research Author | Top Supplements Online`,
     description:
       author.bio ||
-      `${author.name}${author.expertise ? ` — Expert in ${author.expertise}` : ""} on Top Supplements Online.`,
+      `${author.name}${author.expertise ? ` - Expert in ${author.expertise}` : ""} on Top Supplements Online.`,
     alternates: {
       canonical: `/authors/${author.slug}`,
     },

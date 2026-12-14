@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { SITE_DOMAIN } from "@/lib/domain";
 
 export const metadata = {
-  title: "Terms of Use & Supplement Disclosures — Top Supplements Online",
+  title: "Terms of Use & Supplement Disclosures - Top Supplements Online",
   description:
     "Terms governing product dossiers, food supplement disclaimers, regional EU/international availability, and intellectual property for Top Supplements Online.",
   alternates: {

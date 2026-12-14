@@ -23,7 +23,7 @@ export async function generateMetadata({
   const { search, category } = await searchParams;
   const hasFilters = Boolean(search || category);
   return {
-    title: "Botanical Products & Bioactive Formulations — Top Supplements Online",
+    title: "Botanical Products & Bioactive Formulations - Top Supplements Online",
     description:
       "Explore our complete catalog of targeted botanical supplements, adaptogens, and bioactive longevity formulas. Each product features its own dedicated research microsite.",
     alternates: {
@@ -169,7 +169,7 @@ export default async function ProductsCatalogPage({
                 Formulation Standards Across Our Supplement Range
               </h2>
               <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
-                Every supplement listed on Top Supplements Online is selected for bioavailable delivery—such as fully reacted magnesium bisglycinate chelates, hydrolyzed marine peptides with vitamin C, and standardized 8:1 botanical fruiting-body extracts.
+                Every supplement listed on Top Supplements Online is selected for bioavailable delivery-such as fully reacted magnesium bisglycinate chelates, hydrolyzed marine peptides with vitamin C, and standardized 8:1 botanical fruiting-body extracts.
               </p>
               <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
                 Instead of relying on generic marketing copy, each product page discloses serving counts, active elemental values, Nutrient Reference Values (NRVs), allergen statements, and clear regional availability notices for European markets.

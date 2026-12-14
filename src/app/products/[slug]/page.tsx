@@ -88,11 +88,11 @@ export async function generateMetadata({
   });
 
   if (!product) {
-    return { title: "Product Not Found — Top Supplements Online" };
+    return { title: "Product Not Found - Top Supplements Online" };
   }
 
   return {
-    title: `${product.name} — Top Supplements Online`,
+    title: `${product.name} - Top Supplements Online`,
     description:
       product.description ||
       `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${getSubdomainHost(product.subdomain)}.`,
@@ -481,7 +481,7 @@ export default async function ProductDetailPage({
           </div>
 
           <SeoFaqAccordion
-            heading={`${product.name} — Frequently Asked Questions`}
+            heading={`${product.name} - Frequently Asked Questions`}
             items={productFaqs}
           />
 

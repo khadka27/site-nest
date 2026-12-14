@@ -455,7 +455,7 @@ export default function HomePageView({
                   Best Selling Supplements
                 </h2>
                 <p className="text-sm text-[#64748B] dark:text-[#A1A1AA]">
-                  Live laboratory-verified formulations—each linked directly to its Supplement Facts specification and microsite.
+                  Live laboratory-verified formulations-each linked directly to its Supplement Facts specification and microsite.
                 </p>
               </div>
               <Link
@@ -571,9 +571,8 @@ export default function HomePageView({
                   <Link
                     key={ing.id}
                     href={`/ingredients/${ing.slug}`}
-                    className={`group rounded-3xl border border-[#E2E8F0] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 flex flex-col justify-between gap-5 hover:border-[#14532D]/40 dark:hover:border-[#84CC16]/40 transition-colors ${
-                      i === 0 ? "md:col-span-1" : ""
-                    }`}
+                    className={`group rounded-3xl border border-[#E2E8F0] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 flex flex-col justify-between gap-5 hover:border-[#14532D]/40 dark:hover:border-[#84CC16]/40 transition-colors ${i === 0 ? "md:col-span-1" : ""
+                      }`}
                   >
                     <div className="space-y-3">
                       {ing.imageUrl && (
@@ -691,11 +690,10 @@ export default function HomePageView({
                       key={country.code}
                       type="button"
                       onClick={() => setSelectedCountry(country)}
-                      className={`min-h-[56px] rounded-2xl border p-3.5 text-left flex items-center gap-3 transition-all cursor-pointer ${
-                        active
+                      className={`min-h-[56px] rounded-2xl border p-3.5 text-left flex items-center gap-3 transition-all cursor-pointer ${active
                           ? "bg-[#14532D] border-[#14532D] text-white dark:bg-[#84CC16] dark:border-[#84CC16] dark:text-[#09090B] shadow-xs"
                           : "bg-white dark:bg-[#121214] border-[#E2E8F0] dark:border-[#27272A] text-[#111827] dark:text-[#F9FAFB] hover:border-[#14532D]/40 dark:hover:border-[#84CC16]/40"
-                      }`}
+                        }`}
                     >
                       <span className="text-xl leading-none">{country.flag}</span>
                       <div className="min-w-0">
@@ -703,11 +701,10 @@ export default function HomePageView({
                           {country.name}
                         </div>
                         <div
-                          className={`text-[10px] truncate ${
-                            active
+                          className={`text-[10px] truncate ${active
                               ? "text-white/80 dark:text-[#09090B]/75"
                               : "text-[#64748B] dark:text-[#A1A1AA]"
-                          }`}
+                            }`}
                         >
                           {country.currency}
                         </div>
@@ -960,9 +957,8 @@ export default function HomePageView({
                         {item.q}
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-[#14532D] dark:text-[#84CC16]" : ""
-                        }`}
+                        className={`h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#14532D] dark:text-[#84CC16]" : ""
+                          }`}
                       />
                     </button>
                     <AnimatePresence initial={false}>

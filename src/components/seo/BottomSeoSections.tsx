@@ -37,8 +37,8 @@ export function RelatedContentSection({
     kind === "product"
       ? Package
       : kind === "ingredient"
-      ? FlaskConical
-      : BookOpen;
+        ? FlaskConical
+        : BookOpen;
 
   return (
     <section className="space-y-5">
@@ -153,7 +153,7 @@ export function EditorialPolicyBanner({
             </span>
           ) : (
             <span className="text-[#6B7280] dark:text-[#A1A1AA]">
-              Editorial &amp; Quality Assurance Board — Top Supplements Online
+              Editorial &amp; Quality Assurance Board - Top Supplements Online
             </span>
           )}
         </div>

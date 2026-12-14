@@ -176,7 +176,7 @@ export default function ContactPageView() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-2xl">
-                Whether you have questions about bioactive formulations, want to launch a dedicated product microsite, need technical support, or are exploring a strategic partnership — our team is ready to help.
+                Whether you have questions about bioactive formulations, want to launch a dedicated product microsite, need technical support, or are exploring a strategic partnership - our team is ready to help.
               </p>
             </motion.div>
           </div>
@@ -429,11 +429,10 @@ export default function ContactPageView() {
                             }}
                             placeholder="Dr. Jordan Ellis"
                             aria-invalid={Boolean(errors.fullName)}
-                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${
-                              errors.fullName
+                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${errors.fullName
                                 ? "border-[#EF4444] focus:ring-2 focus:ring-[#EF4444]/20"
                                 : "border-[#E5E7EB] dark:border-[#27272A] focus:border-[#111827] dark:focus:border-white focus:ring-2 focus:ring-[#111827]/10 dark:focus:ring-white/10"
-                            }`}
+                              }`}
                           />
                           {errors.fullName && (
                             <p className="inline-flex items-center gap-1 text-[11px] text-[#EF4444] font-medium">
@@ -460,11 +459,10 @@ export default function ContactPageView() {
                             }}
                             placeholder="jordan@company.com"
                             aria-invalid={Boolean(errors.email)}
-                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${
-                              errors.email
+                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${errors.email
                                 ? "border-[#EF4444] focus:ring-2 focus:ring-[#EF4444]/20"
                                 : "border-[#E5E7EB] dark:border-[#27272A] focus:border-[#111827] dark:focus:border-white focus:ring-2 focus:ring-[#111827]/10 dark:focus:ring-white/10"
-                            }`}
+                              }`}
                           />
                           {errors.email && (
                             <p className="inline-flex items-center gap-1 text-[11px] text-[#EF4444] font-medium">
@@ -504,11 +502,10 @@ export default function ContactPageView() {
                             }}
                             placeholder="e.g. Microsite launch or batch COA"
                             aria-invalid={Boolean(errors.subject)}
-                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${
-                              errors.subject
+                            className={`w-full h-11 rounded-xl border px-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all ${errors.subject
                                 ? "border-[#EF4444] focus:ring-2 focus:ring-[#EF4444]/20"
                                 : "border-[#E5E7EB] dark:border-[#27272A] focus:border-[#111827] dark:focus:border-white focus:ring-2 focus:ring-[#111827]/10 dark:focus:ring-white/10"
-                            }`}
+                              }`}
                           />
                           {errors.subject && (
                             <p className="inline-flex items-center gap-1 text-[11px] text-[#EF4444] font-medium">
@@ -536,11 +533,10 @@ export default function ContactPageView() {
                           }}
                           placeholder="Share context about your project scope, formulation specifications, or timeline..."
                           aria-invalid={Boolean(errors.message)}
-                          className={`w-full rounded-xl border p-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all resize-y ${
-                            errors.message
+                          className={`w-full rounded-xl border p-3.5 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] bg-[#F9FAFB] dark:bg-[#18181B] focus:bg-white dark:focus:bg-[#121214] focus:outline-none transition-all resize-y ${errors.message
                               ? "border-[#EF4444] focus:ring-2 focus:ring-[#EF4444]/20"
                               : "border-[#E5E7EB] dark:border-[#27272A] focus:border-[#111827] dark:focus:border-white focus:ring-2 focus:ring-[#111827]/10 dark:focus:ring-white/10"
-                          }`}
+                            }`}
                         />
                         {errors.message && (
                           <p className="inline-flex items-center gap-1 text-[11px] text-[#EF4444] font-medium">
@@ -563,11 +559,10 @@ export default function ContactPageView() {
                                 setErrors((p) => ({ ...p, acceptedPrivacy: undefined }));
                               }
                             }}
-                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${
-                              acceptedPrivacy
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${acceptedPrivacy
                                 ? "bg-[#111827] border-[#111827] text-white dark:bg-white dark:border-white dark:text-[#111827]"
                                 : "border-[#D1D5DB] dark:border-[#3F3F46] bg-[#F9FAFB] dark:bg-[#18181B]"
-                            }`}
+                              }`}
                           >
                             {acceptedPrivacy && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                           </button>
@@ -847,9 +842,8 @@ export default function ContactPageView() {
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#6B7280] transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#111827] dark:text-white" : ""
-                      }`}
+                      className={`h-4 w-4 shrink-0 text-[#6B7280] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#111827] dark:text-white" : ""
+                        }`}
                     />
                   </button>
                   <AnimatePresence initial={false}>
