@@ -14,7 +14,9 @@ export default function Navbar() {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
+    { label: "Ingredients", href: "/ingredients" },
     { label: "Articles", href: "/articles" },
+    { label: "Authors", href: "/authors" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
@@ -43,7 +45,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links with Active Indicator Bar */}
-        <nav className="hidden md:flex items-center h-full gap-8 text-sm font-medium">
+        <nav className="hidden md:flex items-center h-full gap-4 lg:gap-7 text-sm font-medium">
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
@@ -51,7 +53,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative h-16 flex items-center px-1 text-sm font-semibold transition-colors duration-150",
+                  "relative h-16 flex items-center px-1 text-xs lg:text-sm font-semibold whitespace-nowrap transition-colors duration-150",
                   active
                     ? "text-[#111827] dark:text-white"
                     : "text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white"

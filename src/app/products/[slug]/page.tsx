@@ -32,11 +32,11 @@ export async function generateMetadata({
   });
 
   if (!product) {
-    return { title: "Product Not Found — SiteNest Botanicals" };
+    return { title: "Product Not Found - SiteNest Botanicals" };
   }
 
   return {
-    title: `${product.name} — SiteNest Botanicals`,
+    title: `${product.name} - SiteNest Botanicals`,
     description: product.description || `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${getSubdomainHost(product.subdomain)}.`,
   };
 }

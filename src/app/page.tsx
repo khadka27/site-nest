@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "SiteNest Botanicals — Targeted Botanical Nutrition & Bioactive Formulations",
+  title: "SiteNest Botanicals - Targeted Botanical Nutrition & Bioactive Formulations",
   description:
     "Pure, lab-verified botanical supplements engineered for vitality, cognitive resilience, and cellular longevity. Each product is accompanied by a dedicated research microsite.",
 };

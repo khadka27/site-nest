@@ -62,30 +62,29 @@ export default async function AdminDeploymentsPage() {
                 </td>
                 <td className="px-5 py-4">
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                      d.status === "LIVE"
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${d.status === "LIVE"
                         ? "bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#059669] dark:text-[#10B981] border border-[#10B981]/30"
                         : d.status === "FAILED"
-                        ? "bg-[#FEF2F2] dark:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30"
-                        : d.status === "ROLLED_BACK"
-                        ? "bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B] border border-[#F59E0B]/30"
-                        : "bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA]"
-                    }`}
+                          ? "bg-[#FEF2F2] dark:bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30"
+                          : d.status === "ROLLED_BACK"
+                            ? "bg-[#FFFBEB] dark:bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B] border border-[#F59E0B]/30"
+                            : "bg-[#F3F4F6] dark:bg-[#18181B] text-[#6B7280] dark:text-[#A1A1AA]"
+                      }`}
                   >
                     {d.status}
                   </span>
                 </td>
                 <td className="px-5 py-4 font-mono text-[#6B7280] dark:text-[#A1A1AA]">
-                  {d.fileSize ? formatBytes(d.fileSize) : "—"}
+                  {d.fileSize ? formatBytes(d.fileSize) : "-"}
                 </td>
                 <td className="px-5 py-4 font-mono text-[#6B7280] dark:text-[#A1A1AA]">
-                  {d.filesCount || "—"}
+                  {d.filesCount || "-"}
                 </td>
                 <td className="px-5 py-4 text-[#6B7280] dark:text-[#A1A1AA]">
                   {formatDate(d.createdAt)}
                 </td>
                 <td className="px-5 py-4 text-[#6B7280] dark:text-[#A1A1AA] max-w-xs truncate">
-                  {d.errorMessage || d.changeLog || "—"}
+                  {d.errorMessage || d.changeLog || "-"}
                 </td>
               </tr>
             ))}

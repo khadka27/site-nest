@@ -12,7 +12,9 @@ const adapter = new PrismaPg({
 });
 
 const cached = globalThis.prismaGlobal;
-const hasLatestModels = Boolean(cached && "article" in cached && "author" in cached);
+const hasLatestModels = Boolean(
+  cached && "article" in cached && "author" in cached && "ingredient" in cached
+);
 
 export const prisma =
   (hasLatestModels ? cached : undefined) ??

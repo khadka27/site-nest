@@ -22,13 +22,13 @@ export const HERO_STYLE_OPTIONS: {
 }[] = [
   {
     id: "editorial-split",
-    name: "Editorial Split",
-    description: "Title, excerpt, and key metadata beside a framed hero visual.",
+    name: "Editorial Curved Split",
+    description: "Light editorial panel on left beside curved visual showcase on right.",
   },
   {
     id: "full-bleed-overlay",
-    name: "Full-Bleed Cover",
-    description: "Wide cover backdrop with bold high-contrast headline overlay.",
+    name: "Obsidian Split Cover",
+    description: "Dark contrast content panel on left with curved right-hand cover image.",
   },
   {
     id: "minimal-centered",
@@ -37,8 +37,8 @@ export const HERO_STYLE_OPTIONS: {
   },
   {
     id: "journal-card",
-    name: "Journal Banner",
-    description: "Bordered archival card combining cover photography and summary.",
+    name: "Magazine Reversed Split",
+    description: "Curved left-hand showcase image paired with editorial content on right.",
   },
 ];
 

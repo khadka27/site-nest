@@ -44,7 +44,7 @@ export default async function AdminLogsPage() {
                   <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">{log.user?.email}</p>
                 </td>
                 <td className="px-5 py-3.5 font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA] max-w-md truncate">
-                  {log.metadata ? JSON.stringify(log.metadata) : "—"}
+                  {log.metadata ? JSON.stringify(log.metadata) : "-"}
                 </td>
                 <td className="px-5 py-3.5 text-[#6B7280] dark:text-[#A1A1AA] font-mono whitespace-nowrap">
                   {formatDate(log.createdAt)}

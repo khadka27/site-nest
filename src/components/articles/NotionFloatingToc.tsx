@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ListTree, X, ArrowUp } from "lucide-react";
+import { ListTree, X, ArrowUp, Pin, PinOff } from "lucide-react";
 import type { ArticleHeading } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +15,14 @@ export default function NotionFloatingToc({ headings }: NotionFloatingTocProps) 
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isPinned, setIsPinned] = useState<boolean>(true);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+  const [showMobilePill, setShowMobilePill] = useState<boolean>(false);
 
   useEffect(() => {
     if (headings.length === 0) return;
 
     const handleScroll = () => {
       const scrollTop = window.scrollY;
+      setShowMobilePill(scrollTop > 140);
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
@@ -109,10 +111,25 @@ export default function NotionFloatingToc({ headings }: NotionFloatingTocProps) 
                 <button
                   type="button"
                   onClick={() => setIsPinned(!isPinned)}
-                  className="text-[11px] font-medium text-[#6B7280] hover:text-[#111827] dark:hover:text-white cursor-pointer"
-                  title={isPinned ? "Auto-collapse to Notion rail" : "Pin outline"}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold border transition-colors cursor-pointer",
+                    isPinned
+                      ? "bg-[#F3F4F6] dark:bg-[#27272A] border-[#E5E7EB] dark:border-[#3F3F46] text-[#111827] dark:text-white"
+                      : "bg-transparent border-transparent text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white"
+                  )}
+                  title={isPinned ? "Unpin to Notion rail" : "Pin outline open"}
                 >
-                  {isPinned ? "Rail" : "Pin"}
+                  {isPinned ? (
+                    <>
+                      <Pin className="h-3 w-3" />
+                      <span>Pinned</span>
+                    </>
+                  ) : (
+                    <>
+                      <PinOff className="h-3 w-3" />
+                      <span>Pin</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -172,16 +189,18 @@ export default function NotionFloatingToc({ headings }: NotionFloatingTocProps) 
       {/* MOBILE & TABLET FLOATING TOC PILL + DRAWER                   */}
       {/* ============================================================ */}
       <div className="lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open table of contents"
-          className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#111827] dark:bg-white text-white dark:text-[#111827] px-4 py-2.5 text-xs font-semibold shadow-lg border border-black/10 dark:border-white/20 cursor-pointer"
-        >
-          <ListTree className="h-4 w-4" />
-          <span>Contents</span>
-          <span className="font-mono text-[11px] opacity-75">{progress}%</span>
-        </button>
+        {showMobilePill && (
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open table of contents"
+            className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#111827] dark:bg-white text-white dark:text-[#111827] px-4 py-2.5 text-xs font-semibold shadow-lg border border-black/10 dark:border-white/20 cursor-pointer transition-all"
+          >
+            <ListTree className="h-4 w-4" />
+            <span>Contents</span>
+            <span className="font-mono text-[11px] opacity-75">{progress}%</span>
+          </button>
+        )}
 
         {mobileOpen && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-xs p-0 sm:p-4">

@@ -40,6 +40,7 @@ model User {
   role         UserRole      @default(USER)
   websites     Website[]
   articles     Article[]
+  ingredients  Ingredient[]
   activityLogs ActivityLog[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
@@ -137,9 +138,10 @@ model Author {
   bio         String?   @db.Text
   expertise   String?
   avatarUrl   String?
-  socialLinks Json      @default("{}")
-  articles    Article[] @relation("ArticleCmsAuthor")
-  createdAt   DateTime  @default(now())
+  socialLinks Json         @default("{}")
+  articles    Article[]    @relation("ArticleCmsAuthor")
+  ingredients Ingredient[] @relation("IngredientCmsAuthor")
+  createdAt   DateTime     @default(now())
   updatedAt   DateTime  @updatedAt
 
   @@index([slug])
@@ -163,6 +165,31 @@ model Article {
   author          User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
   authorProfileId String?
   authorProfile   Author?  @relation("ArticleCmsAuthor", fields: [authorProfileId], references: [id], onDelete: SetNull)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+  @@index([authorProfileId])
+}
+
+model Ingredient {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String?
+  content         String   @db.Text
+  heroStyle       String   @default("editorial-split")
+  heroImage       String?
+  coverImage      String?
+  keyPoints       Json     @default("[]")
+  category        String?
+  readTime        String?
+  published       Boolean  @default(false)
+  authorId        String?
+  author          User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorProfileId String?
+  authorProfile   Author?  @relation("IngredientCmsAuthor", fields: [authorProfileId], references: [id], onDelete: SetNull)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

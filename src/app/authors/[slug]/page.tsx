@@ -27,14 +27,14 @@ export async function generateMetadata({
   const author = await prisma.author.findUnique({ where: { slug } });
 
   if (!author) {
-    return { title: "Author Not Found — SiteNest Botanicals" };
+    return { title: "Author Not Found - SiteNest Botanicals" };
   }
 
   return {
-    title: `${author.name} — Research Author | SiteNest Botanicals`,
+    title: `${author.name} - Research Author | SiteNest Botanicals`,
     description:
       author.bio ||
-      `${author.name}${author.expertise ? ` — Expert in ${author.expertise}` : ""} on SiteNest Botanicals.`,
+      `${author.name}${author.expertise ? ` - Expert in ${author.expertise}` : ""} on SiteNest Botanicals.`,
   };
 }
 

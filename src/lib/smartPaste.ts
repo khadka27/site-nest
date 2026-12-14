@@ -1,6 +1,6 @@
 /**
- * Smart Paste & Markdown/ChatGPT Transformer for Custom CMS Editor.
- * Converts pasted ChatGPT Markdown, HTML tables, and FAQ Q&A sections
+ * Smart Paste & Markdown/ Transformer for Custom CMS Editor.
+ * Converts pasted  Markdown, HTML tables, and FAQ Q&A sections
  * into clean, theme-safe semantic HTML with interactive <details> FAQs.
  */
 
@@ -73,7 +73,7 @@ function buildFaqHtml(question: string, answerParagraphs: string[]): string {
 }
 
 /**
- * Converts plain text or ChatGPT Markdown (headings, tables, lists, FAQs, bold/italic)
+ * Converts plain text or  Markdown (headings, tables, lists, FAQs, bold/italic)
  * into clean HTML matching `.article-prose`.
  */
 export function markdownOrTextToHtml(rawText: string): string {
@@ -305,7 +305,7 @@ export function markdownOrTextToHtml(rawText: string): string {
 }
 
 /**
- * Cleans external pasted HTML (e.g., direct copy-paste from ChatGPT browser UI)
+ * Cleans external pasted HTML (e.g., direct copy-paste from  browser UI)
  * by removing inline dark/light background styles and converting Q&A / FAQ patterns
  * into interactive <details class="cms-faq"> accordions.
  */
@@ -481,7 +481,7 @@ export function smartTransformPaste(htmlData: string, plainTextData: string): st
   const text = (plainTextData || "").trim();
   const html = (htmlData || "").trim();
 
-  // Detect strong Markdown cues in plain text (from ChatGPT "Copy" button, VS Code, etc.)
+  // Detect strong Markdown cues in plain text (from  "Copy" button, VS Code, etc.)
   const looksLikeMarkdown =
     /^#{1,4}\s+/m.test(text) ||
     /^\|.+\|\s*\n\|?\s*:?-{2,}/m.test(text) ||
@@ -495,7 +495,7 @@ export function smartTransformPaste(htmlData: string, plainTextData: string): st
     return markdownOrTextToHtml(text);
   }
 
-  // If HTML has rich ChatGPT tags (headings, tables, lists, bold), sanitize & format FAQs
+  // If HTML has rich  tags (headings, tables, lists, bold), sanitize & format FAQs
   if (hasRichStructureInHtml) {
     return sanitizeAndFormatPastedHtml(html);
   }

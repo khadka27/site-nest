@@ -59,6 +59,7 @@ export default function ArticleRichEditor({
 }: ArticleRichEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const imageUploadRef = useRef<HTMLInputElement>(null);
   const savedRangeRef = useRef<Range | null>(null);
   const slashTargetRef = useRef<{
@@ -67,8 +68,8 @@ export default function ArticleRichEditor({
     endOffset: number;
   } | null>(null);
 
-  const [viewMode, setViewMode] = useState<"split" | "edit" | "preview">("split");
-  const [showToc, setShowToc] = useState(true);
+  const [viewMode, setViewMode] = useState<"split" | "edit" | "preview">("edit");
+  const [showToc, setShowToc] = useState(false);
   const [showTablePicker, setShowTablePicker] = useState(false);
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(3);
@@ -90,17 +91,28 @@ export default function ArticleRichEditor({
     selectedIndex: number;
   }>({ visible: false, query: "", top: 0, left: 0, selectedIndex: 0 });
 
-  // Sync external initial value into contentEditable once or when reset
+  const lastSyncedHtmlRef = useRef<string | null>(null);
+
+  // Sync external or initial HTML into contentEditable cleanly without resetting cursor while typing
   useEffect(() => {
-    if (editorRef.current && editorRef.current.innerHTML !== value) {
-      editorRef.current.innerHTML = value || "";
+    if (viewMode === "preview" || !editorRef.current) return;
+    const el = editorRef.current;
+    const target = value || "";
+
+    if (
+      el.innerHTML !== target &&
+      (target !== lastSyncedHtmlRef.current || (el.innerHTML === "" && target !== ""))
+    ) {
+      el.innerHTML = target;
+      lastSyncedHtmlRef.current = target;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [value, viewMode]);
 
   const syncContent = useCallback(() => {
     if (editorRef.current) {
-      onChange(editorRef.current.innerHTML);
+      const html = editorRef.current.innerHTML;
+      lastSyncedHtmlRef.current = html;
+      onChange(html);
     }
   }, [onChange]);
 
@@ -152,8 +164,12 @@ export default function ArticleRichEditor({
 
     const rect = range.getBoundingClientRect();
     const wrapperRect = wrapperRef.current.getBoundingClientRect();
-
-    const top = Math.max(8, rect.top - wrapperRect.top - 52);
+    const minTop = (toolbarRef.current?.offsetHeight || 56) + 8;
+    const preferredAbove = rect.top - wrapperRect.top - 52;
+    const top =
+      preferredAbove >= minTop
+        ? preferredAbove
+        : Math.max(minTop, rect.bottom - wrapperRect.top + 8);
     const rawLeft = rect.left - wrapperRect.left + rect.width / 2;
     const clampedLeft = Math.min(
       Math.max(170, rawLeft),
@@ -431,8 +447,8 @@ export default function ArticleRichEditor({
     const targetRect =
       caretRect.height > 0 ? caretRect : fallbackRect || editorRef.current.getBoundingClientRect();
     const wrapperRect = wrapperRef.current.getBoundingClientRect();
-
-    const top = Math.max(48, targetRect.bottom - wrapperRect.top + 6);
+    const minTop = (toolbarRef.current?.offsetHeight || 56) + 6;
+    const top = Math.max(minTop, targetRect.bottom - wrapperRect.top + 6);
     const rawLeft = targetRect.left - wrapperRect.left;
     const maxLeft = Math.max(12, wrapperRect.width - 280);
     const left = Math.min(Math.max(12, rawLeft), maxLeft);
@@ -612,7 +628,7 @@ export default function ArticleRichEditor({
   return (
     <div
       ref={wrapperRef}
-      className="relative rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] shadow-xs overflow-visible"
+      className="relative flex flex-col rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] shadow-xs overflow-hidden"
     >
       {/* =================================================================== */}
       {/* FLOATING SELECTION POPUP TOOLBAR (APPEARS ON TEXT SELECTION)        */}
@@ -747,9 +763,12 @@ export default function ArticleRichEditor({
       )}
 
       {/* =================================================================== */}
-      {/* TOP STICKY FORMATTING & MODE BAR                                    */}
+      {/* TOP FIXED FORMATTING & MODE BAR                                     */}
       {/* =================================================================== */}
-      <div className="sticky top-0 z-30 rounded-t-2xl border-b border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div
+        ref={toolbarRef}
+        className="shrink-0 z-30 border-b border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2"
+      >
         <div
           className="flex flex-wrap items-center gap-1"
           onMouseDown={(e) => {
@@ -1197,7 +1216,7 @@ export default function ArticleRichEditor({
         {viewMode !== "preview" && (
           <div
             className={cn(
-              "p-6 min-h-[460px] max-h-[720px] overflow-y-auto",
+              "p-6 min-h-[420px] max-h-[65vh] overflow-y-auto",
               viewMode === "split"
                 ? showToc
                   ? "lg:col-span-5"
@@ -1227,7 +1246,7 @@ export default function ArticleRichEditor({
                   detectSlashCommand();
                 }
               }}
-              data-placeholder="Type / for commands (/h1, /h2, /faq, /table), paste directly from ChatGPT, or highlight text to format..."
+              data-placeholder="Type / for commands (/h1, /h2, /faq, /table), paste directly from Markdown or ChatGPT, or highlight text to format..."
               className="article-prose min-h-[400px] focus:outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-[#9CA3AF]"
             />
           </div>
@@ -1237,7 +1256,7 @@ export default function ArticleRichEditor({
         {(viewMode === "split" || viewMode === "preview") && (
           <div
             className={cn(
-              "p-6 bg-[#F9FAFB]/40 dark:bg-[#09090B]/30 min-h-[460px] max-h-[720px] overflow-y-auto",
+              "p-6 bg-[#F9FAFB]/40 dark:bg-[#09090B]/30 min-h-[420px] max-h-[65vh] overflow-y-auto",
               viewMode === "preview"
                 ? showToc
                   ? "lg:col-span-9"
@@ -1278,7 +1297,7 @@ export default function ArticleRichEditor({
         <span className="text-[11px]">
           Tip: Type <code className="font-mono font-semibold text-[#111827] dark:text-white">/h1</code>,{" "}
           <code className="font-mono font-semibold text-[#111827] dark:text-white">/table</code>,{" "}
-          <code className="font-mono font-semibold text-[#111827] dark:text-white">/faq</code> or paste ChatGPT output directly.
+          <code className="font-mono font-semibold text-[#111827] dark:text-white">/faq</code> or paste Markdown / ChatGPT output directly.
         </span>
       </div>
     </div>

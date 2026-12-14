@@ -7,7 +7,7 @@ import { isAdmin } from "@/lib/permissions";
 import ProductsCatalogView from "@/components/products/ProductsCatalogView";
 
 export const metadata = {
-  title: "Botanical Products & Bioactive Formulations — SiteNest Botanicals",
+  title: "Botanical Products & Bioactive Formulations - SiteNest Botanicals",
   description:
     "Explore our complete catalog of targeted botanical supplements, adaptogens, and bioactive longevity formulas. Each product features its own dedicated research microsite.",
 };

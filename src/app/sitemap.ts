@@ -5,13 +5,18 @@ import { SITE_URL, getSubdomainUrl } from "@/lib/domain";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, articles, authors] = await Promise.all([
+  const [products, articles, ingredients, authors] = await Promise.all([
     prisma.website.findMany({
       where: { status: "LIVE" },
       select: { slug: true, subdomain: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     }),
     prisma.article.findMany({
+      where: { published: true },
+      select: { slug: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    }),
+    prisma.ingredient.findMany({
       where: { published: true },
       select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
@@ -37,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/articles`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/ingredients`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
@@ -101,6 +112,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  const ingredientEntries: MetadataRoute.Sitemap = ingredients.map((ingredient) => ({
+    url: `${SITE_URL}/ingredients/${ingredient.slug}`,
+    lastModified: ingredient.updatedAt,
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
   const authorEntries: MetadataRoute.Sitemap = authors.map((author) => ({
     url: `${SITE_URL}/authors/${author.slug}`,
     lastModified: author.updatedAt,
@@ -112,6 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...productEntries,
     ...articleEntries,
+    ...ingredientEntries,
     ...authorEntries,
   ];
 }

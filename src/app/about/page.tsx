@@ -7,7 +7,7 @@ import { getSubdomainHost } from "@/lib/domain";
 import { Leaf, ShieldCheck, Zap, Globe, Award } from "lucide-react";
 
 export const metadata = {
-  title: "Botanical Philosophy & Purity Standards — SiteNest Botanicals",
+  title: "Botanical Philosophy & Purity Standards - SiteNest Botanicals",
   description:
     "Learn about our botanical extraction philosophy, clean sourcing commitments, and our standard of deploying an independent research microsite for every product.",
 };

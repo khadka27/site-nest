@@ -21,6 +21,7 @@ import {
   UploadCloud,
   BookOpen,
   UserCheck,
+  FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,7 @@ export default function AdminSidebar() {
       title: "CMS & Content",
       items: [
         { label: "Articles CMS", href: "/admin/articles", icon: BookOpen },
+        { label: "Ingredients CMS", href: "/admin/ingredients", icon: FlaskConical },
         { label: "Authors CMS", href: "/admin/authors", icon: UserCheck },
         { label: "Homepage CMS", href: "/admin/homepage", icon: Sliders },
         { label: "Categories", href: "/admin/categories", icon: Tags },

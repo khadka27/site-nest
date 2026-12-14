@@ -76,10 +76,7 @@ export function extractFaqsFromHtml(html: string): ParsedFaqItem[] {
   return items;
 }
 
-/**
- * Builds rich JSON-LD structured data for an Article (+ Author Person + Publisher + optional FAQPage).
- */
-export function buildArticleJsonLd(article: {
+export interface EditorialSeoInput {
   title: string;
   slug: string;
   description?: string | null;
@@ -98,50 +95,57 @@ export function buildArticleJsonLd(article: {
     socialLinks?: unknown;
   } | null;
   author?: { name: string | null } | null;
-}) {
-  const articleUrl = `${SITE_URL}/articles/${article.slug}`;
-  const imageUrl = toAbsoluteUrl(article.heroImage || article.coverImage);
-  const wordCount = article.content
+}
+
+function buildEditorialJsonLd(
+  item: EditorialSeoInput,
+  basePath: "/articles" | "/ingredients",
+  schemaType: "Article" | ["Article", "DefinedTerm"]
+) {
+  const itemUrl = `${SITE_URL}${basePath}/${item.slug}`;
+  const imageUrl = toAbsoluteUrl(item.heroImage || item.coverImage);
+  const wordCount = item.content
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")
     .filter(Boolean).length;
 
-  const authorSchema = article.authorProfile
+  const authorSchema = item.authorProfile
     ? {
         "@type": "Person",
-        name: article.authorProfile.name,
-        url: `${SITE_URL}/authors/${article.authorProfile.slug}`,
-        ...(article.authorProfile.email ? { email: article.authorProfile.email } : {}),
-        ...(article.authorProfile.expertise ? { jobTitle: article.authorProfile.expertise } : {}),
-        ...(article.authorProfile.avatarUrl
-          ? { image: toAbsoluteUrl(article.authorProfile.avatarUrl) }
+        name: item.authorProfile.name,
+        url: `${SITE_URL}/authors/${item.authorProfile.slug}`,
+        ...(item.authorProfile.email ? { email: item.authorProfile.email } : {}),
+        ...(item.authorProfile.expertise ? { jobTitle: item.authorProfile.expertise } : {}),
+        ...(item.authorProfile.avatarUrl
+          ? { image: toAbsoluteUrl(item.authorProfile.avatarUrl) }
           : {}),
-        ...(getSocialSameAs(article.authorProfile.socialLinks).length > 0
-          ? { sameAs: getSocialSameAs(article.authorProfile.socialLinks) }
+        ...(getSocialSameAs(item.authorProfile.socialLinks).length > 0
+          ? { sameAs: getSocialSameAs(item.authorProfile.socialLinks) }
           : {}),
       }
     : {
         "@type": "Person",
-        name: article.author?.name || "SiteNest Botanicals Editorial Team",
+        name: item.author?.name || "SiteNest Botanicals Editorial Team",
       };
 
-  const articleJsonLd = {
+  const mainJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": schemaType,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": articleUrl,
+      "@id": itemUrl,
     },
-    headline: article.title,
-    description: article.description || article.title,
-    url: articleUrl,
+    ...(basePath === "/ingredients" ? { name: item.title, termCode: item.slug } : {}),
+    headline: item.title,
+    description: item.description || item.title,
+    url: itemUrl,
     ...(imageUrl ? { image: [imageUrl] } : {}),
-    ...(article.category ? { articleSection: article.category } : {}),
+    ...(item.category ? { articleSection: item.category } : {}),
     wordCount,
-    datePublished: new Date(article.createdAt).toISOString(),
-    dateModified: new Date(article.updatedAt).toISOString(),
+    datePublished: new Date(item.createdAt).toISOString(),
+    dateModified: new Date(item.updatedAt).toISOString(),
     author: authorSchema,
     publisher: {
       "@type": "Organization",
@@ -154,9 +158,9 @@ export function buildArticleJsonLd(article: {
     },
   };
 
-  const faqs = extractFaqsFromHtml(article.content);
+  const faqs = extractFaqsFromHtml(item.content);
   if (faqs.length === 0) {
-    return [articleJsonLd];
+    return [mainJsonLd];
   }
 
   const faqJsonLd = {
@@ -172,7 +176,21 @@ export function buildArticleJsonLd(article: {
     })),
   };
 
-  return [articleJsonLd, faqJsonLd];
+  return [mainJsonLd, faqJsonLd];
+}
+
+/**
+ * Builds rich JSON-LD structured data for an Article (+ Author Person + Publisher + optional FAQPage).
+ */
+export function buildArticleJsonLd(article: EditorialSeoInput) {
+  return buildEditorialJsonLd(article, "/articles", "Article");
+}
+
+/**
+ * Builds rich JSON-LD structured data for an Ingredient monograph (+ DefinedTerm + Author Person + optional FAQPage).
+ */
+export function buildIngredientJsonLd(ingredient: EditorialSeoInput) {
+  return buildEditorialJsonLd(ingredient, "/ingredients", ["Article", "DefinedTerm"]);
 }
 
 /**

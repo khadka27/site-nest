@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -55,10 +55,11 @@ interface ArticleCmsFormProps {
   initialData?: ArticleFormData;
   authors?: AuthorOption[];
   mode: "create" | "edit";
+  entityType?: "article" | "ingredient";
 }
 
 const DEFAULT_HTML = `<h2>Clinical Overview & Bioavailability</h2>
-<p>Highlight any phrase in this editor to reveal the floating popup toolbar — change text into <strong>Headings (H1–H3)</strong>, apply <strong>Bold</strong> or <em>Italic</em>, or adjust font family and size.</p>
+<p>Highlight any phrase in this editor to reveal the floating popup toolbar - change text into <strong>Headings (H1–H3)</strong>, apply <strong>Bold</strong> or <em>Italic</em>, or adjust font family and size.</p>
 <h3>Standardized Extraction Metrics</h3>
 <p>Use the Table tool above to insert structured specification matrices or clinical trial dosing schedules.</p>
 <table>
@@ -89,7 +90,13 @@ export default function ArticleCmsForm({
   initialData,
   authors = [],
   mode,
+  entityType = "article",
 }: ArticleCmsFormProps) {
+  const isIngredient = entityType === "ingredient";
+  const apiBase = isIngredient ? "/api/cms/ingredients" : "/api/cms/articles";
+  const adminBase = isIngredient ? "/admin/ingredients" : "/admin/articles";
+  const publicPrefix = isIngredient ? "/ingredients/" : "/articles/";
+
   const router = useRouter();
   const coverInputRef = useRef<HTMLInputElement>(null);
   const heroInputRef = useRef<HTMLInputElement>(null);
@@ -98,7 +105,9 @@ export default function ArticleCmsForm({
   const [slug, setSlug] = useState(initialData?.slug || "");
   const [slugEdited, setSlugEdited] = useState(Boolean(initialData?.slug));
   const [description, setDescription] = useState(initialData?.description || "");
-  const [category, setCategory] = useState(initialData?.category || "Botanical Research");
+  const [category, setCategory] = useState(
+    initialData?.category || (isIngredient ? "Active Botanicals" : "Botanical Research")
+  );
   const [heroStyle, setHeroStyle] = useState<HeroStyle>(
     initialData?.heroStyle || "editorial-split"
   );
@@ -122,6 +131,50 @@ export default function ArticleCmsForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [slugStatus, setSlugStatus] = useState<"idle" | "checking" | "available" | "taken">("idle");
+  const [suggestedSlug, setSuggestedSlug] = useState<string | null>(null);
+
+  // Real-time debounced duplicate slug check
+  useEffect(() => {
+    const trimmed = slug.trim();
+    if (!trimmed) {
+      setSlugStatus("idle");
+      setSuggestedSlug(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    setSlugStatus("checking");
+
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ slug: trimmed });
+        if (mode === "edit" && initialData?.id) {
+          params.set("excludeId", initialData.id);
+        }
+        const res = await fetch(`${apiBase}/check-slug?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        const data = await res.json();
+        if (data.available) {
+          setSlugStatus("available");
+          setSuggestedSlug(null);
+        } else {
+          setSlugStatus("taken");
+          setSuggestedSlug(data.suggestedSlug || null);
+        }
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== "AbortError") {
+          setSlugStatus("idle");
+        }
+      }
+    }, 280);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [slug, mode, initialData?.id, apiBase]);
 
   const handleTitleChange = (val: string) => {
     setTitle(val);
@@ -174,6 +227,10 @@ export default function ArticleCmsForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (slugStatus === "taken") {
+      setError(`Slug "${slug}" is already in use. Choose a unique slug before saving.`);
+      return;
+    }
     setSaving(true);
     setError(null);
     setSuccess(null);
@@ -199,8 +256,8 @@ export default function ArticleCmsForm({
     try {
       const url =
         mode === "create"
-          ? "/api/cms/articles"
-          : `/api/cms/articles/${initialData?.id}`;
+          ? apiBase
+          : `${apiBase}/${initialData?.id}`;
       const method = mode === "create" ? "POST" : "PATCH";
 
       const res = await fetch(url, {
@@ -210,22 +267,25 @@ export default function ArticleCmsForm({
       });
 
       const data = await res.json();
+      const savedEntity = isIngredient ? data.ingredient : data.article;
       if (!res.ok) {
-        throw new Error(data.error || "Failed to save article");
+        throw new Error(
+          data.error || `Failed to save ${isIngredient ? "ingredient" : "article"}`
+        );
       }
 
       setSuccess(
         mode === "create"
-          ? "Article created and saved!"
-          : "Article changes saved!"
+          ? `${isIngredient ? "Ingredient" : "Article"} created and saved!`
+          : `${isIngredient ? "Ingredient" : "Article"} changes saved!`
       );
 
-      if (mode === "create" && data.article?.id) {
-        router.push(`/admin/articles/${data.article.id}`);
+      if (mode === "create" && savedEntity?.id) {
+        router.push(`${adminBase}/${savedEntity.id}`);
         router.refresh();
       } else {
-        if (data.article?.updatedAt) {
-          setLastUpdated(data.article.updatedAt);
+        if (savedEntity?.updatedAt) {
+          setLastUpdated(savedEntity.updatedAt);
         }
         router.refresh();
       }
@@ -242,14 +302,18 @@ export default function ArticleCmsForm({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB] dark:border-[#27272A]">
         <div>
           <Link
-            href="/admin/articles"
+            href={adminBase}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white mb-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to articles
+            {isIngredient ? "Back to ingredients" : "Back to articles"}
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
-            {mode === "create" ? "Create Research Article" : `Edit: ${title || "Article"}`}
+            {mode === "create"
+              ? isIngredient
+                ? "Create Ingredient Monograph"
+                : "Create Research Article"
+              : `Edit: ${title || (isIngredient ? "Ingredient" : "Article")}`}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#111827] dark:text-[#F9FAFB]">
@@ -288,7 +352,7 @@ export default function ArticleCmsForm({
 
           <button
             type="submit"
-            disabled={saving}
+            disabled={saving || slugStatus === "taken"}
             className="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-6 py-2.5 text-xs font-semibold text-white dark:text-[#111827] shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           >
             {saving ? (
@@ -296,7 +360,11 @@ export default function ArticleCmsForm({
             ) : (
               <Save className="h-4 w-4" />
             )}
-            {mode === "create" ? "Publish article" : "Save changes"}
+            {mode === "create"
+              ? isIngredient
+                ? "Publish ingredient"
+                : "Publish article"
+              : "Save changes"}
           </button>
         </div>
       </div>
@@ -321,17 +389,21 @@ export default function ArticleCmsForm({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 space-y-5 shadow-xs">
           <h2 className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
-            Article Identity & Summary
+            {isIngredient ? "Ingredient Identity & Summary" : "Article Identity & Summary"}
           </h2>
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
-              Article title *
+              {isIngredient ? "Ingredient name *" : "Article title *"}
             </label>
             <input
               type="text"
               required
-              placeholder="e.g. Bioavailability of Liposomal Magnesium Glycinate"
+              placeholder={
+                isIngredient
+                  ? "e.g. Magnesium Bisglycinate Chelate"
+                  : "e.g. Bioavailability of Liposomal Magnesium Glycinate"
+              }
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               className="w-full rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] px-3.5 py-2.5 text-sm font-semibold text-[#111827] dark:text-[#F9FAFB] placeholder-[#9CA3AF] focus:border-[#111827] dark:focus:border-white focus:outline-none"
@@ -343,9 +415,18 @@ export default function ArticleCmsForm({
               <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
                 URL slug *
               </label>
-              <div className="flex rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] overflow-hidden">
+              <div
+                className={cn(
+                  "flex rounded-xl border bg-[#F9FAFB] dark:bg-[#18181B] overflow-hidden",
+                  slugStatus === "taken"
+                    ? "border-[#EF4444]"
+                    : slugStatus === "available"
+                    ? "border-[#10B981]/60"
+                    : "border-[#E5E7EB] dark:border-[#27272A]"
+                )}
+              >
                 <span className="flex items-center px-3 bg-[#F3F4F6] dark:bg-[#27272A] text-xs font-mono text-[#6B7280] dark:text-[#A1A1AA] border-r border-[#E5E7EB] dark:border-[#27272A]">
-                  /articles/
+                  {publicPrefix}
                 </span>
                 <input
                   type="text"
@@ -356,9 +437,41 @@ export default function ArticleCmsForm({
                     setSlugEdited(true);
                     setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"));
                   }}
-                  className="flex-1 bg-transparent px-3 py-2 text-xs font-mono text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs font-mono text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
+              {slugStatus === "checking" && (
+                <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] flex items-center gap-1">
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                  Checking availability...
+                </p>
+              )}
+              {slugStatus === "available" && (
+                <p className="text-[11px] text-[#059669] dark:text-[#10B981] flex items-center gap-1 font-medium">
+                  <CheckCircle2 className="h-3 w-3" />
+                  Slug is unique and available
+                </p>
+              )}
+              {slugStatus === "taken" && (
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#DC2626] dark:text-[#F87171]">
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <AlertCircle className="h-3 w-3 shrink-0" />
+                    Already used
+                  </span>
+                  {suggestedSlug && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSlugEdited(true);
+                        setSlug(suggestedSlug);
+                      }}
+                      className="underline font-mono font-semibold text-[#111827] dark:text-white cursor-pointer"
+                    >
+                      Use {suggestedSlug}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="space-y-1.5">
@@ -395,7 +508,7 @@ export default function ArticleCmsForm({
                 { value: "", label: "Editorial Team (Default)" },
                 ...authors.map((a) => ({
                   value: a.id,
-                  label: a.expertise ? `${a.name} — ${a.expertise}` : a.name,
+                  label: a.expertise ? `${a.name} - ${a.expertise}` : a.name,
                 })),
               ]}
             />
@@ -429,39 +542,171 @@ export default function ArticleCmsForm({
             </span>
           </div>
 
-          {/* 4 Hero Section Layout Options */}
-          <div className="grid grid-cols-2 gap-2.5">
+          {/* 4 Hero Section Layout Options with Visual Sample Previews */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {HERO_STYLE_OPTIONS.map((opt) => {
               const active = heroStyle === opt.id;
+              const previewImg = heroImage || coverImage;
+              const sampleTitle = title.trim() || "Clinical Guide Title";
+
               return (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setHeroStyle(opt.id)}
                   className={cn(
-                    "p-3 rounded-xl border text-left transition-all cursor-pointer",
+                    "p-2.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-2.5",
                     active
-                      ? "border-[#111827] dark:border-white bg-[#F3F4F6] dark:bg-[#18181B]"
+                      ? "border-[#111827] dark:border-white bg-[#F3F4F6] dark:bg-[#18181B] ring-1 ring-[#111827]/15 dark:ring-white/15"
                       : "border-[#E5E7EB] dark:border-[#27272A] hover:border-[#D1D5DB] dark:hover:border-[#3F3F46]"
                   )}
                 >
-                  <p className="text-xs font-bold text-[#111827] dark:text-[#F9FAFB]">
-                    {opt.name}
-                  </p>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] mt-0.5 leading-snug line-clamp-2">
-                    {opt.description}
-                  </p>
+                  {/* Mini Live Hero Sample Card */}
+                  <div
+                    className={cn(
+                      "w-full h-24 rounded-xl border overflow-hidden relative",
+                      opt.id === "full-bleed-overlay"
+                        ? "bg-[#111827] border-[#27272A]"
+                        : "bg-white dark:bg-[#121214] border-[#E5E7EB] dark:border-[#27272A]"
+                    )}
+                  >
+                    {opt.id === "minimal-centered" ? (
+                      <div className="h-full flex flex-col justify-between p-2 text-center">
+                        <div className="space-y-1">
+                          <span className="inline-block h-1.5 w-10 rounded-full bg-[#E5E7EB] dark:bg-[#27272A]" />
+                          <p className="text-[9px] font-bold text-[#111827] dark:text-[#F9FAFB] truncate px-2">
+                            {sampleTitle}
+                          </p>
+                        </div>
+                        <div className="h-11 w-full rounded-lg overflow-hidden bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]">
+                          {previewImg ? (
+                            <img src={previewImg} alt="" className="h-full w-full object-cover" />
+                          ) : (
+                            <div className="h-full w-full bg-gradient-to-r from-[#E5E7EB] to-[#D1D5DB] dark:from-[#27272A] dark:to-[#18181B]" />
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-12 h-full">
+                        {/* Mini Image Half */}
+                        <div
+                          className={cn(
+                            "col-span-6 relative overflow-hidden",
+                            opt.id === "journal-card" ? "order-1" : "order-2",
+                            opt.id === "full-bleed-overlay"
+                              ? "bg-[#09090B]"
+                              : "bg-[#E5E7EB] dark:bg-[#18181B]"
+                          )}
+                        >
+                          {previewImg ? (
+                            <img src={previewImg} alt="" className="h-full w-full object-cover" />
+                          ) : (
+                            <div className="h-full w-full bg-gradient-to-br from-[#D1D5DB] to-[#9CA3AF] dark:from-[#27272A] dark:to-[#18181B]" />
+                          )}
+                          {/* Curved mini mask */}
+                          {opt.id === "journal-card" ? (
+                            <svg
+                              viewBox="0 0 40 100"
+                              preserveAspectRatio="none"
+                              className="pointer-events-none absolute inset-y-0 -right-px h-full w-4 text-white dark:text-[#121214]"
+                            >
+                              <path d="M 40 0 L 10 0 Q 34 50 10 100 L 40 100 Z" fill="currentColor" />
+                            </svg>
+                          ) : (
+                            <svg
+                              viewBox="0 0 40 100"
+                              preserveAspectRatio="none"
+                              className={cn(
+                                "pointer-events-none absolute inset-y-0 -left-px h-full w-4",
+                                opt.id === "full-bleed-overlay"
+                                  ? "text-[#111827]"
+                                  : "text-white dark:text-[#121214]"
+                              )}
+                            >
+                              <path d="M 0 0 L 32 0 Q 4 50 32 100 L 0 100 Z" fill="currentColor" />
+                            </svg>
+                          )}
+                        </div>
+
+                        {/* Mini Content Half */}
+                        <div
+                          className={cn(
+                            "col-span-6 p-2 flex flex-col justify-between",
+                            opt.id === "journal-card" ? "order-2" : "order-1"
+                          )}
+                        >
+                          <div className="space-y-1">
+                            <span
+                              className={cn(
+                                "inline-block h-1.5 w-8 rounded-full",
+                                opt.id === "full-bleed-overlay"
+                                  ? "bg-[#10B981]/80"
+                                  : "bg-[#E5E7EB] dark:bg-[#27272A]"
+                              )}
+                            />
+                            <p
+                              className={cn(
+                                "text-[9px] font-bold leading-tight line-clamp-2",
+                                opt.id === "full-bleed-overlay"
+                                  ? "text-white"
+                                  : "text-[#111827] dark:text-[#F9FAFB]"
+                              )}
+                            >
+                              {sampleTitle}
+                            </p>
+                            <span
+                              className={cn(
+                                "block h-1 w-14 rounded-full",
+                                opt.id === "full-bleed-overlay"
+                                  ? "bg-white/25"
+                                  : "bg-[#E5E7EB] dark:bg-[#27272A]"
+                              )}
+                            />
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <span
+                              className={cn(
+                                "px-1.5 py-0.5 rounded-full border text-[7px] font-semibold",
+                                opt.id === "full-bleed-overlay"
+                                  ? "border-white/50 text-white"
+                                  : "border-[#111827]/70 dark:border-white/40 text-[#111827] dark:text-white"
+                              )}
+                            >
+                              Read
+                            </span>
+                            <span className="h-2.5 w-2.5 rounded-full border border-[#F97316]" />
+                            <span className="h-2.5 w-2.5 rounded-full border border-[#9CA3AF]/60" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Card Label & Full Description */}
+                  <div className="px-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-bold text-[#111827] dark:text-[#F9FAFB]">
+                        {opt.name}
+                      </p>
+                      {active && (
+                        <span className="h-2 w-2 rounded-full bg-[#10B981] shrink-0" />
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] mt-0.5 leading-snug">
+                      {opt.description}
+                    </p>
+                  </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Cover Image & Hero Image Uploads */}
+          {/* Featured Image (Cards) & Hero Image (Hero Sections) Uploads */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            {/* Cover Image */}
+            {/* Featured Image */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                Cover image
+                Featured image (cards)
               </label>
               <div
                 onClick={() => coverInputRef.current?.click()}
@@ -482,14 +727,14 @@ export default function ArticleCmsForm({
                 ) : coverImage ? (
                   <img
                     src={coverImage}
-                    alt="Cover preview"
+                    alt="Featured card image preview"
                     className="h-full w-full object-cover"
                   />
                 ) : (
                   <div className="text-center p-2">
                     <ImageIcon className="h-5 w-5 text-[#9CA3AF] mx-auto mb-1" />
                     <span className="text-[11px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">
-                      Upload cover
+                      Upload featured
                     </span>
                   </div>
                 )}
@@ -500,7 +745,7 @@ export default function ArticleCmsForm({
                   onClick={() => setCoverImage("")}
                   className="text-[11px] text-[#EF4444] hover:underline cursor-pointer"
                 >
-                  Remove cover
+                  Remove featured
                 </button>
               )}
             </div>
@@ -508,7 +753,7 @@ export default function ArticleCmsForm({
             {/* Hero Image */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                Hero image (optional)
+                Hero image (article hero)
               </label>
               <div
                 onClick={() => heroInputRef.current?.click()}
@@ -529,7 +774,7 @@ export default function ArticleCmsForm({
                 ) : heroImage ? (
                   <img
                     src={heroImage}
-                    alt="Hero preview"
+                    alt="Hero image preview"
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -625,16 +870,18 @@ export default function ArticleCmsForm({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
-              Article Body & Auto Table of Contents
+              {isIngredient
+                ? "Ingredient Monograph Body & Auto Table of Contents"
+                : "Article Body & Auto Table of Contents"}
             </h2>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-              Type <span className="font-mono font-semibold text-[#111827] dark:text-[#F9FAFB]">/</span> for block commands (/h1, /h2, /table, /faq), paste directly from ChatGPT (auto-formats tables & FAQs), or select text for the floating popup.
+              Type <span className="font-mono font-semibold text-[#111827] dark:text-[#F9FAFB]">/</span> for block commands (/h1, /h2, /table, /faq), paste directly from Markdown or ChatGPT (auto-formats tables & FAQs), or select text for the floating popup.
             </p>
           </div>
           {slug && (
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#6B7280] dark:text-[#A1A1AA]">
               <Globe className="h-3.5 w-3.5 text-[#10B981]" />
-              /articles/{slug}
+              {publicPrefix}{slug}
             </span>
           )}
         </div>

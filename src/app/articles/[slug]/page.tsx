@@ -3,6 +3,8 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NotionFloatingToc from "@/components/articles/NotionFloatingToc";
+import CurvedArticleHero from "@/components/articles/CurvedArticleHero";
+import ArticleShareAskAi from "@/components/articles/ArticleShareAskAi";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
@@ -27,11 +29,11 @@ export async function generateMetadata({
   });
 
   if (!article) {
-    return { title: "Article Not Found — SiteNest Botanicals" };
+    return { title: "Article Not Found - SiteNest Botanicals" };
   }
 
   return {
-    title: `${article.title} — SiteNest Botanicals`,
+    title: `${article.title} - SiteNest Botanicals`,
     description: article.description || article.title,
   };
 }
@@ -89,7 +91,7 @@ export default async function ArticleDetailPage({
         ))}
 
         {/* Back Breadcrumb */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
           <Link
             href="/articles"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white transition-colors"
@@ -103,75 +105,86 @@ export default async function ArticleDetailPage({
         {/* DYNAMIC HERO SECTION (4 DISTINCT CMS LAYOUTS)                */}
         {/* ============================================================ */}
         {heroStyle === "full-bleed-overlay" && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
-            <div className="relative rounded-3xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] min-h-[340px] sm:min-h-[420px] flex items-end bg-[#111827]">
-              {heroImg && (
-                <img
-                  src={heroImg}
-                  alt={article.title}
-                  className="absolute inset-0 h-full w-full object-cover opacity-50"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
-              <div className="relative z-10 p-6 sm:p-10 lg:p-12 max-w-3xl space-y-4 text-white">
-                <div className="flex flex-wrap items-center gap-3 text-xs">
-                  {article.category && (
-                    <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 font-semibold">
-                      {article.category}
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1 text-gray-200">
-                    <Clock className="h-3.5 w-3.5" />
-                    {readTimeDisplay}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-gray-200">
-                    <Calendar className="h-3.5 w-3.5" />
-                    Updated {formatDate(article.updatedAt)}
-                  </span>
-                </div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                  {article.title}
-                </h1>
-                {article.description && (
-                  <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
-                    {article.description}
-                  </p>
-                )}
-              </div>
-            </div>
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-10">
+            <CurvedArticleHero
+              mode="detail"
+              variant="obsidian-split"
+              items={[
+                {
+                  id: article.id,
+                  slug: article.slug,
+                  title: article.title,
+                  description: article.description,
+                  category: article.category,
+                  readTime: readTimeDisplay,
+                  updatedAtLabel: formatDate(article.updatedAt),
+                  imageUrl: heroImg,
+                  authorName: article.authorProfile?.name || article.author?.name,
+                  authorSlug: article.authorProfile?.slug || null,
+                },
+              ]}
+            />
           </section>
         )}
 
         {heroStyle === "minimal-centered" && (
-          <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 text-center space-y-6">
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+          <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-8 sm:pb-10 text-center space-y-4 sm:space-y-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
               {article.category && (
-                <span className="px-3 py-1 rounded-full bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] font-semibold text-[#111827] dark:text-[#F9FAFB] leading-snug max-w-full">
                   {article.category}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Clock className="h-3.5 w-3.5 shrink-0" />
                 {readTimeDisplay}
               </span>
-              <span className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Calendar className="h-3.5 w-3.5 shrink-0" />
                 Updated {formatDate(article.updatedAt)}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB] leading-tight">
+            <h1 className="text-2xl sm:text-5xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB] leading-[1.18]">
               {article.title}
             </h1>
 
             {article.description && (
-              <p className="text-base sm:text-lg text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-2xl mx-auto">
+              <p className="text-sm sm:text-lg text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-2xl mx-auto">
                 {article.description}
               </p>
             )}
 
+            {(article.authorProfile || article.author?.name) && (
+              <p className="text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA]">
+                Written by{" "}
+                {article.authorProfile ? (
+                  <Link
+                    href={`/authors/${article.authorProfile.slug}`}
+                    className="text-[#111827] dark:text-[#F9FAFB] font-semibold underline underline-offset-2"
+                  >
+                    {article.authorProfile.name}
+                  </Link>
+                ) : (
+                  <span className="text-[#111827] dark:text-[#F9FAFB] font-semibold">
+                    {article.author?.name}
+                  </span>
+                )}
+              </p>
+            )}
+
+            <div className="pt-1">
+              <ArticleShareAskAi
+                title={article.title}
+                slug={article.slug}
+                category={article.category}
+                description={article.description}
+                centered
+              />
+            </div>
+
             {heroImg && (
-              <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] bg-[#F3F4F6] dark:bg-[#18181B]">
+              <div className="aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] bg-[#F3F4F6] dark:bg-[#18181B]">
                 <img
                   src={heroImg}
                   alt={article.title}
@@ -182,127 +195,39 @@ export default async function ArticleDetailPage({
           </section>
         )}
 
-        {heroStyle === "journal-card" && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
-            <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-10 space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                <div className="flex items-center gap-3">
-                  {article.category && (
-                    <span className="px-3 py-1 rounded-full bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                      {article.category}
-                    </span>
-                  )}
-                  <span className="font-mono">/{article.slug}</span>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
-                    {readTimeDisplay}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5" />
-                    Updated {formatDate(article.updatedAt)}
-                  </span>
-                </div>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB] max-w-4xl">
-                {article.title}
-              </h1>
-
-              {article.description && (
-                <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-3xl">
-                  {article.description}
-                </p>
-              )}
-
-              {heroImg && (
-                <div className="aspect-[21/9] w-full rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B]">
-                  <img
-                    src={heroImg}
-                    alt={article.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {heroStyle === "editorial-split" && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-[#E5E7EB] dark:border-[#27272A] pb-10">
-              <div className={heroImg ? "lg:col-span-7 space-y-4" : "lg:col-span-12 space-y-4 max-w-3xl"}>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                  {article.category && (
-                    <span className="px-3 py-1 rounded-full bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                      {article.category}
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
-                    {readTimeDisplay}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5" />
-                    Updated {formatDate(article.updatedAt)}
-                  </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB] leading-tight">
-                  {article.title}
-                </h1>
-
-                {article.description && (
-                  <p className="text-base text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-2xl">
-                    {article.description}
-                  </p>
-                )}
-
-                {(article.authorProfile || article.author?.name) && (
-                  <p className="text-xs font-medium text-[#6B7280] dark:text-[#A1A1AA]">
-                    Written by{" "}
-                    {article.authorProfile ? (
-                      <Link
-                        href={`/authors/${article.authorProfile.slug}`}
-                        className="text-[#111827] dark:text-[#F9FAFB] font-semibold underline underline-offset-2"
-                      >
-                        {article.authorProfile.name}
-                      </Link>
-                    ) : (
-                      <span className="text-[#111827] dark:text-[#F9FAFB] font-semibold">
-                        {article.author?.name}
-                      </span>
-                    )}
-                  </p>
-                )}
-              </div>
-
-              {heroImg && (
-                <div className="lg:col-span-5">
-                  <div className="aspect-[4/3] w-full rounded-3xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A] bg-[#F3F4F6] dark:bg-[#18181B] shadow-xs">
-                    <img
-                      src={heroImg}
-                      alt={article.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
+        {(heroStyle === "journal-card" || heroStyle === "editorial-split") && (
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-10">
+            <CurvedArticleHero
+              mode="detail"
+              variant={heroStyle === "journal-card" ? "reversed-split" : "curved"}
+              items={[
+                {
+                  id: article.id,
+                  slug: article.slug,
+                  title: article.title,
+                  description: article.description,
+                  category: article.category,
+                  readTime: readTimeDisplay,
+                  updatedAtLabel: formatDate(article.updatedAt),
+                  imageUrl: heroImg,
+                  authorName: article.authorProfile?.name || article.author?.name,
+                  authorSlug: article.authorProfile?.slug || null,
+                },
+              ]}
+            />
           </section>
         )}
 
         {/* ============================================================ */}
         {/* MAIN ARTICLE BODY + KEY POINTS + NOTION FLOATING TOC         */}
         {/* ============================================================ */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <section id="article-body" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 lg:pb-20">
           <div className="flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-12">
             {/* Article Content Column */}
-            <div className="flex-1 min-w-0 max-w-3xl space-y-10">
+            <div className="flex-1 min-w-0 max-w-3xl space-y-8 sm:space-y-10">
               {/* Key Points / Takeaways Box */}
               {keyPoints.length > 0 && (
-                <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-7 space-y-4">
+                <div className="rounded-2xl sm:rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-5 sm:p-7 space-y-4">
                   <h2 className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
                     <ListChecks className="h-4 w-4 text-[#10B981]" />
                     Key Takeaways
@@ -327,22 +252,29 @@ export default async function ArticleDetailPage({
                 </div>
               )}
 
-              {/* Optional Cover Image (if distinct from Hero Image) */}
-              {article.coverImage && article.heroImage && article.coverImage !== article.heroImage && (
-                <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#27272A]">
-                  <img
-                    src={article.coverImage}
-                    alt={article.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-
               {/* Rich Article Body */}
               <div className="overflow-x-auto">
                 <article
                   className="article-prose max-w-none"
                   dangerouslySetInnerHTML={{ __html: processedHtml }}
+                />
+              </div>
+
+              {/* Bottom Share & Ask AI Callout */}
+              <div className="rounded-2xl sm:rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-5 sm:p-6 space-y-3">
+                <div>
+                  <h3 className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
+                    Share or Ask AI About This Research Guide
+                  </h3>
+                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-0.5">
+                    Summarize key takeaways or explore this monograph directly in ChatGPT, Gemini, Perplexity, Claude, or Grok.
+                  </p>
+                </div>
+                <ArticleShareAskAi
+                  title={article.title}
+                  slug={article.slug}
+                  category={article.category}
+                  description={article.description}
                 />
               </div>
 

@@ -94,7 +94,7 @@ async function seed() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pure Marine Collagen Peptides — SiteNest Botanicals</title>
+  <title>Pure Marine Collagen Peptides - SiteNest Botanicals</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FCF0DA; color: #4C4541; min-height: 100vh; padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -148,7 +148,7 @@ async function seed() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cognitive Adaptogen Complex — SiteNest Botanicals</title>
+  <title>Cognitive Adaptogen Complex - SiteNest Botanicals</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #171513; color: #FBF3E6; min-height: 100vh; padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -202,7 +202,7 @@ async function seed() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liposomal Magnesium Glycinate — SiteNest Botanicals</title>
+  <title>Liposomal Magnesium Glycinate - SiteNest Botanicals</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FCF0DA; color: #4C4541; min-height: 100vh; padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -256,7 +256,7 @@ async function seed() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wild Cordyceps Dual-Extract — SiteNest Botanicals</title>
+  <title>Wild Cordyceps Dual-Extract - SiteNest Botanicals</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #171513; color: #FBF3E6; min-height: 100vh; padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }

@@ -9,7 +9,7 @@ import { normalizeSocialLinks } from "@/lib/seo";
 import { Mail, Award, BookOpen, ArrowUpRight, Users } from "lucide-react";
 
 export const metadata = {
-  title: "Authors & Clinical Reviewers — SiteNest Botanicals",
+  title: "Authors & Clinical Reviewers - SiteNest Botanicals",
   description:
     "Meet our nutritional biochemists, formulation researchers, and editorial reviewers behind every monograph on SiteNest Botanicals.",
 };

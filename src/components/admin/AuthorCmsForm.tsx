@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -57,6 +57,49 @@ export default function AuthorCmsForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [slugStatus, setSlugStatus] = useState<"idle" | "checking" | "available" | "taken">("idle");
+  const [suggestedSlug, setSuggestedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const trimmed = slug.trim();
+    if (!trimmed) {
+      setSlugStatus("idle");
+      setSuggestedSlug(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    setSlugStatus("checking");
+
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ slug: trimmed });
+        if (mode === "edit" && initialData?.id) {
+          params.set("excludeId", initialData.id);
+        }
+        const res = await fetch(`/api/cms/authors/check-slug?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        const data = await res.json();
+        if (data.available) {
+          setSlugStatus("available");
+          setSuggestedSlug(null);
+        } else {
+          setSlugStatus("taken");
+          setSuggestedSlug(data.suggestedSlug || null);
+        }
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== "AbortError") {
+          setSlugStatus("idle");
+        }
+      }
+    }, 280);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [slug, mode, initialData?.id]);
 
   const handleNameChange = (val: string) => {
     setName(val);
@@ -95,6 +138,10 @@ export default function AuthorCmsForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (slugStatus === "taken") {
+      setError(`Slug "${slug}" is already in use. Choose a unique slug before saving.`);
+      return;
+    }
     setSaving(true);
     setError(null);
     setSuccess(null);
@@ -163,7 +210,7 @@ export default function AuthorCmsForm({
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || slugStatus === "taken"}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-white dark:hover:bg-[#E5E7EB] px-6 py-2.5 text-xs font-semibold text-white dark:text-[#111827] shadow-xs transition-all disabled:opacity-50 cursor-pointer"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
@@ -212,7 +259,15 @@ export default function AuthorCmsForm({
               <label className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]">
                 Profile URL slug *
               </label>
-              <div className="flex rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] overflow-hidden">
+              <div
+                className={`flex rounded-xl border bg-[#F9FAFB] dark:bg-[#18181B] overflow-hidden ${
+                  slugStatus === "taken"
+                    ? "border-[#EF4444]"
+                    : slugStatus === "available"
+                    ? "border-[#10B981]/60"
+                    : "border-[#E5E7EB] dark:border-[#27272A]"
+                }`}
+              >
                 <span className="flex items-center px-2.5 bg-[#F3F4F6] dark:bg-[#27272A] text-[11px] font-mono text-[#6B7280] dark:text-[#A1A1AA] border-r border-[#E5E7EB] dark:border-[#27272A]">
                   /authors/
                 </span>
@@ -225,9 +280,41 @@ export default function AuthorCmsForm({
                     setSlugEdited(true);
                     setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"));
                   }}
-                  className="flex-1 bg-transparent px-2.5 py-2 text-xs font-mono text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent px-2.5 py-2 text-xs font-mono text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
+              {slugStatus === "checking" && (
+                <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] flex items-center gap-1">
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                  Checking...
+                </p>
+              )}
+              {slugStatus === "available" && (
+                <p className="text-[11px] text-[#059669] dark:text-[#10B981] flex items-center gap-1 font-medium">
+                  <CheckCircle2 className="h-3 w-3" />
+                  Slug available
+                </p>
+              )}
+              {slugStatus === "taken" && (
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#DC2626] dark:text-[#F87171]">
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <AlertCircle className="h-3 w-3 shrink-0" />
+                    Already used
+                  </span>
+                  {suggestedSlug && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSlugEdited(true);
+                        setSlug(suggestedSlug);
+                      }}
+                      className="underline font-mono font-semibold text-[#111827] dark:text-white cursor-pointer"
+                    >
+                      Use {suggestedSlug}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

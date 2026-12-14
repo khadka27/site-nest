@@ -2,6 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CurvedArticleHero, {
+  type CurvedHeroArticleItem,
+} from "@/components/articles/CurvedArticleHero";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
@@ -10,7 +13,7 @@ import { estimateReadTime } from "@/lib/articles";
 import { BookOpen, Clock, Search } from "lucide-react";
 
 export const metadata = {
-  title: "Botanical Research Journal & Articles — SiteNest Botanicals",
+  title: "Botanical Research Journal & Articles - SiteNest Botanicals",
   description:
     "Clinical monographs, bioavailability guides, and formulation notes covering active botanicals and longevity nutrition.",
 };
@@ -40,6 +43,7 @@ export default async function ArticlesPage({
     },
     include: {
       author: { select: { name: true } },
+      authorProfile: { select: { name: true, slug: true } },
     },
     orderBy: { updatedAt: "desc" },
   });
@@ -53,8 +57,18 @@ export default async function ArticlesPage({
     new Set(allPublished.map((a) => a.category).filter(Boolean) as string[])
   );
 
-  const featured = articles[0];
-  const rest = articles.slice(1);
+  const featuredSlides: CurvedHeroArticleItem[] = articles.slice(0, 3).map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    title: a.title,
+    description: a.description,
+    category: a.category,
+    readTime: a.readTime || estimateReadTime(a.content),
+    updatedAtLabel: formatDate(a.updatedAt),
+    imageUrl: a.heroImage || a.coverImage,
+    authorName: a.authorProfile?.name || a.author?.name,
+    authorSlug: a.authorProfile?.slug || null,
+  }));
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
@@ -114,11 +128,10 @@ export default async function ArticlesPage({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/articles"
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                !category
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${!category
                   ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
                   : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
-              }`}
+                }`}
             >
               All Topics
             </Link>
@@ -126,11 +139,10 @@ export default async function ArticlesPage({
               <Link
                 key={cat}
                 href={`/articles?category=${encodeURIComponent(cat)}`}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  category === cat
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${category === cat
                     ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
                     : "bg-[#F9FAFB] dark:bg-[#121214] text-[#6B7280] dark:text-[#A1A1AA] border border-[#E5E7EB] dark:border-[#27272A] hover:text-[#111827] dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {cat}
               </Link>
@@ -158,63 +170,15 @@ export default async function ArticlesPage({
           </div>
         ) : (
           <div className="space-y-10">
-            {/* Featured Lead Article */}
-            {featured && (
-              <Link
-                href={`/articles/${featured.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-5 sm:p-8 hover:border-[#D1D5DB] dark:hover:border-[#3F3F46] transition-all items-center"
-              >
-                <div className="lg:col-span-6 aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]">
-                  {featured.coverImage || featured.heroImage ? (
-                    <img
-                      src={featured.coverImage || featured.heroImage || ""}
-                      alt={featured.title}
-                      className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="h-full w-full flex items-center justify-center text-[#9CA3AF]">
-                      <BookOpen className="h-12 w-12 opacity-40" />
-                    </div>
-                  )}
-                </div>
-
-                <div className="lg:col-span-6 space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-xs">
-                    {featured.category && (
-                      <span className="px-3 py-1 rounded-full bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                        {featured.category}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 text-[#6B7280] dark:text-[#A1A1AA]">
-                      <Clock className="h-3.5 w-3.5" />
-                      {featured.readTime || estimateReadTime(featured.content)}
-                    </span>
-                  </div>
-
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F9FAFB] group-hover:underline decoration-2 underline-offset-4">
-                    {featured.title}
-                  </h2>
-
-                  {featured.description && (
-                    <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed line-clamp-3">
-                      {featured.description}
-                    </p>
-                  )}
-
-                  <div className="pt-2 flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    <span>Updated {formatDate(featured.updatedAt)}</span>
-                    <span className="inline-flex items-center rounded-full bg-[#111827] dark:bg-white text-white dark:text-[#111827] px-4 py-1.5 font-semibold">
-                      Read article
-                    </span>
-                  </div>
-                </div>
-              </Link>
+            {/* Curved Reference Hero Carousel */}
+            {featuredSlides.length > 0 && (
+              <CurvedArticleHero mode="carousel" items={featuredSlides} />
             )}
 
-            {/* Remaining Articles Grid */}
-            {rest.length > 0 && (
+            {/* Articles Catalog Grid */}
+            {articles.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {rest.map((article) => (
+                {articles.map((article) => (
                   <Link
                     key={article.id}
                     href={`/articles/${article.slug}`}
