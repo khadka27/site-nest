@@ -15,7 +15,13 @@ import {
   type HeroStyle,
 } from "@/lib/articles";
 import { buildIngredientJsonLd, normalizeSocialLinks } from "@/lib/seo";
+import { getSubdomainHost } from "@/lib/domain";
 import { formatDate } from "@/lib/utils";
+import { SeoFaqAccordion } from "@/components/seo/SeoFaqAccordion";
+import {
+  EditorialPolicyBanner,
+  RelatedContentSection,
+} from "@/components/seo/BottomSeoSections";
 import {
   ArrowLeft,
   Clock,
@@ -38,12 +44,15 @@ export async function generateMetadata({
   });
 
   if (!ingredient) {
-    return { title: "Ingredient Not Found — SiteNest Botanicals" };
+    return { title: "Ingredient Not Found — Top Supplements Online" };
   }
 
   return {
-    title: `${ingredient.title} — Ingredient Monograph | SiteNest Botanicals`,
+    title: `${ingredient.title} — Ingredient Monograph | Top Supplements Online`,
     description: ingredient.description || ingredient.title,
+    alternates: {
+      canonical: `/ingredients/${ingredient.slug}`,
+    },
   };
 }
 
@@ -70,6 +79,41 @@ export default async function IngredientDetailPage({
   if (!ingredient) {
     notFound();
   }
+
+  const [relatedProducts, otherIngredients, relatedArticles] =
+    await Promise.all([
+      prisma.website.findMany({
+        where: { status: "LIVE" },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+        include: { category: true },
+      }),
+      prisma.ingredient.findMany({
+        where: { published: true, NOT: { id: ingredient.id } },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.article.findMany({
+        where: { published: true },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+    ]);
+
+  const ingredientFaqs = [
+    {
+      question: `How do I evaluate ${ingredient.title} quality on a supplement label?`,
+      answer: `Check for explicit compound identity (for example, botanical part used or chelated salt form), standardized active percentages rather than raw extract weight alone, and transparent Certificate of Analysis (COA) testing for heavy metals and contaminants.`,
+    },
+    {
+      question: `Who should consult a healthcare professional before taking ${ingredient.title}?`,
+      answer: `Individuals who are pregnant, nursing, managing a diagnosed medical condition, or taking prescription medications should consult a qualified healthcare professional before introducing concentrated supplemental compounds.`,
+    },
+    {
+      question: `Does European nutrition law distinguish research from commercial claims?`,
+      answer: `Yes. Under European Regulation (EC) No 1924/2006, peer-reviewed mechanistic research cannot be turned into unauthorized medical claims on commercial supplement labels. Every monograph on Top Supplements Online keeps scientific study notes distinct from commercial product wording.`,
+    },
+  ];
 
   const { html: processedHtml, headings } = processArticleHeadings(ingredient.content);
   const readTimeDisplay = ingredient.readTime || estimateReadTime(ingredient.content);
@@ -361,6 +405,101 @@ export default async function IngredientDetailPage({
             </div>
 
             <NotionFloatingToc headings={headings} />
+          </div>
+
+          {/* Bottom SEO Internal Linking & Monograph Authority */}
+          <div className="mt-14 pt-10 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-12">
+            <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-8 space-y-4">
+              <h2 className="text-xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+                How to Choose a Clean Supplement Form
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                <div className="space-y-1.5">
+                  <h3 className="font-bold text-[#111827] dark:text-[#F9FAFB]">
+                    1. Standardized Identity
+                  </h3>
+                  <p>
+                    Look for verified plant part disclosure (such as fruiting body over grain mycelium) or exact chelated elemental mineral values rather than opaque proprietary blends.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="font-bold text-[#111827] dark:text-[#F9FAFB]">
+                    2. Zero Flow-Agent Clutter
+                  </h3>
+                  <p>
+                    Clean formulations avoid synthetic excipients like magnesium stearate, silicon dioxide, and artificial colorants whenever manufacturing stability allows.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="font-bold text-[#111827] dark:text-[#F9FAFB]">
+                    3. Independent COA Screening
+                  </h3>
+                  <p>
+                    Confirm third-party ICP-MS heavy-metal screening, microbial clearance, and regional regulatory eligibility (such as EU Novel Food checks) before supplementation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <SeoFaqAccordion
+              heading={`${ingredient.title} — Frequently Asked Questions`}
+              items={ingredientFaqs}
+            />
+
+            <RelatedContentSection
+              heading="Related Supplement Formulations"
+              viewAllHref="/products"
+              viewAllLabel="All formulations"
+              kind="product"
+              items={relatedProducts.map((p) => ({
+                id: p.id,
+                title: p.name,
+                href: `/products/${p.slug}`,
+                description: p.description,
+                badge: p.category?.name || "Formulation",
+                meta: getSubdomainHost(p.subdomain),
+                imageUrl: p.imageUrl,
+              }))}
+            />
+
+            <RelatedContentSection
+              heading="Related Botanical & Nutrient Ingredients"
+              viewAllHref="/ingredients"
+              viewAllLabel="All ingredients"
+              kind="ingredient"
+              items={otherIngredients.map((ing) => ({
+                id: ing.id,
+                title: ing.title,
+                href: `/ingredients/${ing.slug}`,
+                description: ing.description,
+                badge: ing.category || "Ingredient",
+                meta: ing.readTime || estimateReadTime(ing.content),
+                imageUrl: ing.coverImage || ing.heroImage,
+              }))}
+            />
+
+            <RelatedContentSection
+              heading="Related Research Articles & Guides"
+              viewAllHref="/articles"
+              viewAllLabel="All guides"
+              kind="article"
+              items={relatedArticles.map((art) => ({
+                id: art.id,
+                title: art.title,
+                href: `/articles/${art.slug}`,
+                description: art.description,
+                badge: art.category || "Research",
+                meta: art.readTime || estimateReadTime(art.content),
+                imageUrl: art.coverImage || art.heroImage,
+              }))}
+            />
+
+            <EditorialPolicyBanner
+              updatedAtLabel={formatDate(ingredient.updatedAt)}
+              reviewerName={ingredient.authorProfile?.name || ingredient.author?.name}
+              reviewerSlug={ingredient.authorProfile?.slug}
+              reviewerExpertise={ingredient.authorProfile?.expertise}
+            />
           </div>
         </section>
       </main>

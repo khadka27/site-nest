@@ -5,18 +5,37 @@ import Footer from "@/components/layout/Footer";
 import CurvedArticleHero, {
   type CurvedHeroArticleItem,
 } from "@/components/articles/CurvedArticleHero";
+import { NotchedShowcaseCard } from "@/components/ui/notched-showcase-card";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
+import { getSubdomainHost, SITE_URL } from "@/lib/domain";
 import { formatDate } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/articles";
+import { SeoFaqAccordion } from "@/components/seo/SeoFaqAccordion";
+import {
+  EditorialPolicyBanner,
+  RelatedContentSection,
+} from "@/components/seo/BottomSeoSections";
 import { FlaskConical, Search } from "lucide-react";
 
-export const metadata = {
-  title: "Active Ingredients & Botanical Monographs — SiteNest Botanicals",
-  description:
-    "Explore bioactive compounds, standardized extracts, chelated minerals, and safety assays documented on SiteNest Botanicals.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; category?: string }>;
+}) {
+  const { search, category } = await searchParams;
+  const hasFilters = Boolean(search || category);
+  return {
+    title: "Active Ingredients & Botanical Monographs — Top Supplements Online",
+    description:
+      "Explore bioactive compounds, standardized extracts, chelated minerals, and safety assays documented on Top Supplements Online.",
+    alternates: {
+      canonical: "/ingredients",
+    },
+    ...(hasFilters ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function IngredientsPage({
   searchParams,
@@ -30,28 +49,44 @@ export default async function IngredientsPage({
 
   const { search, category } = await searchParams;
 
-  const ingredients = await prisma.ingredient.findMany({
-    where: {
-      published: true,
-      ...(category && { category }),
-      ...(search && {
-        OR: [
-          { title: { contains: search, mode: "insensitive" } },
-          { description: { contains: search, mode: "insensitive" } },
-        ],
+  const [ingredients, allPublished, relatedProducts, relatedArticles, reviewer] =
+    await Promise.all([
+      prisma.ingredient.findMany({
+        where: {
+          published: true,
+          ...(category && { category }),
+          ...(search && {
+            OR: [
+              { title: { contains: search, mode: "insensitive" } },
+              { description: { contains: search, mode: "insensitive" } },
+            ],
+          }),
+        },
+        include: {
+          author: { select: { name: true } },
+          authorProfile: { select: { name: true, slug: true } },
+        },
+        orderBy: { updatedAt: "desc" },
       }),
-    },
-    include: {
-      author: { select: { name: true } },
-      authorProfile: { select: { name: true, slug: true } },
-    },
-    orderBy: { updatedAt: "desc" },
-  });
-
-  const allPublished = await prisma.ingredient.findMany({
-    where: { published: true },
-    select: { category: true },
-  });
+      prisma.ingredient.findMany({
+        where: { published: true },
+        select: { category: true },
+      }),
+      prisma.website.findMany({
+        where: { status: "LIVE" },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+        include: { category: true },
+      }),
+      prisma.article.findMany({
+        where: { published: true },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.author.findFirst({
+        orderBy: { createdAt: "asc" },
+      }),
+    ]);
 
   const categories = Array.from(
     new Set(allPublished.map((i) => i.category).filter(Boolean) as string[])
@@ -70,8 +105,51 @@ export default async function IngredientsPage({
     authorSlug: item.authorProfile?.slug || null,
   }));
 
+  const ingredientsJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Active Ingredients & Botanical Monographs",
+      url: `${SITE_URL}/ingredients`,
+      description:
+        "Detailed ingredient monographs covering compound forms, standardization ratios, food sources, safety interactions, and assay verification.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Ingredients", item: `${SITE_URL}/ingredients` },
+      ],
+    },
+  ];
+
+  const ingredientFaqs = [
+    {
+      question: "What does active standardization mean on botanical monographs?",
+      answer:
+        "Standardization measures verified concentrations of marker compounds (such as rosavins in Rhodiola or cordycepin in fruiting bodies) rather than relying solely on crude raw weight, ensuring repeatable batch potency.",
+    },
+    {
+      question: "Why compare chelated mineral forms against standard salts?",
+      answer:
+        "Organic chelates like magnesium bisglycinate or liposomal phospholipid delivery matrices are chosen for improved gastrointestinal tolerability and predictable elemental mineral composition compared to poorly soluble oxide salts.",
+    },
+    {
+      question: "How does Top Supplements Online handle European Novel Food rules?",
+      answer:
+        "Every ingredient dossier evaluates pre-1997 consumption history and Regulation (EU) 2015/2283 Novel Food notifications, separating informational scientific literature from legally authorized commercial health claims.",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(ingredientsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
@@ -182,58 +260,105 @@ export default async function IngredientsPage({
               />
             )}
 
-            {/* Ingredients Catalog Cards (using Featured Image) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {ingredients.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/ingredients/${item.slug}`}
-                  className="group rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 flex flex-col justify-between hover:border-[#D1D5DB] dark:hover:border-[#3F3F46] transition-all shadow-xs"
-                >
-                  <div className="space-y-4">
-                    <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]">
-                      {item.coverImage || item.heroImage ? (
-                        <img
-                          src={item.coverImage || item.heroImage || ""}
-                          alt={item.title}
-                          className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center text-[#9CA3AF]">
-                          <FlaskConical className="h-10 w-10 opacity-40" />
-                        </div>
-                      )}
-                    </div>
+            {/* Ingredients Showcase Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+              {ingredients.map((item) => {
+                const readLabel = item.readTime || estimateReadTime(item.content);
+                const updatedYear = String(new Date(item.updatedAt).getUTCFullYear());
+                const tags = [
+                  item.category || "Bioactive",
+                  readLabel,
+                ].filter(Boolean);
 
-                    <div className="flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                      <span className="font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                        {item.category || "Active Botanicals"}
-                      </span>
-                      <span>{item.readTime || estimateReadTime(item.content)}</span>
-                    </div>
-
-                    <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB] leading-snug group-hover:underline underline-offset-4">
-                      {item.title}
-                    </h3>
-
-                    {item.description && (
-                      <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] line-clamp-3 leading-relaxed">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    <span>Updated {formatDate(item.updatedAt)}</span>
-                    <span className="font-semibold text-[#111827] dark:text-white">
-                      View profile
-                    </span>
-                  </div>
-                </Link>
-              ))}
+                return (
+                  <NotchedShowcaseCard
+                    key={item.id}
+                    href={`/ingredients/${item.slug}`}
+                    title={item.title}
+                    description={item.description}
+                    imageUrl={item.coverImage || item.heroImage}
+                    topBadge={updatedYear}
+                    tags={tags}
+                  />
+                );
+              })}
             </div>
           </div>
         )}
+
+        {/* Bottom Ingredient Monograph SEO & Internal Linking */}
+        <div className="pt-12 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-2.5">
+              <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+                1. Mechanisms &amp; Forms
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                Each monograph compares chelated salts, phospholipid encapsulation, and fruiting-body extracts against standard raw materials so readers understand absorption kinetics.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-2.5">
+              <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+                2. Food Sources &amp; Usage
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                Supplements complement whole-food diets. Every dossier outlines natural dietary sources alongside typical elemental serving ranges and timing guidance.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-2.5">
+              <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+                3. Safety &amp; Interactions
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                Monographs clearly note who should exercise caution, medication interaction considerations, and statutory European Novel Food status where relevant.
+              </p>
+            </div>
+          </div>
+
+          <SeoFaqAccordion
+            heading="Ingredient Research FAQs"
+            items={ingredientFaqs}
+          />
+
+          <RelatedContentSection
+            heading="Formulations Featuring These Ingredients"
+            viewAllHref="/products"
+            viewAllLabel="View catalog"
+            kind="product"
+            items={relatedProducts.map((p) => ({
+              id: p.id,
+              title: p.name,
+              href: `/products/${p.slug}`,
+              description: p.description,
+              badge: p.category?.name || "Formulation",
+              meta: getSubdomainHost(p.subdomain),
+              imageUrl: p.imageUrl,
+            }))}
+          />
+
+          <RelatedContentSection
+            heading="Related Buying Guides & Articles"
+            viewAllHref="/articles"
+            viewAllLabel="All articles"
+            kind="article"
+            items={relatedArticles.map((art) => ({
+              id: art.id,
+              title: art.title,
+              href: `/articles/${art.slug}`,
+              description: art.description,
+              badge: art.category || "Research",
+              meta: art.readTime || estimateReadTime(art.content),
+              imageUrl: art.coverImage || art.heroImage,
+            }))}
+          />
+
+          <EditorialPolicyBanner
+            updatedAtLabel={formatDate(ingredients[0]?.updatedAt || new Date())}
+            reviewerName={reviewer?.name}
+            reviewerSlug={reviewer?.slug}
+            reviewerExpertise={reviewer?.expertise}
+          />
+        </div>
       </main>
 
       <Footer />

@@ -37,21 +37,21 @@ export async function GET(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Website Not Found - SiteNest</title>
+  <title>Microsite Not Found — Top Supplements Online</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #09090b; color: #f4f4f5; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
     .card { background: #18181b; border: 1px solid #27272a; padding: 2.5rem; border-radius: 1rem; max-width: 480px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
     h1 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff; }
     p { color: #a1a1aa; line-height: 1.6; margin-bottom: 1.5rem; }
-    a { display: inline-block; background: #4f46e5; color: #fff; padding: 0.6rem 1.25rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; }
+    a { display: inline-block; background: #111827; border: 1px solid #3f3f46; color: #fff; padding: 0.6rem 1.25rem; border-radius: 9999px; text-decoration: none; font-weight: 500; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Subdomain Not Registered</h1>
-    <p>The subdomain <strong>${subdomain}</strong> is not associated with any active website on SiteNest.</p>
-    <a href="/">Go to SiteNest Home</a>
+    <p>The subdomain <strong>${subdomain}</strong> is not associated with any active formulation on Top Supplements Online.</p>
+    <a href="/">Go to Top Supplements Online</a>
   </div>
 </body>
 </html>`,
@@ -66,7 +66,7 @@ export async function GET(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Website Suspended - SiteNest</title>
+  <title>Microsite Suspended — Top Supplements Online</title>
   <style>
     body { font-family: sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
     .card { background: #1e293b; border: 1px solid #ef4444; padding: 2.5rem; border-radius: 1rem; max-width: 480px; }
@@ -167,7 +167,11 @@ export async function GET(
     headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
     // Frame options allowed so platform can showcase preview in iframe
     headers.set("X-Frame-Options", "SAMEORIGIN");
-    headers.set("X-Served-By", "SiteNest-Edge");
+    headers.set("X-Served-By", "TopSupplementsOnline-Edge");
+    // Prevent duplicate indexation via internal /s/[subdomain] path alias
+    if (req.nextUrl.pathname.startsWith("/s/")) {
+      headers.set("X-Robots-Tag", "noindex, follow");
+    }
 
     return new NextResponse(fileBuffer, { status: 200, headers });
   } catch (readErr) {

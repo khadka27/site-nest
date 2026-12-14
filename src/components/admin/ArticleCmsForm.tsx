@@ -421,8 +421,8 @@ export default function ArticleCmsForm({
                   slugStatus === "taken"
                     ? "border-[#EF4444]"
                     : slugStatus === "available"
-                    ? "border-[#10B981]/60"
-                    : "border-[#E5E7EB] dark:border-[#27272A]"
+                      ? "border-[#10B981]/60"
+                      : "border-[#E5E7EB] dark:border-[#27272A]"
                 )}
               >
                 <span className="flex items-center px-3 bg-[#F3F4F6] dark:bg-[#27272A] text-xs font-mono text-[#6B7280] dark:text-[#A1A1AA] border-r border-[#E5E7EB] dark:border-[#27272A]">
@@ -875,7 +875,7 @@ export default function ArticleCmsForm({
                 : "Article Body & Auto Table of Contents"}
             </h2>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-              Type <span className="font-mono font-semibold text-[#111827] dark:text-[#F9FAFB]">/</span> for block commands (/h1, /h2, /table, /faq), paste directly from Markdown or ChatGPT (auto-formats tables & FAQs), or select text for the floating popup.
+              Type <span className="font-mono font-semibold text-[#111827] dark:text-[#F9FAFB]">/</span> for block commands (/h1, /h2, /table, /faq), paste directly from Markdown or  (auto-formats tables & FAQs), or select text for the floating popup.
             </p>
           </div>
           {slug && (

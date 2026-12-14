@@ -5,18 +5,37 @@ import Footer from "@/components/layout/Footer";
 import CurvedArticleHero, {
   type CurvedHeroArticleItem,
 } from "@/components/articles/CurvedArticleHero";
+import { NotchedShowcaseCard } from "@/components/ui/notched-showcase-card";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/permissions";
+import { getSubdomainHost, SITE_URL } from "@/lib/domain";
 import { formatDate } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/articles";
-import { BookOpen, Clock, Search } from "lucide-react";
+import { SeoFaqAccordion } from "@/components/seo/SeoFaqAccordion";
+import {
+  EditorialPolicyBanner,
+  RelatedContentSection,
+} from "@/components/seo/BottomSeoSections";
+import { BookOpen, Search } from "lucide-react";
 
-export const metadata = {
-  title: "Botanical Research Journal & Articles - SiteNest Botanicals",
-  description:
-    "Clinical monographs, bioavailability guides, and formulation notes covering active botanicals and longevity nutrition.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; category?: string }>;
+}) {
+  const { search, category } = await searchParams;
+  const hasFilters = Boolean(search || category);
+  return {
+    title: "Botanical Research Journal & Articles — Top Supplements Online",
+    description:
+      "Clinical monographs, bioavailability guides, and formulation notes covering active botanicals and longevity nutrition.",
+    alternates: {
+      canonical: "/articles",
+    },
+    ...(hasFilters ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function ArticlesPage({
   searchParams,
@@ -30,28 +49,44 @@ export default async function ArticlesPage({
 
   const { search, category } = await searchParams;
 
-  const articles = await prisma.article.findMany({
-    where: {
-      published: true,
-      ...(category && { category }),
-      ...(search && {
-        OR: [
-          { title: { contains: search, mode: "insensitive" } },
-          { description: { contains: search, mode: "insensitive" } },
-        ],
+  const [articles, allPublished, relatedIngredients, relatedProducts, reviewer] =
+    await Promise.all([
+      prisma.article.findMany({
+        where: {
+          published: true,
+          ...(category && { category }),
+          ...(search && {
+            OR: [
+              { title: { contains: search, mode: "insensitive" } },
+              { description: { contains: search, mode: "insensitive" } },
+            ],
+          }),
+        },
+        include: {
+          author: { select: { name: true } },
+          authorProfile: { select: { name: true, slug: true } },
+        },
+        orderBy: { updatedAt: "desc" },
       }),
-    },
-    include: {
-      author: { select: { name: true } },
-      authorProfile: { select: { name: true, slug: true } },
-    },
-    orderBy: { updatedAt: "desc" },
-  });
-
-  const allPublished = await prisma.article.findMany({
-    where: { published: true },
-    select: { category: true },
-  });
+      prisma.article.findMany({
+        where: { published: true },
+        select: { category: true },
+      }),
+      prisma.ingredient.findMany({
+        where: { published: true },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.website.findMany({
+        where: { status: "LIVE" },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+        include: { category: true },
+      }),
+      prisma.author.findFirst({
+        orderBy: { createdAt: "asc" },
+      }),
+    ]);
 
   const categories = Array.from(
     new Set(allPublished.map((a) => a.category).filter(Boolean) as string[])
@@ -70,8 +105,51 @@ export default async function ArticlesPage({
     authorSlug: a.authorProfile?.slug || null,
   }));
 
+  const journalJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Botanical Research Journal & Clinical Guides",
+      url: `${SITE_URL}/articles`,
+      description:
+        "Peer-reviewed supplement buying guides, pharmacokinetic protocols, and formulation comparisons.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE_URL}/articles` },
+      ],
+    },
+  ];
+
+  const journalFaqs = [
+    {
+      question: "Who writes and reviews the guides in this Research Journal?",
+      answer:
+        "Monographs are authored and checked by named contributors with nutritional biochemistry and analytical formulation expertise, whose full profiles and disclosures live on our Authors directory.",
+    },
+    {
+      question: "How are scientific studies cited and updated?",
+      answer:
+        "Every research article tracks publication and revision timestamps and separates emerging mechanistic science from approved European health-claim guidelines.",
+    },
+    {
+      question: "Where do I find specific supplement dosage and COA documentation?",
+      answer:
+        "Articles link directly into our Active Ingredients monographs and live Product dossiers, where full serving sizes, NRV data, and batch verification requests are displayed.",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(journalJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
@@ -177,58 +255,104 @@ export default async function ArticlesPage({
 
             {/* Articles Catalog Grid */}
             {articles.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {articles.map((article) => (
-                  <Link
-                    key={article.id}
-                    href={`/articles/${article.slug}`}
-                    className="group rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 flex flex-col justify-between hover:border-[#D1D5DB] dark:hover:border-[#3F3F46] transition-all shadow-xs"
-                  >
-                    <div className="space-y-4">
-                      <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]">
-                        {article.coverImage || article.heroImage ? (
-                          <img
-                            src={article.coverImage || article.heroImage || ""}
-                            alt={article.title}
-                            className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="h-full w-full flex items-center justify-center text-[#9CA3AF]">
-                            <BookOpen className="h-10 w-10 opacity-40" />
-                          </div>
-                        )}
-                      </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+                {articles.map((article) => {
+                  const readLabel = article.readTime || estimateReadTime(article.content);
+                  const updatedYear = String(new Date(article.updatedAt).getUTCFullYear());
+                  const tags = [
+                    article.category || "Research",
+                    readLabel,
+                  ].filter(Boolean);
 
-                      <div className="flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                        <span className="font-semibold text-[#111827] dark:text-[#F9FAFB]">
-                          {article.category || "Research"}
-                        </span>
-                        <span>{article.readTime || estimateReadTime(article.content)}</span>
-                      </div>
-
-                      <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB] leading-snug group-hover:underline underline-offset-4">
-                        {article.title}
-                      </h3>
-
-                      {article.description && (
-                        <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] line-clamp-3 leading-relaxed">
-                          {article.description}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                      <span>Updated {formatDate(article.updatedAt)}</span>
-                      <span className="font-semibold text-[#111827] dark:text-white">
-                        Read guide
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+                  return (
+                    <NotchedShowcaseCard
+                      key={article.id}
+                      href={`/articles/${article.slug}`}
+                      title={article.title}
+                      description={article.description}
+                      imageUrl={article.coverImage || article.heroImage}
+                      topBadge={updatedYear}
+                      tags={tags}
+                      fallbackKind="book"
+                    />
+                  );
+                })}
               </div>
             )}
           </div>
         )}
+
+        {/* Bottom Research Journal Editorial Standards & Cross-Links */}
+        <div className="pt-12 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-14">
+          <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8 space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+                Editorial Policy &amp; Scientific Attribution
+              </h2>
+              <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                Health and nutritional content on Top Supplements Online follows strict YMYL editorial clarity: named author attribution, clear distinction between preclinical studies and human trials, and periodic updates aligned with European safety reviews.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <Link
+                href="/authors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#111827] dark:bg-white text-white dark:text-[#111827] px-5 py-2.5 text-xs font-semibold hover:opacity-90"
+              >
+                Meet our authors
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] px-5 py-2.5 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB]"
+              >
+                Our standards
+              </Link>
+            </div>
+          </div>
+
+          <SeoFaqAccordion
+            heading="Research Journal FAQs"
+            items={journalFaqs}
+          />
+
+          <RelatedContentSection
+            heading="Referenced Ingredient Monographs"
+            viewAllHref="/ingredients"
+            viewAllLabel="All ingredients"
+            kind="ingredient"
+            items={relatedIngredients.map((ing) => ({
+              id: ing.id,
+              title: ing.title,
+              href: `/ingredients/${ing.slug}`,
+              description: ing.description,
+              badge: ing.category || "Ingredient",
+              meta: ing.readTime || estimateReadTime(ing.content),
+              imageUrl: ing.coverImage || ing.heroImage,
+            }))}
+          />
+
+          <RelatedContentSection
+            heading="Relevant Supplement Formulations"
+            viewAllHref="/products"
+            viewAllLabel="View catalog"
+            kind="product"
+            items={relatedProducts.map((p) => ({
+              id: p.id,
+              title: p.name,
+              href: `/products/${p.slug}`,
+              description: p.description,
+              badge: p.category?.name || "Formulation",
+              meta: getSubdomainHost(p.subdomain),
+              imageUrl: p.imageUrl,
+            }))}
+          />
+
+          <EditorialPolicyBanner
+            updatedAtLabel={formatDate(articles[0]?.updatedAt || new Date())}
+            reviewerName={reviewer?.name}
+            reviewerSlug={reviewer?.slug}
+            reviewerExpertise={reviewer?.expertise}
+          />
+        </div>
       </main>
 
       <Footer />

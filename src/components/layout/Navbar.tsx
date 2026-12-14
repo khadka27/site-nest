@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layers, Menu as MenuIcon, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,20 @@ import { cn } from "@/lib/utils";
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const navItems = [
     { label: "Home", href: "/" },
@@ -29,23 +43,49 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E5E7EB] dark:border-[#27272A] bg-white/90 dark:bg-[#09090B]/90 backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-xl tracking-tight text-[#111827] dark:text-[#F9FAFB] group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-white dark:text-[#111827] shadow-sm group-hover:scale-105 transition-transform">
-            <Layers className="h-5 w-5" />
+    <header className="sticky top-3 sm:top-4 z-50 w-full px-3 sm:px-6 pointer-events-none mb-2">
+      <div
+        className={cn(
+          "pointer-events-auto mx-auto transition-all duration-300 ease-out rounded-full border backdrop-blur-xl flex items-center justify-between gap-2",
+          scrolled
+            ? "max-w-4xl h-12 px-2 sm:px-3 bg-[#111827]/95 dark:bg-[#18181B]/95 border-white/15 text-white shadow-[0_14px_38px_rgba(0,0,0,0.24)]"
+            : "max-w-6xl h-14 px-2.5 sm:px-4 bg-white/90 dark:bg-[#121214]/90 border-[#E5E7EB] dark:border-[#27272A] text-[#111827] dark:text-[#F9FAFB] shadow-[0_6px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+        )}
+      >
+        {/* Brand Capsule */}
+        <Link
+          href="/"
+          className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full group shrink-0"
+        >
+          <div
+            className={cn(
+              "flex items-center justify-center rounded-full transition-all duration-300 group-hover:scale-105",
+              scrolled
+                ? "h-7 w-7 bg-white text-[#111827]"
+                : "h-8 w-8 bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
+            )}
+          >
+            <Layers className="h-4 w-4" />
           </div>
-          <span className="font-extrabold tracking-tight">
-            Site<span className="text-[#111827] dark:text-white">Nest</span>
-            <span className="ml-1 text-[10px] font-mono uppercase tracking-widest text-[#6B7280] dark:text-[#9CA3AF] font-semibold">
-              Botanicals
+          <span className="font-extrabold tracking-tight text-sm sm:text-[15px] whitespace-nowrap flex items-center gap-1.5">
+            <span>Top Supplements</span>
+            <span
+              className={cn(
+                "text-[10px] font-mono uppercase tracking-wider font-semibold hidden sm:inline",
+                scrolled ? "text-gray-300" : "text-[#6B7280] dark:text-[#9CA3AF]"
+              )}
+            >
+              Online
             </span>
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#10B981] shrink-0"
+              aria-hidden="true"
+            />
           </span>
         </Link>
 
-        {/* Desktop Navigation Links with Active Indicator Bar */}
-        <nav className="hidden md:flex items-center h-full gap-4 lg:gap-7 text-sm font-medium">
+        {/* Desktop Dynamic Island Nav Pills */}
+        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5">
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
@@ -53,44 +93,55 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative h-16 flex items-center px-1 text-xs lg:text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                  "px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200",
                   active
-                    ? "text-[#111827] dark:text-white"
-                    : "text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white"
+                    ? scrolled
+                      ? "bg-white text-[#111827] shadow-xs"
+                      : "bg-[#111827] text-white dark:bg-white dark:text-[#111827] shadow-xs"
+                    : scrolled
+                    ? "text-gray-300 hover:text-white hover:bg-white/10"
+                    : "text-[#6B7280] dark:text-[#A1A1AA] hover:text-[#111827] dark:hover:text-white hover:bg-[#F3F4F6] dark:hover:bg-[#18181B]"
                 )}
               >
-                <span>{item.label}</span>
-                {/* Active Bar Indicator */}
-                {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] dark:bg-white rounded-full shadow-sm" />
-                )}
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right side controls: Theme Switcher */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <ThemeToggle />
-        </div>
 
-        {/* Mobile menu button and theme toggle */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
+          {/* Mobile Expand Island Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            className="rounded-xl p-2 text-[#111827] dark:text-[#F9FAFB] border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B]"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className={cn(
+              "md:hidden flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer",
+              scrolled
+                ? "border-white/20 bg-white/10 text-white hover:bg-white/20"
+                : "border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#18181B] text-[#111827] dark:text-[#F9FAFB]"
+            )}
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu dropdown */}
+      {/* Expanded Mobile Dynamic Island Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#09090B] px-4 pt-3 pb-6 space-y-1.5">
-          <div className="space-y-1">
+        <div
+          className={cn(
+            "pointer-events-auto md:hidden mt-2.5 mx-auto max-w-md rounded-3xl border backdrop-blur-xl p-3 shadow-2xl transition-all",
+            scrolled
+              ? "bg-[#111827]/95 dark:bg-[#18181B]/95 border-white/15 text-white"
+              : "bg-white/95 dark:bg-[#121214]/95 border-[#E5E7EB] dark:border-[#27272A] text-[#111827] dark:text-[#F9FAFB]"
+          )}
+        >
+          <div className="grid grid-cols-2 gap-1.5">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -99,15 +150,19 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-semibold transition-all",
+                    "flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all",
                     active
-                      ? "bg-[#F3F4F6] dark:bg-[#18181B] text-[#111827] dark:text-white border-l-4 border-[#111827] dark:border-white"
-                      : "text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white hover:bg-[#F9FAFB] dark:hover:bg-[#18181B]"
+                      ? scrolled
+                        ? "bg-white text-[#111827]"
+                        : "bg-[#111827] text-white dark:bg-white dark:text-[#111827]"
+                      : scrolled
+                      ? "text-gray-300 hover:bg-white/10 hover:text-white"
+                      : "text-[#4B5563] dark:text-[#A1A1AA] hover:bg-[#F3F4F6] dark:hover:bg-[#18181B]"
                   )}
                 >
                   <span>{item.label}</span>
                   {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#111827] dark:bg-white" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                   )}
                 </Link>
               );

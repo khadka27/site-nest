@@ -1222,8 +1222,8 @@ export default function ArticleRichEditor({
                   ? "lg:col-span-5"
                   : "lg:col-span-6"
                 : showToc
-                ? "lg:col-span-9"
-                : "lg:col-span-12"
+                  ? "lg:col-span-9"
+                  : "lg:col-span-12"
             )}
           >
             <div
@@ -1246,7 +1246,7 @@ export default function ArticleRichEditor({
                   detectSlashCommand();
                 }
               }}
-              data-placeholder="Type / for commands (/h1, /h2, /faq, /table), paste directly from Markdown or ChatGPT, or highlight text to format..."
+              data-placeholder="Type / for commands (/h1, /h2, /faq, /table), paste directly from Markdown or , or highlight text to format..."
               className="article-prose min-h-[400px] focus:outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-[#9CA3AF]"
             />
           </div>
@@ -1262,8 +1262,8 @@ export default function ArticleRichEditor({
                   ? "lg:col-span-9"
                   : "lg:col-span-12"
                 : showToc
-                ? "lg:col-span-4"
-                : "lg:col-span-6"
+                  ? "lg:col-span-4"
+                  : "lg:col-span-6"
             )}
           >
             <div className="pb-2 mb-4 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-[11px] font-semibold text-[#6B7280] dark:text-[#A1A1AA]">
@@ -1297,7 +1297,7 @@ export default function ArticleRichEditor({
         <span className="text-[11px]">
           Tip: Type <code className="font-mono font-semibold text-[#111827] dark:text-white">/h1</code>,{" "}
           <code className="font-mono font-semibold text-[#111827] dark:text-white">/table</code>,{" "}
-          <code className="font-mono font-semibold text-[#111827] dark:text-white">/faq</code> or paste Markdown / ChatGPT output directly.
+          <code className="font-mono font-semibold text-[#111827] dark:text-white">/faq</code> or paste Markdown /  output directly.
         </span>
       </div>
     </div>

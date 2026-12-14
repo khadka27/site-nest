@@ -15,8 +15,64 @@ import {
   FlaskConical,
   Award,
   Layers,
+  AlertTriangle,
+  FileCheck2,
+  PackageCheck,
 } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { estimateReadTime } from "@/lib/articles";
+import { SeoFaqAccordion } from "@/components/seo/SeoFaqAccordion";
+import {
+  EditorialPolicyBanner,
+  RelatedContentSection,
+} from "@/components/seo/BottomSeoSections";
+
+const PRODUCT_SPECS: Record<
+  string,
+  {
+    servingSize: string;
+    servingsPerContainer: string;
+    actives: string;
+    nrv: string;
+    directions: string;
+    availability: string;
+    euRestricted?: boolean;
+  }
+> = {
+  "marine-collagen": {
+    servingSize: "10.5 g (1 scoop)",
+    servingsPerContainer: "30 servings",
+    actives: "Hydrolyzed Type I & III Marine Collagen Peptides (10,000 mg), Hyaluronic Acid (100 mg), Vitamin C from Camu Camu (80 mg)",
+    nrv: "Vitamin C: 100% NRV",
+    directions: "Mix 1 scoop daily into cold water, coffee, or a smoothie.",
+    availability: "In stock · cGMP Batch Verified",
+  },
+  "magnesium-glycinate": {
+    servingSize: "2 capsules",
+    servingsPerContainer: "60 servings",
+    actives: "Elemental Magnesium as fully reacted Magnesium Bisglycinate Chelate in sunflower phospholipid liposomes (250 mg)",
+    nrv: "Magnesium: 67% NRV",
+    directions: "Take 2 capsules daily with food or 45 minutes prior to rest.",
+    availability: "In stock · cGMP Batch Verified",
+  },
+  "cognitive-adaptogen": {
+    servingSize: "2 vegetable capsules",
+    servingsPerContainer: "30 servings",
+    actives: "Hericium erinaceus 8:1 fruiting-body extract (1,000 mg), Rhodiola rosea root standardized to 3% rosavins (200 mg), L-Theanine (200 mg)",
+    nrv: "Botanical actives (no established NRV)",
+    directions: "Take 2 capsules in the morning with water.",
+    availability: "In stock · Review fruiting-body compliance by country",
+  },
+  "wild-cordyceps": {
+    servingSize: "2 vegetable capsules",
+    servingsPerContainer: "30 servings",
+    actives: "Cordyceps militaris fruiting-body dual extract standardized to ≥1.5% cordycepin & ≥30% beta-(1,3/1,6)-glucans (1,000 mg)",
+    nrv: "Botanical actives (no established NRV)",
+    directions: "Take 2 capsules daily with water.",
+    availability: "US & Non-EU Markets Only (EU Novel Food restricted)",
+    euRestricted: true,
+  },
+};
 
 export async function generateMetadata({
   params,
@@ -32,12 +88,17 @@ export async function generateMetadata({
   });
 
   if (!product) {
-    return { title: "Product Not Found - SiteNest Botanicals" };
+    return { title: "Product Not Found — Top Supplements Online" };
   }
 
   return {
-    title: `${product.name} - SiteNest Botanicals`,
-    description: product.description || `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${getSubdomainHost(product.subdomain)}.`,
+    title: `${product.name} — Top Supplements Online`,
+    description:
+      product.description ||
+      `Bioactive botanical formulation: ${product.name}. Featuring its own dedicated research microsite at ${getSubdomainHost(product.subdomain)}.`,
+    alternates: {
+      canonical: `/products/${product.slug}`,
+    },
   };
 }
 
@@ -74,8 +135,58 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const [relatedIngredients, relatedArticles, relatedProducts, reviewer] =
+    await Promise.all([
+      prisma.ingredient.findMany({
+        where: { published: true },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.article.findMany({
+        where: { published: true },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.website.findMany({
+        where: { status: "LIVE", NOT: { id: product.id } },
+        take: 3,
+        orderBy: { updatedAt: "desc" },
+        include: { category: true },
+      }),
+      prisma.author.findFirst({
+        orderBy: { createdAt: "asc" },
+      }),
+    ]);
+
   const latest = product.deployments[0];
   const productJsonLd = buildProductJsonLd(product);
+  const specs = PRODUCT_SPECS[product.slug] || {
+    servingSize: "See package label",
+    servingsPerContainer: "30 servings",
+    actives: product.description || `${product.name} standardized botanical preparation`,
+    nrv: "Refer to batch COA dossier",
+    directions: "Follow suggested daily serving on label; do not exceed recommended intake.",
+    availability: "Batch Verified · Request COA for regional availability",
+  };
+
+  const productFaqs = [
+    {
+      question: `How should ${product.name} be taken daily?`,
+      answer: `${specs.directions} Each container provides ${specs.servingsPerContainer} (${specs.servingSize} per serving). Do not exceed the stated daily serving unless advised by a healthcare professional.`,
+    },
+    {
+      question: `What active ingredients are standardized inside ${product.name}?`,
+      answer: `${specs.actives}. We exclude magnesium stearate, silicon dioxide, titanium dioxide, and artificial binders across every batch.`,
+    },
+    {
+      question: `How can I inspect third-party purity results or batch COAs?`,
+      answer: `Every lot undergoes third-party assay verification and heavy-metal screening under cGMP (21 CFR Part 111) controls. Request the Certificate of Analysis for Release v${latest?.version || 1} via our Contact desk.`,
+    },
+    {
+      question: `What is the European delivery & availability guidance for this formula?`,
+      answer: `${specs.availability}. Contact our advisory desk for country-specific dispatch eligibility, wholesale documentation, and unopened return conditions.`,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-[#111827] dark:text-[#F9FAFB] flex flex-col font-sans transition-colors duration-200">
@@ -174,23 +285,23 @@ export default async function ProductDetailPage({
           <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-4 space-y-1 shadow-sm">
             <div className="flex items-center gap-1.5 text-[#6B7280] dark:text-[#9CA3AF] text-[10px] uppercase font-semibold">
               <Award className="h-3.5 w-3.5 text-[#111827] dark:text-white" />
-              Bioactive Purity
+              Assay Standard
             </div>
             <div className="text-[#111827] dark:text-white font-bold text-sm">
-              99.8% Active Assay
+              Third-Party Tested
             </div>
             <div className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-              Chromatography Verified
+              Identity &amp; Heavy Metals
             </div>
           </div>
 
           <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-4 space-y-1 shadow-sm">
             <div className="flex items-center gap-1.5 text-[#6B7280] dark:text-[#9CA3AF] text-[10px] uppercase font-semibold">
               <ShieldCheck className="h-3.5 w-3.5 text-[#111827] dark:text-white" />
-              Certification
+              Manufacturing
             </div>
             <div className="text-[#111827] dark:text-[#F9FAFB] font-bold text-sm">
-              cGMP & Non-GMO
+              cGMP 21 CFR 111
             </div>
             <div className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
               Zero Synthetic Binders
@@ -200,13 +311,91 @@ export default async function ProductDetailPage({
           <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-4 space-y-1 shadow-sm">
             <div className="flex items-center gap-1.5 text-[#6B7280] dark:text-[#9CA3AF] text-[10px] uppercase font-semibold">
               <Layers className="h-3.5 w-3.5 text-[#111827] dark:text-white" />
-              Package Footprint
+              Microsite Bundle
             </div>
             <div className="text-[#111827] dark:text-[#F9FAFB] font-bold text-sm font-mono">
-              {latest?.fileSize ? formatBytes(latest.fileSize) : "Static Bundle"}
+              {latest?.fileSize ? formatBytes(latest.fileSize) : "Static Dossier"}
             </div>
             <div className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-              Zero Trackers or Bloat
+              Dedicated Subdomain
+            </div>
+          </div>
+        </div>
+
+        {/* Regional Regulatory Notice when applicable */}
+        {specs.euRestricted && (
+          <div className="rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] dark:bg-[#F59E0B]/10 p-5 flex items-start gap-3 text-xs sm:text-sm text-[#92400E] dark:text-[#FCD34D]">
+            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="font-bold">European Union Novel Food Restriction Notice</p>
+              <p className="leading-relaxed opacity-90">
+                <em>Cordyceps militaris</em> is subject to European Union Novel Food rules under Regulation (EU) 2015/2283. This formulation is documented for permitted non-EU markets and is not marketed for EU consumer sale without competent authority clearance.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Complete Nutrition, Serving & Compliance Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-6 space-y-4">
+            <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
+              <FileCheck2 className="h-4 w-4 text-[#10B981]" />
+              Supplement Facts &amp; Specification
+            </h2>
+            <dl className="divide-y divide-[#E5E7EB] dark:divide-[#27272A] text-xs sm:text-sm">
+              <div className="py-3 grid grid-cols-3 gap-3">
+                <dt className="font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Serving Size</dt>
+                <dd className="col-span-2 text-[#111827] dark:text-[#F9FAFB] font-medium">{specs.servingSize} ({specs.servingsPerContainer})</dd>
+              </div>
+              <div className="py-3 grid grid-cols-3 gap-3">
+                <dt className="font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Active Composition</dt>
+                <dd className="col-span-2 text-[#111827] dark:text-[#F9FAFB] leading-relaxed">{specs.actives}</dd>
+              </div>
+              <div className="py-3 grid grid-cols-3 gap-3">
+                <dt className="font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Nutrient Reference</dt>
+                <dd className="col-span-2 text-[#111827] dark:text-[#F9FAFB]">{specs.nrv}</dd>
+              </div>
+              <div className="py-3 grid grid-cols-3 gap-3">
+                <dt className="font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Suggested Use</dt>
+                <dd className="col-span-2 text-[#111827] dark:text-[#F9FAFB]">{specs.directions}</dd>
+              </div>
+              <div className="py-3 grid grid-cols-3 gap-3">
+                <dt className="font-semibold text-[#6B7280] dark:text-[#A1A1AA]">Excipients &amp; Allergens</dt>
+                <dd className="col-span-2 text-[#111827] dark:text-[#F9FAFB]">Zero magnesium stearate, silicon dioxide, or artificial colorants. Verify full allergen statement on batch label.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="lg:col-span-5 rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 flex flex-col justify-between gap-5 text-xs sm:text-sm">
+            <div className="space-y-4">
+              <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
+                <PackageCheck className="h-4 w-4 text-[#111827] dark:text-white" />
+                Availability, COA &amp; Warnings
+              </h2>
+              <div className="space-y-2.5 text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                <p>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Status:</strong> {specs.availability}
+                </p>
+                <p>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Quality &amp; COA Records:</strong> Independent lot chromatography &amp; heavy-metal test certificates are available on request via{" "}
+                  <Link href="/contact" className="font-semibold text-[#111827] dark:text-white underline underline-offset-2">
+                    our quality desk
+                  </Link>
+                  .
+                </p>
+                <p>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Statutory Notice:</strong> Food supplements should not be used as a substitute for a varied, balanced diet and healthy lifestyle. Do not exceed the recommended daily dose. Keep out of reach of young children.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-xs">
+              <Link href="/terms" className="text-[#6B7280] dark:text-[#A1A1AA] hover:underline">
+                Terms &amp; Disclaimers
+              </Link>
+              <Link href="/contact" className="font-semibold text-[#111827] dark:text-white hover:underline">
+                Request Batch COA →
+              </Link>
             </div>
           </div>
         </div>
@@ -244,14 +433,112 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        {/* Clinical Transparency Note */}
-        <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-2 shadow-sm text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          <h4 className="font-bold text-[#111827] dark:text-[#F9FAFB] text-sm">
-            Botanical Integrity & Sourcing Transparency
-          </h4>
-          <p className="leading-relaxed">
-            All active raw materials in {product.name} are harvested at their peak physiological potency. Every individual batch release is accompanied by full third-party chromatographic purity profiles, heavy-metal safety thresholds, and solvent-free verification.
-          </p>
+        {/* Bottom Product SEO & Educational Architecture */}
+        <div className="pt-8 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-5 max-w-prose">
+              <h2 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
+                About {product.name}
+              </h2>
+              <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                {product.description ||
+                  `${product.name} is prepared by Top Supplements Online to deliver verified active concentration without synthetic excipients or opaque proprietary blends.`}
+              </p>
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+                  Key Formulation Highlights &amp; Suitability
+                </h3>
+                <p className="text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                  Designed for adults seeking clean-label daily nutritional routines in {product.category?.name || "targeted supplementation"}. Standardized composition ({specs.servingSize}) ensures consistent batch potency, while our isolated product microsite at{" "}
+                  <span className="font-mono text-xs text-[#111827] dark:text-[#F9FAFB]">
+                    {getSubdomainHost(product.subdomain)}
+                  </span>{" "}
+                  documents release specifications openly.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 space-y-4 text-xs sm:text-sm">
+              <h3 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+                Manufacturer, Quality &amp; Returns
+              </h3>
+              <ul className="space-y-2.5 text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+                <li>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Manufacturer Standard:</strong> Top Supplements Online · cGMP Registered Facilities (21 CFR Part 111)
+                </li>
+                <li>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Testing Protocol:</strong> Independent batch screening for active identity, microbial safety, and heavy metals.
+                </li>
+                <li>
+                  <strong className="text-[#111827] dark:text-[#F9FAFB]">Delivery &amp; Unopened Returns:</strong> Regional dispatch details and sealed-unit return instructions are handled via{" "}
+                  <Link href="/contact" className="font-semibold text-[#111827] dark:text-white underline">
+                    Customer Advisory
+                  </Link>
+                  .
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <SeoFaqAccordion
+            heading={`${product.name} — Frequently Asked Questions`}
+            items={productFaqs}
+          />
+
+          <RelatedContentSection
+            heading="Related Botanical & Nutrient Ingredients"
+            viewAllHref="/ingredients"
+            viewAllLabel="All ingredients"
+            kind="ingredient"
+            items={relatedIngredients.map((ing) => ({
+              id: ing.id,
+              title: ing.title,
+              href: `/ingredients/${ing.slug}`,
+              description: ing.description,
+              badge: ing.category || "Ingredient Dossier",
+              meta: ing.readTime || estimateReadTime(ing.content),
+              imageUrl: ing.coverImage || ing.heroImage,
+            }))}
+          />
+
+          <RelatedContentSection
+            heading="Related Educational Articles"
+            viewAllHref="/articles"
+            viewAllLabel="All guides"
+            kind="article"
+            items={relatedArticles.map((art) => ({
+              id: art.id,
+              title: art.title,
+              href: `/articles/${art.slug}`,
+              description: art.description,
+              badge: art.category || "Research",
+              meta: art.readTime || estimateReadTime(art.content),
+              imageUrl: art.coverImage || art.heroImage,
+            }))}
+          />
+
+          <RelatedContentSection
+            heading="Related Formulations"
+            viewAllHref="/products"
+            viewAllLabel="Full catalog"
+            kind="product"
+            items={relatedProducts.map((rel) => ({
+              id: rel.id,
+              title: rel.name,
+              href: `/products/${rel.slug}`,
+              description: rel.description,
+              badge: rel.category?.name || "Formulation",
+              meta: getSubdomainHost(rel.subdomain),
+              imageUrl: rel.imageUrl,
+            }))}
+          />
+
+          <EditorialPolicyBanner
+            updatedAtLabel={formatDate(product.updatedAt)}
+            reviewerName={reviewer?.name || product.owner?.name}
+            reviewerSlug={reviewer?.slug}
+            reviewerExpertise={reviewer?.expertise}
+          />
         </div>
       </main>
 

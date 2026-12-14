@@ -57,7 +57,7 @@ export default function LoginPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-white dark:text-[#111827] shadow-xs">
               <Layers className="h-5 w-5" />
             </div>
-            <span className="font-extrabold tracking-tight">SiteNest</span>
+            <span className="font-extrabold tracking-tight">Top Supplements Online</span>
           </Link>
           <div className="pt-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#121214] px-3 py-1 text-xs font-semibold text-[#4B5563] dark:text-[#D4D4D8] border border-[#E5E7EB] dark:border-[#27272A]">

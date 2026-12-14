@@ -15,7 +15,13 @@ import {
   type HeroStyle,
 } from "@/lib/articles";
 import { buildArticleJsonLd, normalizeSocialLinks } from "@/lib/seo";
+import { getSubdomainHost } from "@/lib/domain";
 import { formatDate } from "@/lib/utils";
+import { SeoFaqAccordion } from "@/components/seo/SeoFaqAccordion";
+import {
+  EditorialPolicyBanner,
+  RelatedContentSection,
+} from "@/components/seo/BottomSeoSections";
 import { ArrowLeft, Clock, Calendar, CheckCircle2, ListChecks, Mail, ArrowUpRight, UserCheck } from "lucide-react";
 
 export async function generateMetadata({
@@ -29,12 +35,15 @@ export async function generateMetadata({
   });
 
   if (!article) {
-    return { title: "Article Not Found - SiteNest Botanicals" };
+    return { title: "Article Not Found — Top Supplements Online" };
   }
 
   return {
-    title: `${article.title} - SiteNest Botanicals`,
+    title: `${article.title} — Top Supplements Online`,
     description: article.description || article.title,
+    alternates: {
+      canonical: `/articles/${article.slug}`,
+    },
   };
 }
 
@@ -61,6 +70,40 @@ export default async function ArticleDetailPage({
   if (!article) {
     notFound();
   }
+
+  const [relatedIngredients, relatedProducts, otherArticles] = await Promise.all([
+    prisma.ingredient.findMany({
+      where: { published: true },
+      take: 3,
+      orderBy: { updatedAt: "desc" },
+    }),
+    prisma.website.findMany({
+      where: { status: "LIVE" },
+      take: 3,
+      orderBy: { updatedAt: "desc" },
+      include: { category: true },
+    }),
+    prisma.article.findMany({
+      where: { published: true, NOT: { id: article.id } },
+      take: 3,
+      orderBy: { updatedAt: "desc" },
+    }),
+  ]);
+
+  const articleFaqs = [
+    {
+      question: "How does Top Supplements Online review research articles?",
+      answer: `Articles are checked by qualified editorial contributors for clear separation between mechanistic research findings and authorized European commercial food-supplement wording, with explicit revision timestamps.`,
+    },
+    {
+      question: "Where can I view specifications for formulations discussed in our guides?",
+      answer: `Each active ingredient links directly to our Ingredients Monograph index and to verified product dossiers detailing daily serving sizes, Nutrient Reference Values (NRVs), and batch COA contact procedures.`,
+    },
+    {
+      question: "Is this educational guide intended as medical advice?",
+      answer: `No. Editorial monographs are designed for educational clarity regarding nutrition, bioavailable forms, and sourcing transparency. Always consult a qualified clinician regarding individual health needs.`,
+    },
+  ];
 
   const { html: processedHtml, headings } = processArticleHeadings(article.content);
   const readTimeDisplay = article.readTime || estimateReadTime(article.content);
@@ -353,6 +396,69 @@ export default async function ArticleDetailPage({
 
             {/* Notion-Style Floating TOC */}
             <NotionFloatingToc headings={headings} />
+          </div>
+
+          {/* Bottom SEO Cross-Links & Editorial Policy */}
+          <div className="mt-14 pt-10 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-12">
+            <EditorialPolicyBanner
+              updatedAtLabel={formatDate(article.updatedAt)}
+              reviewerName={article.authorProfile?.name || article.author?.name}
+              reviewerSlug={article.authorProfile?.slug}
+              reviewerExpertise={article.authorProfile?.expertise}
+            />
+
+            <SeoFaqAccordion
+              heading="Reader &amp; Editorial Questions"
+              items={articleFaqs}
+            />
+
+            <RelatedContentSection
+              heading="Related Ingredient Monographs"
+              viewAllHref="/ingredients"
+              viewAllLabel="All ingredients"
+              kind="ingredient"
+              items={relatedIngredients.map((ing) => ({
+                id: ing.id,
+                title: ing.title,
+                href: `/ingredients/${ing.slug}`,
+                description: ing.description,
+                badge: ing.category || "Ingredient",
+                meta: ing.readTime || estimateReadTime(ing.content),
+                imageUrl: ing.coverImage || ing.heroImage,
+              }))}
+            />
+
+            <RelatedContentSection
+              heading="Relevant Supplement Formulations"
+              viewAllHref="/products"
+              viewAllLabel="Browse catalog"
+              kind="product"
+              items={relatedProducts.map((p) => ({
+                id: p.id,
+                title: p.name,
+                href: `/products/${p.slug}`,
+                description: p.description,
+                badge: p.category?.name || "Formulation",
+                meta: getSubdomainHost(p.subdomain),
+                imageUrl: p.imageUrl,
+              }))}
+            />
+
+            <RelatedContentSection
+              heading="Continue Reading"
+              viewAllHref="/articles"
+              viewAllLabel="All articles"
+              kind="article"
+              items={otherArticles.map((art) => ({
+                id: art.id,
+                title: art.title,
+                href: `/articles/${art.slug}`,
+                description: art.description,
+                badge: art.category || "Research",
+                meta: art.readTime || estimateReadTime(art.content),
+                imageUrl: art.coverImage || art.heroImage,
+              }))}
+            />
           </div>
         </section>
       </main>

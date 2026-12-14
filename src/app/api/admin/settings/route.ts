@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/permissions";
 
 const DEFAULT_SETTINGS = [
-  { key: "platform_name", value: "SiteNest" },
+  { key: "platform_name", value: "Top Supplements Online" },
   { key: "base_domain", value: "topsupplementsonline.com" },
   { key: "website_base_domain", value: "topsupplementsonline.com" },
   { key: "max_upload_size_mb", value: 50 },

@@ -118,9 +118,9 @@ export default function Footer() {
                   <Layers className="h-4 w-4" />
                 </div>
                 <span className="tracking-tight">
-                  SiteNest{" "}
+                  Top Supplements{" "}
                   <span className="text-xs font-mono font-normal text-[#A1A1AA]">
-                    Botanicals
+                    Online
                   </span>
                 </span>
               </Link>
@@ -251,7 +251,7 @@ export default function Footer() {
           {/* Bottom Copyright & Social Icons Bar */}
           <div className="pt-6 sm:pt-8 border-t border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A] text-center sm:text-left">
             <p className="leading-relaxed">
-              © 2026 SiteNest Botanical Nutrition Inc. ({SITE_DOMAIN}). All rights reserved.
+              © 2026 Top Supplements Online Inc. ({SITE_DOMAIN}). All rights reserved.
             </p>
             <div className="flex items-center gap-3 shrink-0">
               <a

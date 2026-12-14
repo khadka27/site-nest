@@ -16,7 +16,10 @@ import {
   BookOpen,
   Clock,
   Calendar,
+  FlaskConical,
+  ShieldCheck,
 } from "lucide-react";
+import { EditorialPolicyBanner } from "@/components/seo/BottomSeoSections";
 
 export async function generateMetadata({
   params,
@@ -27,14 +30,17 @@ export async function generateMetadata({
   const author = await prisma.author.findUnique({ where: { slug } });
 
   if (!author) {
-    return { title: "Author Not Found - SiteNest Botanicals" };
+    return { title: "Author Not Found — Top Supplements Online" };
   }
 
   return {
-    title: `${author.name} - Research Author | SiteNest Botanicals`,
+    title: `${author.name} — Research Author | Top Supplements Online`,
     description:
       author.bio ||
-      `${author.name}${author.expertise ? ` - Expert in ${author.expertise}` : ""} on SiteNest Botanicals.`,
+      `${author.name}${author.expertise ? ` — Expert in ${author.expertise}` : ""} on Top Supplements Online.`,
+    alternates: {
+      canonical: `/authors/${author.slug}`,
+    },
   };
 }
 
@@ -53,6 +59,10 @@ export default async function AuthorProfilePage({
     where: { slug },
     include: {
       articles: {
+        where: { published: true },
+        orderBy: { updatedAt: "desc" },
+      },
+      ingredients: {
         where: { published: true },
         orderBy: { updatedAt: "desc" },
       },
@@ -250,6 +260,104 @@ export default async function AuthorProfilePage({
             </div>
           )}
         </section>
+
+        {/* Authored Ingredient Monographs */}
+        {author.ingredients.length > 0 && (
+          <section className="space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] dark:border-[#27272A] pb-4">
+              <h2 className="text-xl font-bold text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
+                <FlaskConical className="h-5 w-5 text-[#14532D] dark:text-[#84CC16]" />
+                Ingredient Monographs by {author.name}
+              </h2>
+              <span className="font-mono text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                {author.ingredients.length}{" "}
+                {author.ingredients.length === 1 ? "monograph" : "monographs"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {author.ingredients.map((ing) => (
+                <Link
+                  key={ing.id}
+                  href={`/ingredients/${ing.slug}`}
+                  className="group rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 flex flex-col justify-between hover:border-[#D1D5DB] dark:hover:border-[#3F3F46] transition-all shadow-xs"
+                >
+                  <div className="space-y-4">
+                    <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3F4F6] dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]">
+                      {ing.coverImage || ing.heroImage ? (
+                        <img
+                          src={ing.coverImage || ing.heroImage || ""}
+                          alt={ing.title}
+                          className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="h-full w-full flex items-center justify-center text-[#9CA3AF]">
+                          <FlaskConical className="h-10 w-10 opacity-40" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                      <span className="font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                        {ing.category || "Ingredient Monograph"}
+                      </span>
+                      <span>{ing.readTime || estimateReadTime(ing.content)}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB] leading-snug group-hover:underline underline-offset-4">
+                      {ing.title}
+                    </h3>
+                    {ing.description && (
+                      <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] line-clamp-3 leading-relaxed">
+                        {ing.description}
+                      </p>
+                    )}
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                    <span>Updated {formatDate(ing.updatedAt)}</span>
+                    <span className="font-semibold text-[#111827] dark:text-white">
+                      Explore monograph
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Author Editorial Responsibilities & Review Methodology */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-7 space-y-3">
+            <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB] flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#14532D] dark:text-[#84CC16]" />
+              Editorial Responsibilities
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+              Contributors on Top Supplements Online author formulation breakdowns, verify botanical standardization methods against assay specifications, and ensure educational mechanisms remain clearly separated from commercial health claims.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[#E5E7EB] dark:border-[#27272A] bg-[#F9FAFB] dark:bg-[#121214] p-6 sm:p-7 space-y-3">
+            <h2 className="text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
+              Content Review Methodology
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed">
+              Published guides undergo periodic updates when nutrient reference values (NRVs), analytical extraction protocols, or European Novel Food status notices evolve. Reach editorial inquiries at{" "}
+              <a
+                href={`mailto:${author.email}`}
+                className="font-semibold text-[#111827] dark:text-white underline underline-offset-2"
+              >
+                {author.email}
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <EditorialPolicyBanner
+          updatedAtLabel={formatDate(author.updatedAt)}
+          reviewerName={author.name}
+          reviewerSlug={author.slug}
+          reviewerExpertise={author.expertise}
+        />
       </main>
 
       <Footer />

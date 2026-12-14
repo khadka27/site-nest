@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
-import { SITE_URL, getSubdomainUrl } from "@/lib/domain";
+import { SITE_URL } from "@/lib/domain";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, articles, ingredients, authors] = await Promise.all([
     prisma.website.findMany({
       where: { status: "LIVE" },
-      select: { slug: true, subdomain: true, updatedAt: true },
+      select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     }),
     prisma.article.findMany({
@@ -90,20 +90,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const productEntries: MetadataRoute.Sitemap = products.flatMap((product) => [
-    {
-      url: `${SITE_URL}/products/${product.slug}`,
-      lastModified: product.updatedAt,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    },
-    {
-      url: getSubdomainUrl(product.subdomain),
-      lastModified: product.updatedAt,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-  ]);
+  // Canonical commercial product entities reside on the root domain so subdomains do not compete
+  const productEntries: MetadataRoute.Sitemap = products.map((product) => ({
+    url: `${SITE_URL}/products/${product.slug}`,
+    lastModified: product.updatedAt,
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
 
   const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${SITE_URL}/articles/${article.slug}`,

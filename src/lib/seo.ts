@@ -127,7 +127,7 @@ function buildEditorialJsonLd(
       }
     : {
         "@type": "Person",
-        name: item.author?.name || "SiteNest Botanicals Editorial Team",
+        name: item.author?.name || "Top Supplements Online Editorial Team",
       };
 
   const mainJsonLd = {
@@ -149,7 +149,7 @@ function buildEditorialJsonLd(
     author: authorSchema,
     publisher: {
       "@type": "Organization",
-      name: "SiteNest Botanicals",
+      name: "Top Supplements Online",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -159,8 +159,24 @@ function buildEditorialJsonLd(
   };
 
   const faqs = extractFaqsFromHtml(item.content);
+  const sectionName = basePath === "/articles" ? "Articles" : "Ingredients";
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: sectionName,
+        item: `${SITE_URL}${basePath}`,
+      },
+      { "@type": "ListItem", position: 3, name: item.title, item: itemUrl },
+    ],
+  };
+
   if (faqs.length === 0) {
-    return [mainJsonLd];
+    return [mainJsonLd, breadcrumbJsonLd];
   }
 
   const faqJsonLd = {
@@ -176,7 +192,7 @@ function buildEditorialJsonLd(
     })),
   };
 
-  return [mainJsonLd, faqJsonLd];
+  return [mainJsonLd, breadcrumbJsonLd, faqJsonLd];
 }
 
 /**
@@ -209,7 +225,7 @@ export function buildProductJsonLd(product: {
   const subdomainUrl = getSubdomainUrl(product.subdomain);
   const imageUrl = toAbsoluteUrl(product.imageUrl);
 
-  return {
+  const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -222,7 +238,7 @@ export function buildProductJsonLd(product: {
     ...(product.category?.name ? { category: product.category.name } : {}),
     brand: {
       "@type": "Brand",
-      name: "SiteNest Botanicals",
+      name: "Top Supplements Online",
     },
     isRelatedTo: {
       "@type": "WebSite",
@@ -242,6 +258,33 @@ export function buildProductJsonLd(product: {
       },
     ],
   };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${SITE_URL}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: productUrl,
+      },
+    ],
+  };
+
+  return [productSchema, breadcrumbSchema];
 }
 
 /**
@@ -265,7 +308,7 @@ export function buildAuthorJsonLd(author: {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  return {
+  const profilePage = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     dateModified: new Date(author.updatedAt).toISOString(),
@@ -281,11 +324,23 @@ export function buildAuthorJsonLd(author: {
       ...(sameAs.length > 0 ? { sameAs } : {}),
       worksFor: {
         "@type": "Organization",
-        name: "SiteNest Botanicals",
+        name: "Top Supplements Online",
         url: SITE_URL,
       },
     },
   };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Authors", item: `${SITE_URL}/authors` },
+      { "@type": "ListItem", position: 3, name: author.name, item: authorUrl },
+    ],
+  };
+
+  return [profilePage, breadcrumbJsonLd];
 }
 
 /**

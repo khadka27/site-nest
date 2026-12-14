@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { motion, useReducedMotion } from "motion/react";
 import { Sun, Moon } from "lucide-react";
+
+const BACK: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
@@ -30,28 +35,41 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     const currentIsDark = document.documentElement.classList.contains("dark");
     const nextDark = !currentIsDark;
-    setIsDark(nextDark);
 
-    if (nextDark) {
-      document.documentElement.classList.add("dark");
-      try {
-        localStorage.setItem("sitenest_theme", "dark");
-      } catch (e) {}
-    } else {
-      document.documentElement.classList.remove("dark");
-      try {
-        localStorage.setItem("sitenest_theme", "light");
-      } catch (e) {}
+    const flip = () => {
+      setIsDark(nextDark);
+      if (nextDark) {
+        document.documentElement.classList.add("dark");
+        try {
+          localStorage.setItem("sitenest_theme", "dark");
+        } catch {}
+      } else {
+        document.documentElement.classList.remove("dark");
+        try {
+          localStorage.setItem("sitenest_theme", "light");
+        } catch {}
+      }
+      window.dispatchEvent(
+        new CustomEvent("sitenest-theme-changed", { detail: { isDark: nextDark } })
+      );
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+    if (!doc.startViewTransition || reduce) {
+      flip();
+      return;
     }
 
-    window.dispatchEvent(
-      new CustomEvent("sitenest-theme-changed", { detail: { isDark: nextDark } })
-    );
+    doc.startViewTransition(() => {
+      flushSync(flip);
+    });
   };
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] opacity-50 shrink-0" />
+      <div className="h-9 w-9 rounded-full bg-[#121212] dark:bg-white/10 opacity-60 shrink-0" />
     );
   }
 
@@ -59,15 +77,23 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle theme mode"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F4F6] dark:hover:bg-[#27272A] transition-all shadow-sm cursor-pointer shrink-0"
-      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#121212] text-[#f6f6f4] shadow-[inset_0_0_0_1px_rgba(255,255,255,.14),0_10px_24px_-10px_rgba(10,20,30,.55)] hover:bg-[#1f1f1f] dark:bg-white/10 dark:text-[#ededeb] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,.1)] dark:hover:bg-white/16 transition-colors cursor-pointer shrink-0"
     >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-[#F59E0B] transition-transform hover:rotate-45" />
-      ) : (
-        <Moon className="h-4 w-4 text-[#4B5563] transition-transform hover:-rotate-12" />
-      )}
+      <motion.span
+        key={isDark ? "dark" : "light"}
+        className="inline-flex items-center justify-center"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, ease: BACK }}
+      >
+        {isDark ? (
+          <Sun size={17} aria-hidden="true" />
+        ) : (
+          <Moon size={17} aria-hidden="true" />
+        )}
+      </motion.span>
     </button>
   );
 }

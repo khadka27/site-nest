@@ -5,8 +5,8 @@ import { getSubdomainHost } from "@/lib/domain";
 export default function FAQPage() {
   const faqs = [
     {
-      q: "What is SiteNest?",
-      a: "SiteNest is a curated showcase and product microsite platform. Administrators deploy static HTML, CSS, JavaScript, and WebP assets to dedicated subdomains for public inspection and discovery.",
+      q: "What is Top Supplements Online?",
+      a: "Top Supplements Online is a curated showcase and product microsite platform. Administrators deploy static HTML, CSS, JavaScript, and WebP assets to dedicated subdomains for public inspection and discovery.",
     },
     {
       q: "How can I explore and inspect the products in the catalog?",
@@ -21,7 +21,7 @@ export default function FAQPage() {
       a: `Each approved product receives a dedicated subdomain (such as ${getSubdomainHost("collagen")}) served cleanly over edge routing.`,
     },
     {
-      q: "Who manages and publishes products to SiteNest?",
+      q: "Who manages and publishes products to Top Supplements Online?",
       a: "Publishing and version rollbacks are managed exclusively by platform administrators inside the protected Control Center.",
     },
   ];

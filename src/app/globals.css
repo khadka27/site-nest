@@ -6,15 +6,63 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card-foreground: var(--card-foreground);
 }
 
 :root {
+  --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
   --color-canvas-light: #FFFFFF;
   --color-canvas-subtle: #F9FAFB;
   --color-border: #E5E7EB;
   --color-charcoal: #111827;
   --color-muted: #6B7280;
   --color-canvas-dark: #09090B;
+
+  --background: #FFFFFF;
+  --foreground: #111827;
+  --primary: #111827;
+  --primary-foreground: #FFFFFF;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #111827;
+  --popover: #FFFFFF;
+  --popover-foreground: #111827;
+  --accent: #F3F4F6;
+  --accent-foreground: #111827;
+  --card-foreground: #374151;
+}
+
+.dark {
+  --background: #09090B;
+  --foreground: #F9FAFB;
+  --primary: #F9FAFB;
+  --primary-foreground: #111827;
+  --muted: #18181B;
+  --muted-foreground: #A1A1AA;
+  --border: #27272A;
+  --input: #27272A;
+  --ring: #F9FAFB;
+  --popover: #121214;
+  --popover-foreground: #F9FAFB;
+  --accent: #18181B;
+  --accent-foreground: #F9FAFB;
+  --card-foreground: #D4D4D8;
 }
 
 @layer base {
@@ -389,5 +437,32 @@
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Blurred radial SVG mask view-transition theme wipe */
+::view-transition-group(root) {
+  animation-timing-function: var(--expo-out);
+}
+
+::view-transition-new(root) {
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="0" cy="0" r="18" fill="white" filter="url(%23blur)"/></svg>') top left / 0 no-repeat;
+  mask-origin: content-box;
+  animation: scale 1s;
+  animation-fill-mode: both;
+  transform-origin: top left;
+}
+
+::view-transition-old(root),
+.dark::view-transition-old(root) {
+  animation: scale 1s;
+  animation-fill-mode: both;
+  transform-origin: top left;
+  z-index: -1;
+}
+
+@keyframes scale {
+  to {
+    mask-size: 350vmax;
   }
 }
